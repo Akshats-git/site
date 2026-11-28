@@ -182,6 +182,10 @@
   button.advent-tile {
     cursor: pointer;
   }
+  .advent-tile[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
   .advent-tile[data-tile]:disabled {
     opacity: 0.3;
     cursor: default;

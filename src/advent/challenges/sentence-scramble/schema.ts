@@ -7,7 +7,7 @@ const words = (s: string) => s.trim().replace(/[.!?,;:]+$/, '').split(/\s+/).fil
 const sameWords = (a: string, b: string) => normalize(a).split(' ').sort().join(' ') === normalize(b).split(' ').sort().join(' ');
 
 // The same order on every build: a shuffle seeded from the sentence (mulberry32).
-function shuffle(list: string[], seedText: string) {
+export function shuffle(list: string[], seedText: string) {
   let seed = [...seedText].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 2654435761) >>> 0, 1);
   const random = () => {
     seed = (seed + 0x6d2b79f5) >>> 0;

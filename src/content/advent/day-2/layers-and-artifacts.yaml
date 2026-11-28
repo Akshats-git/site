@@ -1,0 +1,16 @@
+type: match-pairs
+prompt: Match each layer of the Gemara model to its artifact types.
+pairs:
+  - [Layer 1, Guidance Catalog]
+  - [Layer 1, Vector Catalog]
+  - [Layer 1, Principle Catalog]
+  - [Layer 2, Capability Catalog]
+  - [Layer 2, Threat Catalog]
+  - [Layer 2, Control Catalog]
+  - [Layer 3, Risk Catalog]
+  - [Layer 3, Policy]
+  - [Layer 5, Evaluation Log]
+  - [Layer 6, Enforcement Log]
+  - [Layer 7, Audit Log]
+correct: That’s the whole model, from guidance up to the audit log.
+hint: Not a pair. Layer 1 is guidance, Layer 2 is what a system does and what can go wrong, Layer 3 is risk and policy, and Layers 5 to 7 are logs.

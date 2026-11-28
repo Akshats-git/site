@@ -1,0 +1,12 @@
+type: multiple-choice
+question: What best describes Gemara?
+options:
+  - text: A set of standardized file formats
+    hint: The document specifications are part of it, but only part.
+  - text: A series of interoperable tools
+    hint: The SDKs and tools are part of it, but only part.
+  - text: An ecosystem of concepts, specifications, and compatible tools
+    answer: true
+  - text: All of the above
+    hint: One answer already covers the file formats and the tools, plus the ideas behind them. Pick that one.
+correct: Gemara is a philosophical model for automated risk assessment with a technical ecosystem that includes document specifications and software development kits (SDKs).

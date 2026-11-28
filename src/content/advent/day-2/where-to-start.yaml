@@ -1,0 +1,14 @@
+type: multiple-choice
+question: Based on what you know of the North Pole’s use case, where should you start with the coaching today?
+options:
+  - text: Audits
+    answer: true
+  - text: Continuous Monitoring
+    hint: They’ll need it for the long run. But what is Santa asking for before Christmas Eve?
+  - text: Policy
+    hint: Everyone wants to start with policy, but your notes say it’s a compilation document. It needs risks, guidance and requirements first.
+  - text: Risks
+    hint: Some teams like to start at Layer 3, but nobody here owns security or compliance, and the boss has set a deadline.
+  - text: Whatever is most interesting for them
+    hint: Their interest matters, but the boss has set a deadline. What does Santa need on Christmas Eve?
+correct: Audits. Santa wants a green light on Christmas Eve.

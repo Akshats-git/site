@@ -1,0 +1,8 @@
+type: match-pairs
+prompt: Match each log to the layer that writes it.
+pairs:
+  - [Layer 5, Evaluation Log]
+  - [Layer 6, Enforcement Log]
+  - [Layer 7, Audit Log]
+correct: Evaluations, then enforcement, then the audit that reads them both.
+hint: Not a pair. Evaluation comes first, then enforcement, then the audit.

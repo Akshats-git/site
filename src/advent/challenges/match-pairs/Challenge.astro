@@ -1,0 +1,43 @@
+---
+const { prompt, lefts, rights } = Astro.props as { prompt: string; lefts: string[]; rights: { text: string; key: string }[] };
+---
+
+<div class="prose" set:html={prompt} />
+<p class="mt-2 text-sm text-[var(--color-muted)]">Tap one item in each column to pair them. Tap another item in the same column to change your pick.</p>
+<div class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
+  <div data-column="left" class="flex flex-col gap-2">
+    {lefts.map((text) => <button type="button" data-tile data-key={text} aria-pressed="false" class="advent-tile">{text}</button>)}
+  </div>
+  <div data-column="right" class="flex flex-col gap-2">
+    {rights.map(({ text, key }) => <button type="button" data-tile data-key={key} aria-pressed="false" class="advent-tile">{text}</button>)}
+  </div>
+</div>
+
+<script>
+  import { registerCheck } from '../../client';
+
+  // A pick in each column is checked at once: a match fades both, a miss shows the hint.
+  // Either way the form is submitted, so the last match solves the challenge.
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-type="match-pairs"]')) {
+    form.addEventListener('click', (event) => {
+      const tile = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
+      if (!tile || tile.disabled) return;
+      tile.closest('[data-column]')!.querySelectorAll('[aria-pressed="true"]').forEach((t) => t.setAttribute('aria-pressed', 'false'));
+      tile.setAttribute('aria-pressed', 'true');
+      const [a, b] = form.querySelectorAll<HTMLButtonElement>('[aria-pressed="true"]');
+      if (!b) return;
+      a.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-pressed', 'false');
+      if (a.dataset.key === b.dataset.key) a.disabled = b.disabled = true;
+      else form.dataset.miss = '';
+      form.requestSubmit();
+    });
+  }
+
+  registerCheck('match-pairs', (form) => {
+    const missed = 'miss' in form.dataset;
+    delete form.dataset.miss;
+    if (!form.querySelector('[data-tile]:not(:disabled)')) return true;
+    return missed ? 'hint' : 'unfinished';
+  });
+</script>

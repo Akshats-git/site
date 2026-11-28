@@ -1,0 +1,12 @@
+type: multiple-choice
+question: What is an Audit?
+options:
+  - text: An opinionated observation of simulated or real-world activities.
+    hint: That’s a behavioral evaluation.
+  - text: A formal, opinionated review of an organization’s Policies and posture, conducted at a specific point in time to verify that established requirements are met.
+    answer: true
+  - text: The manual or automated process of forming an opinion on the state of Compliance, guided by a set of Assessment Requirements.
+    hint: That’s an evaluation.
+  - text: A multi-system process designed to collect Evaluation and operational data on an ongoing basis to better detect malicious action and non-compliance, enable Remediative Enforcement, and observe trends over time.
+    hint: That’s continuous monitoring.
+correct: That’s the Lexicon’s definition of an audit.

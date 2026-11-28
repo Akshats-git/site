@@ -4,6 +4,7 @@
 // Adding a type: add its folder, then one line below. Story.astro finds the renderer by folder name.
 import type { z } from 'astro/zod';
 import * as fillInTheBlank from './fill-in-the-blank/schema';
+import * as matchPairs from './match-pairs/schema';
 import * as multipleChoice from './multiple-choice/schema';
 import * as sentenceScramble from './sentence-scramble/schema';
 import * as trueFalse from './true-false/schema';
@@ -33,4 +34,5 @@ export const challengeTypes: Record<string, ChallengeType> = {
   'word-scramble': wordScramble,
   'sentence-scramble': sentenceScramble,
   'fill-in-the-blank': fillInTheBlank,
+  'match-pairs': matchPairs,
 };
