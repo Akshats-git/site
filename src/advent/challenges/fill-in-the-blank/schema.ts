@@ -26,11 +26,13 @@ export const prepare = async (c: z.infer<typeof schema>, md: Markdown) => {
   const decoys = Object.keys(c.decoys);
   return {
     parts,
-    words: [...new Set([...parts.filter((_, i) => i % 2), ...decoys])].sort((a, b) => a.localeCompare(b)),
+    // One tile per blank (a word used twice gets two tiles), plus the decoys.
+    words: [...parts.filter((_, i) => i % 2), ...decoys].sort((a, b) => a.localeCompare(b)),
     decoys: Object.fromEntries(decoys.map((word, i) => [word, `decoy-${i}`])),
     correct: await md.block(c.correct),
     hints: {
       hint: await md.block(c.hint),
+      unfinished: await md.block('Fill every blank first.'),
       ...Object.fromEntries(await Promise.all(decoys.map(async (word, i) => [`decoy-${i}`, await md.block(c.decoys[word])]))),
     },
   };

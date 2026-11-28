@@ -2,18 +2,18 @@
 const { parts, words, decoys } = Astro.props as { parts: string[]; words: string[]; decoys: Record<string, string> };
 ---
 
-<p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Word bank</p>
-<ul class="mt-2 flex flex-wrap gap-2" data-decoys={JSON.stringify(decoys)}>
-  {words.map((word) => <li class="advent-tile">{word}</li>)}
-</ul>
+<p class="text-sm text-[var(--color-muted)]">Drag a word into a blank, or tap it to fill the next empty one. Tap a filled blank to put its word back.</p>
+<p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Word bank</p>
+<div data-bank class="mt-2 flex min-h-10 flex-wrap gap-2" data-decoys={JSON.stringify(decoys)}>
+  {words.map((word, i) => <button type="button" draggable="true" data-tile={i} class="advent-tile">{word}</button>)}
+</div>
 <p class="mt-5 text-lg leading-loose">
   {
     parts.map((part, i) =>
       i % 2 ? (
-        <select data-answer={part} required aria-label={`Blank ${(i + 1) / 2}`} class="advent-blank">
-          <option value="">______</option>
-          {words.map((word) => <option>{word}</option>)}
-        </select>
+        <button type="button" data-blank data-answer={part} aria-label={`Blank ${(i + 1) / 2}, empty`} class="advent-blank">
+          ______
+        </button>
       ) : (
         part
       ),
@@ -24,11 +24,58 @@ const { parts, words, decoys } = Astro.props as { parts: string[]; words: string
 <script>
   import { registerCheck } from '../../client';
 
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-type="fill-in-the-blank"]')) {
+    const blanks = [...form.querySelectorAll<HTMLButtonElement>('[data-blank]')];
+    const tile = (i: string) => form.querySelector<HTMLButtonElement>(`[data-tile="${i}"]`)!;
+    const empty = (blank: HTMLButtonElement) => {
+      if (blank.dataset.from) tile(blank.dataset.from).hidden = false;
+      delete blank.dataset.from;
+      blank.textContent = '______';
+      blank.setAttribute('aria-label', `Blank ${blanks.indexOf(blank) + 1}, empty`);
+    };
+    // Putting a word in a filled blank sends the old word back to the bank.
+    const fill = (blank: HTMLButtonElement, from: HTMLButtonElement) => {
+      empty(blank);
+      from.hidden = true;
+      blank.dataset.from = from.dataset.tile;
+      blank.textContent = from.textContent;
+      blank.setAttribute('aria-label', `Blank ${blanks.indexOf(blank) + 1}: ${from.textContent}. Tap to remove.`);
+    };
+
+    form.querySelector('[data-bank]')!.addEventListener('click', (event) => {
+      const from = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
+      const next = blanks.find((b) => !b.dataset.from);
+      if (from && !from.disabled && next) fill(next, from);
+    });
+    form.querySelector('[data-bank]')!.addEventListener('dragstart', (event) => {
+      const from = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
+      if (from) event.dataTransfer!.setData('text/plain', from.dataset.tile!);
+    });
+    for (const blank of blanks) {
+      blank.addEventListener('click', () => empty(blank));
+      blank.addEventListener('dragover', (event) => {
+        if (blank.disabled) return;
+        event.preventDefault();
+        blank.dataset.over = '';
+      });
+      blank.addEventListener('dragleave', () => delete blank.dataset.over);
+      blank.addEventListener('drop', (event) => {
+        event.preventDefault();
+        delete blank.dataset.over;
+        const i = event.dataTransfer!.getData('text/plain');
+        if (form.querySelector(`[data-tile="${i}"]`)) fill(blank, tile(i));
+      });
+    }
+  }
+
   registerCheck('fill-in-the-blank', (form) => {
     const decoys: Record<string, string> = JSON.parse(form.querySelector<HTMLElement>('[data-decoys]')!.dataset.decoys!);
-    for (const blank of form.querySelectorAll('select')) {
+    const blanks = [...form.querySelectorAll<HTMLButtonElement>('[data-blank]')];
+    if (blanks.some((b) => !b.dataset.from)) return 'unfinished';
+    for (const blank of blanks) {
       // The first wrong blank decides the hint: a decoy's own, or the general one.
-      if (blank.value !== blank.dataset.answer) return decoys[blank.value] ?? 'hint';
+      const word = blank.textContent!;
+      if (word !== blank.dataset.answer) return decoys[word] ?? 'hint';
     }
     return true;
   });
