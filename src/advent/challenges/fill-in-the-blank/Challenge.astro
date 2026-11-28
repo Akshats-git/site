@@ -1,5 +1,6 @@
 ---
-const { parts, words, decoys } = Astro.props as { parts: string[]; words: string[]; decoys: Record<string, string> };
+type Blank = { answer: string; group: string };
+const { parts, words, decoys } = Astro.props as { parts: (string | Blank)[]; words: string[]; decoys: Record<string, string> };
 ---
 
 <p class="text-sm text-[var(--color-muted)]">Drag a word into a blank, or tap it to fill the next empty one. Tap a filled blank to put its word back.</p>
@@ -10,8 +11,8 @@ const { parts, words, decoys } = Astro.props as { parts: string[]; words: string
 <p class="mt-5 text-lg leading-loose">
   {
     parts.map((part, i) =>
-      i % 2 ? (
-        <button type="button" data-blank data-answer={part} aria-label={`Blank ${(i + 1) / 2}, empty`} class="advent-blank">
+      typeof part === 'object' ? (
+        <button type="button" data-blank data-answer={part.answer} data-group={part.group} aria-label={`Blank ${(i + 1) / 2}, empty`} class="advent-blank">
           ______
         </button>
       ) : (
@@ -72,11 +73,17 @@ const { parts, words, decoys } = Astro.props as { parts: string[]; words: string
     const decoys: Record<string, string> = JSON.parse(form.querySelector<HTMLElement>('[data-decoys]')!.dataset.decoys!);
     const blanks = [...form.querySelectorAll<HTMLButtonElement>('[data-blank]')];
     if (blanks.some((b) => !b.dataset.from)) return 'unfinished';
-    for (const blank of blanks) {
-      // The first wrong blank decides the hint: a decoy's own, or the general one.
-      const word = blank.textContent!;
-      if (word !== blank.dataset.answer) return decoys[word] ?? 'hint';
-    }
-    return true;
+    // A decoy anywhere gets its own hint; otherwise every group (ungrouped blanks each on their own)
+    // must hold its answers, in any order.
+    const decoy = blanks.find((b) => b.textContent! in decoys);
+    if (decoy) return decoys[decoy.textContent!];
+    const groups: Record<string, { words: string[]; answers: string[] }> = {};
+    blanks.forEach((b, i) => {
+      const g = (groups[b.dataset.group || `#${i}`] ??= { words: [], answers: [] });
+      g.words.push(b.textContent!);
+      g.answers.push(b.dataset.answer!);
+    });
+    const sorted = (list: string[]) => list.sort().join('\n');
+    return Object.values(groups).every((g) => sorted(g.words) === sorted(g.answers)) || 'hint';
   });
 </script>

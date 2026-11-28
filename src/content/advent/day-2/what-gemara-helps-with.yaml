@@ -1,4 +1,8 @@
 type: fill-in-the-blank
-text: "Gemara helps with {cross-team interoperability}, {tooling orchestration} for {security and compliance}, and {history/traceability} in {regulated contexts}."
-correct: That’s the note, word for word.
-hint: Your *Back to Basics* notes from yesterday have this line. Which one is about teams, and which is about regulators?
+text: "Gemara helps with {cross-team interoperability|list}, {tooling orchestration for security and compliance|list}, and {history/traceability in regulated contexts|list}."
+decoys:
+  replacing your auditors: Gemara makes evidence easier to gather and trace, but an audit still ends with a person’s opinion.
+  one vendor’s compliance dashboard: Gemara is an open model and set of specifications. It lets tools from many vendors work together.
+  writing your policy for you: Your notes say policy is a compilation document. Gemara gives it structure, but your organization still decides what goes in it.
+correct: That’s the note. The order doesn’t matter, as long as you picked the three real ones.
+hint: Your *Back to Basics* notes from yesterday have this line.

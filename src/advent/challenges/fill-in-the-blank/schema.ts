@@ -2,7 +2,10 @@ import { z } from 'astro/zod';
 import type { Markdown } from '..';
 
 // A blank is its answer in braces: "An audit ends with a {human} opinion."
+// Blanks whose order doesn't matter (items in a list) share a group after a bar, and their
+// answers are accepted in any order among them: "{guidance|list}, {policy|list} and {audits|list}".
 const BLANK = /\{([^{}]+)\}/;
+const answerOf = (blank: string) => blank.split('|')[0];
 
 export const schema = z
   .strictObject({
@@ -15,19 +18,21 @@ export const schema = z
     hint: z.string(),
   })
   .superRefine((c, ctx) => {
-    const answers = c.text.split(BLANK).filter((_, i) => i % 2);
+    const answers = c.text.split(BLANK).filter((_, i) => i % 2).map(answerOf);
     for (const word of Object.keys(c.decoys)) {
       if (answers.includes(word)) ctx.addIssue({ code: 'custom', path: ['decoys', word], message: 'is also a blank\'s answer' });
     }
   });
 
 export const prepare = async (c: z.infer<typeof schema>, md: Markdown) => {
-  const parts = c.text.split(BLANK); // odd indexes are the blanks' answers
+  const parts = c.text.split(BLANK); // odd indexes are the blanks
+  const answers = parts.filter((_, i) => i % 2).map(answerOf);
   const decoys = Object.keys(c.decoys);
   return {
-    parts,
+    // Text, then { answer, group } for each blank, alternating.
+    parts: parts.map((part, i) => (i % 2 ? { answer: answerOf(part), group: part.split('|')[1] ?? '' } : part)),
     // One tile per blank (a word used twice gets two tiles), plus the decoys.
-    words: [...parts.filter((_, i) => i % 2), ...decoys].sort((a, b) => a.localeCompare(b)),
+    words: [...answers, ...decoys].sort((a, b) => a.localeCompare(b)),
     decoys: Object.fromEntries(decoys.map((word, i) => [word, `decoy-${i}`])),
     correct: await md.block(c.correct),
     hints: {
