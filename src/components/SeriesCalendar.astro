@@ -2,7 +2,7 @@
 // The series calendar: one door per day. A released day's door opens onto its guide; a locked door
 // shows only its date, so nothing about that day is in the built page until it releases. Shown on the
 // series page and at the end of each day page, where `current` marks that day's door.
-import { getAllGuides, href, type Guide } from '../lib/content';
+import { getAllGuides, getHiddenDays, href, type Guide } from '../lib/content';
 
 interface Props {
   intro: Guide;
@@ -11,6 +11,8 @@ interface Props {
 
 const { intro, current } = Astro.props;
 const released = (await getAllGuides()).filter((g) => g.data.series === intro.id);
+// Unreleased days that are written: their doors open only in preview mode (?preview=true).
+const hidden = (await getHiddenDays()).filter((g) => g.data.series === intro.id);
 // Day 1 falls on the intro's `start:` date.
 const dateOf = (n: number) => new Date(intro.data.start!.valueOf() + (n - 1) * 86_400_000);
 const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
@@ -26,6 +28,7 @@ const open = released.length;
     Array.from({ length: intro.data.days! }, (_, i) => {
       const date = dateOf(i + 1);
       const page = released.find((g) => g.data.day === i + 1);
+      const soon = hidden.find((g) => g.data.day === i + 1);
       return page ? (
         <li data-open>
           <a href={href(page)} aria-current={page.id === current ? 'page' : undefined} aria-label={`${longDate(date)}: ${page.data.title}`} title={page.data.title}>
@@ -33,10 +36,26 @@ const open = released.length;
           </a>
         </li>
       ) : (
-        <li data-locked>
+        <li data-locked data-preview={soon && href(soon)}>
           <span>{month(date)}</span> {date.getUTCDate()}
         </li>
       );
     })
   }
 </ol>
+
+<script>
+  import { previewOn } from '../lib/preview';
+
+  // In preview mode, a written but unreleased day's door links to its hidden page.
+  if (previewOn()) {
+    for (const door of document.querySelectorAll<HTMLElement>('.advent-doors li[data-preview]')) {
+      const a = document.createElement('a');
+      a.href = door.dataset.preview!;
+      a.append(...door.childNodes);
+      door.append(a);
+      door.removeAttribute('data-locked');
+      door.dataset.open = '';
+    }
+  }
+</script>

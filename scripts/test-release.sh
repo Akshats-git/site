@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Boundary builds for the release rule: builds the site as of each release edge and asserts which
-# Advent of Gemara day pages exist, how many calendar days are locked, and whether the banner shows.
+# Advent of Gemara days are released, how many calendar days are locked, and whether the banner shows.
+# An unreleased day is built as a hidden page (shown only with ?preview=true, src/lib/preview.ts):
+# noindexed, never linked or in the sitemap, and its title appears nowhere but its own page.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -15,20 +17,23 @@ check() {
   local want=1 page
   for page in "$@"; do
     if [[ $page == -- ]]; then want=0; continue; fi
-    if (( want )) && [[ ! -f dist/guides/$page.html ]]; then no "$page missing"; fi
+    if [[ ! -f dist/guides/$page.html ]]; then no "$page missing"; continue; fi
+    local hidden=0; grep -q 'data-preview-notice' "dist/guides/$page.html" && hidden=1
+    if (( want && hidden )); then no "released $page is still hidden"; fi
+    if (( ! want && ! hidden )); then no "$page is not hidden before its release"; fi
+    if (( ! want )) && ! grep -qF '<meta name="robots" content="noindex"' "dist/guides/$page.html"; then no "hidden $page is not noindex"; fi
     # Days are reached only through the series calendar, never listed as guides of their own.
     if grep -qE "/guides/$page[\"<]" dist/index.html dist/guides.html dist/topics/*.html; then no "$page is listed as a guide"; fi
-    if (( ! want )) && [[ -f dist/guides/$page.html ]]; then no "$page built before its release"; fi
-    if (( ! want )) && grep -qE "/guides/$page[\"<]" dist/sitemap-0.xml dist/index.html dist/guides.html dist/guides/advent-of-gemara.html; then
+    if (( ! want )) && { grep -qF "/guides/$page<" dist/sitemap-0.xml || grep -rqF "href=\"/guides/$page\"" dist; }; then
       no "unreleased $page is linked or in the sitemap"
     fi
-    # A locked day's title must not appear anywhere in the build: pages, metadata, feeds.
+    # A locked day's title must not appear anywhere in the build but its own hidden page.
     # Advent days live in src/content/advent/day-N/index.yaml; other guides are Markdown.
     local src=src/content/guides/$page.md
     [[ -f $src ]] || src=src/content/advent/${page#advent-of-gemara-}/index.yaml
     local title; title=$(sed -n 's/^title: *"\(.*\)"$/\1/p' "$src")
     [[ -n $title ]] || no "no quoted title: in $src"
-    if (( ! want )) && grep -rqF "$title" dist; then no "locked $page title \"$title\" is in the build"; fi
+    if (( ! want )) && grep -rlF "$title" dist | grep -vqx "dist/guides/$page.html"; then no "locked $page title \"$title\" is in the build"; fi
   done
   # The intro and its calendar are live the whole time; locked days show only their date.
   [[ -f dist/guides/advent-of-gemara.html ]] || no "the intro /guides/advent-of-gemara is missing"

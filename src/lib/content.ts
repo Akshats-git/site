@@ -30,6 +30,12 @@ export async function getAllGuides(): Promise<Guide[]> {
   );
 }
 
+/** Advent days not yet released (never drafts): built as hidden, noindexed pages that show only with
+ *  `?preview=true` (src/lib/preview.ts). They are never linked or listed, and the sitemap leaves them out. */
+export async function getHiddenDays(): Promise<Guide[]> {
+  return getCollection('guides', (e) => !!e.data.series && !e.data.draft && !isReleased(e.data.date));
+}
+
 /** Guides as listed anywhere: a series' days (`series:` set) are reached only through its calendar. */
 export async function getGuides(): Promise<Guide[]> {
   return (await getAllGuides()).filter((g) => !g.data.series);

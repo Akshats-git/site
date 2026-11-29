@@ -11,9 +11,11 @@ import { formatDate, formatMonth, getGuides, hasTag, type Guide, type Post } fro
 
 interface Props {
   entry: Post | Guide;
+  // An unreleased Advent day: the page says when it opens, and shows the day only with ?preview=true.
+  hidden?: boolean;
 }
 
-const { entry } = Astro.props;
+const { entry, hidden = false } = Astro.props;
 const { data } = entry;
 const authors = await getEntries(data.authors);
 const topics = await getEntries(data.tags);
@@ -78,9 +80,36 @@ if (guide && guide.faq.length > 0) {
 }
 ---
 
-<Layout title={`${data.title} — Revanite`} description={data.description} image={data.image} type="article" jsonLd={jsonLd}>
-  <article data-page={entry.id} class="border-t border-[var(--color-line)]">
+<Layout
+  title={hidden ? 'Advent of Gemara — Revanite' : `${data.title} — Revanite`}
+  description={hidden ? 'This day of Advent of Gemara is not open yet.' : data.description}
+  image={data.image}
+  type="article"
+  jsonLd={hidden ? [] : jsonLd}
+  noindex={hidden}
+>
+  {
+    hidden && published && (
+      <section data-preview-notice class="border-t border-[var(--color-line)]">
+        <div class="container-page py-24">
+          <p class="eyebrow">Advent of Gemara</p>
+          <h1 class="mt-4 text-4xl font-semibold tracking-tight">This day opens on {formatDate(published)}</h1>
+          <p class="mt-6 text-lg text-[var(--color-muted)]">
+            Come back then, or <a class="underline" href={section.href}>see the calendar</a>.
+          </p>
+        </div>
+      </section>
+    )
+  }
+  <article data-page={entry.id} data-preview-gate={hidden ? '' : undefined} hidden={hidden} class="border-t border-[var(--color-line)]">
     <div class="container-page py-16 md:py-20">
+      {
+        hidden && published && (
+          <p class="mb-8 rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-4 py-3 text-sm">
+            <strong>Preview.</strong> This day opens to the public on {formatDate(published)}. Until then, visitors without <code>?preview=true</code> see a “not open yet” page.
+          </p>
+        )
+      }
       <a
         href={section.href}
         class="inline-flex items-center gap-2 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-fg)]"
@@ -201,6 +230,18 @@ if (guide && guide.faq.length > 0) {
       )
     }
   </article>
+  {
+    hidden && (
+      <script>
+        import { previewOn } from '../lib/preview';
+
+        if (previewOn()) {
+          document.querySelector('[data-preview-notice]')?.remove();
+          document.querySelector<HTMLElement>('[data-preview-gate]')!.hidden = false;
+        }
+      </script>
+    )
+  }
 </Layout>
 
 <script>

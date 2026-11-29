@@ -1,12 +1,15 @@
 ---
 import Article from '../../layouts/Article.astro';
-import { getAllGuides, type Guide } from '../../lib/content';
+import { getAllGuides, getHiddenDays, type Guide } from '../../lib/content';
 
 export async function getStaticPaths() {
-  return (await getAllGuides()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return [
+    ...(await getAllGuides()).map((entry) => ({ params: { slug: entry.id }, props: { entry, hidden: false } })),
+    ...(await getHiddenDays()).map((entry) => ({ params: { slug: entry.id }, props: { entry, hidden: true } })),
+  ];
 }
 
-const { entry } = Astro.props as { entry: Guide };
+const { entry, hidden } = Astro.props as { entry: Guide; hidden: boolean };
 ---
 
-<Article entry={entry} />
+<Article entry={entry} hidden={hidden} />
