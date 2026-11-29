@@ -81,3 +81,9 @@ story: |
   3. All distributed toys and their software must be tracked on a central inventory.
 
   </aside>
+
+  “The Software Development team,” Sandabütz gestures to the five elves behind him, “will be responsible for following and enforcing the policy.”
+
+  You look through the little policy and share some thoughts with the SD team.
+
+  {% include "policy-good-and-bad.yaml" %}

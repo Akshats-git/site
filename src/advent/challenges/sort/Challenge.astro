@@ -1,0 +1,78 @@
+---
+const { prompt, bins, terms } = Astro.props as { prompt: string; bins: string[]; terms: { text: string; bin: number }[] };
+---
+
+<div class="prose" set:html={prompt} />
+<p class="mt-2 text-sm text-[var(--color-muted)]">Drag each term into a section, or tap a term and then tap a section. Tap a sorted term to put it back.</p>
+<p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Terms</p>
+<div data-drop="bank" class="mt-2 flex min-h-10 flex-wrap gap-2">
+  {terms.map(({ text, bin }) => <button type="button" draggable="true" data-tile data-key={bin} aria-pressed="false" class="advent-tile">{text}</button>)}
+</div>
+<div class="mt-5 grid gap-4 sm:grid-cols-2">
+  {
+    bins.map((name, i) => (
+      <div data-drop={i} class="advent-bin">
+        <button type="button" data-bin-label class="text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">{name}</button>
+        <div data-list class="mt-2 flex flex-wrap gap-2" />
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  import { registerCheck } from '../../client';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-type="sort"]')) {
+    const bank = form.querySelector<HTMLElement>('[data-drop="bank"]')!;
+    const listOf = (target: HTMLElement) => target.querySelector<HTMLElement>('[data-list]') ?? target;
+    const unpick = () => form.querySelectorAll('[aria-pressed="true"]').forEach((t) => t.setAttribute('aria-pressed', 'false'));
+
+    form.addEventListener('click', (event) => {
+      const el = event.target as HTMLElement;
+      const tile = el.closest<HTMLButtonElement>('[data-tile]');
+      if (tile?.disabled) return;
+      if (tile && tile.parentElement !== bank) return bank.append(tile), unpick(); // a sorted term goes back
+      if (tile) {
+        const was = tile.getAttribute('aria-pressed') === 'true';
+        unpick();
+        return tile.setAttribute('aria-pressed', String(!was));
+      }
+      const bin = el.closest<HTMLElement>('.advent-bin');
+      const picked = form.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+      if (bin && picked) listOf(bin).append(picked), unpick();
+    });
+    form.addEventListener('dragstart', (event) => {
+      const tile = (event.target as HTMLElement).closest<HTMLElement>('[data-tile]');
+      if (!tile) return;
+      unpick();
+      tile.dataset.dragging = '';
+      event.dataTransfer!.setData('text/plain', tile.textContent!);
+    });
+    form.addEventListener('dragend', () => form.querySelector('[data-dragging]')?.removeAttribute('data-dragging'));
+    for (const target of form.querySelectorAll<HTMLElement>('[data-drop]')) {
+      target.addEventListener('dragover', (event) => {
+        if (!form.querySelector('[data-dragging]')) return;
+        event.preventDefault();
+        target.dataset.over = '';
+      });
+      target.addEventListener('dragleave', () => delete target.dataset.over);
+      target.addEventListener('drop', (event) => {
+        event.preventDefault();
+        delete target.dataset.over;
+        const tile = form.querySelector<HTMLElement>('[data-dragging]');
+        if (tile) listOf(target).append(tile);
+      });
+    }
+  }
+
+  // Terms in the wrong section go back to the bank.
+  registerCheck('sort', (form) => {
+    const bank = form.querySelector<HTMLElement>('[data-drop="bank"]')!;
+    if (bank.querySelector('[data-tile]')) return 'unfinished';
+    const wrong = [...form.querySelectorAll<HTMLElement>('.advent-bin [data-tile]')].filter(
+      (t) => t.dataset.key !== t.closest<HTMLElement>('[data-drop]')!.dataset.drop,
+    );
+    wrong.forEach((t) => bank.append(t));
+    return !wrong.length || 'hint';
+  });
+</script>

@@ -1,0 +1,11 @@
+type: sort
+prompt: Which papers are catalogs, and which are logs?
+bins:
+  Catalogs:
+    - Control Catalog
+    - Threat Catalog
+  Logs:
+    - Evaluation Log
+    - Audit Log
+correct: Catalogs say what to check. Logs say what happened.
+hint: The ones that went back were in the wrong pile.

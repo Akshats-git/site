@@ -8,6 +8,7 @@ import * as matchPairs from './match-pairs/schema';
 import * as multipleChoice from './multiple-choice/schema';
 import * as multipleSelect from './multiple-select/schema';
 import * as sentenceScramble from './sentence-scramble/schema';
+import * as sort from './sort/schema';
 import * as trueFalse from './true-false/schema';
 import * as wordScramble from './word-scramble/schema';
 
@@ -37,4 +38,5 @@ export const challengeTypes: Record<string, ChallengeType> = {
   'sentence-scramble': sentenceScramble,
   'fill-in-the-blank': fillInTheBlank,
   'match-pairs': matchPairs,
+  sort,
 };

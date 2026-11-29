@@ -1,0 +1,16 @@
+type: sort
+prompt: What does Sandy’s policy get right, and what’s missing?
+bins:
+  Good:
+    - Scans before toys enter Distribution
+    - Tracks every toy on a central inventory
+    - Covers toys assembled or made by magic here
+  Bad:
+    - Says patches “should” happen, not “must”
+    - No owner or deadline for a patch
+    - Nothing for flaws found after toys ship
+    - No way to grant an exception
+    - No record kept that a scan happened
+    - No guidance or requirements behind it
+correct: A good start, with real gaps. Most of them are things an audit will ask about.
+hint: The terms that went back to the bank were in the wrong section. Read the three lines of the policy again. What does it say, and what does it leave out?
