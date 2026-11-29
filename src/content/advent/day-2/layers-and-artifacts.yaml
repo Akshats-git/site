@@ -1,16 +1,14 @@
-type: match-pairs
-prompt: Match each layer of the Gemara model to its artifact types.
-pairs:
-  - [Layer 1, Guidance Catalog]
-  - [Layer 1, Vector Catalog]
-  - [Layer 1, Principle Catalog]
-  - [Layer 2, Capability Catalog]
-  - [Layer 2, Threat Catalog]
-  - [Layer 2, Control Catalog]
-  - [Layer 3, Risk Catalog]
-  - [Layer 3, Policy]
-  - [Layer 5, Evaluation Log]
-  - [Layer 6, Enforcement Log]
-  - [Layer 7, Audit Log]
+type: fill-in-the-blank
+text: |
+  Layer 1 | Vector Catalog, Principle Catalog, Guidance Catalog
+  Layer 2 | Capability Catalog, Threat Catalog, {Control Catalog}
+  Layer 3 | Risk Catalog, {Policy}
+  Layer 4 | Software Development Lifecycle
+  Layer 5 | {Evaluation Log}
+  Layer 6 | Enforcement Log
+  Layer 7 | {Audit Log}
+decoys:
+  Compliance Report: Gemara has no compliance report. Which artifact records an audit?
+  Threat Model: Close, but Gemara’s Layer 2 threat artifact is the Threat Catalog, and it’s already on the table.
 correct: That’s the whole model, from guidance up to the audit log.
-hint: Not a pair. Layer 1 is guidance, Layer 2 is what a system does and what can go wrong, Layer 3 is risk and policy, and Layers 5 to 7 are logs.
+hint: Layer 2 says what to check, Layer 3 decides what applies, and Layers 5 to 7 are logs of what happened.

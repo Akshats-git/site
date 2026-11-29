@@ -6,6 +6,9 @@ import type { Markdown } from '..';
 // answers are accepted in any order among them: "{guidance|list}, {policy|list} and {audits|list}".
 const BLANK = /\{([^{}]+)\}/;
 const answerOf = (blank: string) => blank.split('|')[0];
+// Each line of `text` is its own line on the page. When every line has a bar outside braces
+// ("Layer 2 | Capability Catalog, {Control Catalog}"), the text is a table and the bars split cells.
+const CELL = /\|(?![^{]*\})/;
 
 export const schema = z
   .strictObject({
@@ -25,12 +28,18 @@ export const schema = z
   });
 
 export const prepare = async (c: z.infer<typeof schema>, md: Markdown) => {
-  const parts = c.text.split(BLANK); // odd indexes are the blanks
-  const answers = parts.filter((_, i) => i % 2).map(answerOf);
+  const answers = c.text.split(BLANK).filter((_, i) => i % 2).map(answerOf);
   const decoys = Object.keys(c.decoys);
+  const lines = c.text.trim().split('\n');
+  const table = lines.length > 1 && lines.every((l) => CELL.test(l));
+  let n = 0;
+  // Text, then { answer, group, n } for each blank, alternating.
+  const toParts = (s: string) =>
+    s.split(BLANK).map((part, i) => (i % 2 ? { answer: answerOf(part), group: part.split('|')[1] ?? '', n: ++n } : part));
   return {
-    // Text, then { answer, group } for each blank, alternating.
-    parts: parts.map((part, i) => (i % 2 ? { answer: answerOf(part), group: part.split('|')[1] ?? '' } : part)),
+    table,
+    // Rows of cells of parts. Without a table, each row has one cell.
+    rows: lines.map((l) => (table ? l.split(CELL).map((cell) => cell.trim()) : [l]).map(toParts)),
     // One tile per blank (a word used twice gets two tiles), plus the decoys.
     words: [...answers, ...decoys].sort((a, b) => a.localeCompare(b)),
     decoys: Object.fromEntries(decoys.map((word, i) => [word, `decoy-${i}`])),

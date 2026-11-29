@@ -1,0 +1,31 @@
+---
+const { id, question, options, answers } = Astro.props;
+---
+
+<div class="prose" set:html={question} />
+<p class="mt-2 text-sm text-[var(--color-muted)]">Mark all that apply.</p>
+<fieldset class="mt-4 grid gap-2" data-answers={answers}>
+  <legend class="sr-only">Mark all that apply</legend>
+  {
+    (options as string[]).map((html, i) => (
+      <label class="advent-choice">
+        <input type="checkbox" name={id} value={String(i)} />
+        <span set:html={html} />
+      </label>
+    ))
+  }
+</fieldset>
+
+<script>
+  import { registerCheck } from '../../client';
+
+  registerCheck('multiple-select', (form) => {
+    const right = form.querySelector('fieldset')!.dataset.answers!.split(',');
+    const ticked = [...form.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value);
+    // A wrong tick gets its own hint first; then a missing right one.
+    if (!ticked.length) return 'none';
+    const wrong = ticked.find((v) => !right.includes(v));
+    if (wrong) return `option-${wrong}`;
+    return right.every((v) => ticked.includes(v)) || 'missing';
+  });
+</script>

@@ -1,0 +1,6 @@
+---
+// One blank of a fill-in-the-blank challenge. Its script lives in Challenge.astro.
+const { answer, group, n } = Astro.props as { answer: string; group: string; n: number };
+---
+
+<button type="button" data-blank data-answer={answer} data-group={group} aria-label={`Blank ${n}, empty`} class="advent-blank">______</button>

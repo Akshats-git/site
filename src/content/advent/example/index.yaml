@@ -9,7 +9,7 @@
 # is a challenge, and each must be included exactly once.
 #
 # Challenge types (src/advent/challenges/): true-false, multiple-choice, word-scramble,
-# sentence-scramble, fill-in-the-blank and match-pairs. See this directory's challenge files for each one's fields.
+# multiple-select, sentence-scramble, fill-in-the-blank and match-pairs. See this directory's challenge files for each one's fields.
 title: "Practice Day: The Missing Log"
 description: "Find out who wrote the audit log on the workshop floor."
 # Releases at 05:00 UTC on this date. A day-N directory must carry the date the calendar shows for day N.
@@ -48,5 +48,9 @@ story: |
   Pinned under the motto is a list of who fills in what. The pins have fallen out.
 
   {% include "match-the-logs.yaml" %}
+
+  Two of the papers on the desk are logs. The rest is reference material.
+
+  {% include "which-logs.yaml" %}
 
   That's the trail. Tomorrow we follow it back to the guidance it all started from.

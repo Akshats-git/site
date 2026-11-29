@@ -18,8 +18,6 @@ story: |
 
   You can’t make out any more quite yet, so you return to your notes.
 
-  *Back to Basics* is written in title font at the top.
-
   > Gemara is a philosophical model for automated risk assessment. The technical ecosystem includes document specifications and software development kits (SDKs).
 
   It’s old news, but you need it memorized to distill it for the client.
@@ -44,21 +42,21 @@ story: |
 
   “Ho, ho, ho! Merry Christmas!” Santa says with a jolly grin and a pat on his plump belly. “Well, it will be a merry Christmas — with your help!”
 
-  You greet Santa for the second time in your life… twice more than any human is likely to ever have the chance.
+  You greet Santa for the second time… twice more than nearly any human in the past 1600 years.
 
-  The red coated man scatters a bag of carrots onto the floor of the ice tunnel, then turns his back and gestures for you to follow.
+  The red-clothed man scatters a bag of carrots onto the floor of the ice tunnel, then turns his back and gestures for you to follow.
 
   “Listen, friend,” Santa leans down to whisper conspiratorily. “You’ve seen some clues tonight already, but I’ll make you a deal. If you set up a system that keeps me out of trouble with the Europeans, I promise to tell you how we pull off the Christmas distribution. And I’ll make you another promise — it’ll blow your stockings off. It’s nothing like you’ve seen in any of the fairy tales or Christmas movies.”
 
-  Santa leads you through a long tunnel, chatting the entire way about nothing at all. Candies and toys seem to be his favorite topics, with no surprises in the conversation at all. You’re surprised, however, to notice that the tunnel you walk along has ample signage with magical lighting, marking directions at every fork. The forks always lead backwards, though. Your path is leading toward the center of something massive.
+  Santa leads you for more than a hundred meters underground. The magically-lit tunnel is filled with signage throughout, marking directions at every fork. The forks always split behind you, though. Your path is leading toward the center of something massive.
 
-  After what feels like forever in the disorienting white tunnel, your path ends at a large steel door with the number one painted in red from top to bottom.
+  The path ends at a wide steel door with the number one painted in red from top to bottom.
 
-  Santa opens the door and you’re met with a wave of heat.
+  Santa opens the door and you’re met with a wave of warmth.
 
-  “The magic down here keeps the ice from melting,” Santa smiles, “But elves work best in the comfort of a warm workshop.”
+  “The magic down here keeps the ice from melting,” Santa smiles, “and elves work best in the comfort of a warm workshop.”
 
-  Impossible daylight fills the hall, coming in from windows that can’t possibly lead outdoors. Hardwood floors line the hall, leading to a broad staircase with steps sized just a bit too large for an elf and a bit too small for Santa’s large stature. Apparently human-sized steps are the perfect middle-ground for the two antonymous creatures.
+  Impossible daylight fills the hall, coming in from windows that can’t possibly lead outdoors. Hardwood floors line the hall, leading to a broad staircase with steps sized just a bit too large for an elf and a bit too small for Santa’s large stature. Apparently human-sized steps are the perfect middle-ground for the two creatures.
 
   Just before reaching the top of the staircase, you notice something odd. A pair of rails runs along each wall of the staircase, just above the floor.
 
@@ -74,13 +72,13 @@ story: |
 
   The creature that sits in front of you is humanoid, but like Santa… not quite human. He isn’t like any dwarf you’ve ever met, and he doesn’t look like a child or anything that a human actor could accurately portray. It’s like staring at an alien and a familiar face at the same time — the uncanny valley brought to life in front of you.
 
-  Standing up from behind the desk, he reaches barely four feet nine inches, carrying a slender, lithe frame of perhaps a hundred pounds. His entire body looks like an impossible evolutionary collage: long, wiry limbs and hunched, primitive shoulders that belong to an ape from three million years ago.
+  Rising from behind the desk, he stands about four and a half feet tall, carrying a slender, lithe frame of perhaps a hundred pounds. His entire body looks like an impossible evolutionary collage: long, wiry limbs and hunched, primitive shoulders that belong to an ape from three million years ago.
 
   His smile looks foreign, impossible to discern.
 
   “I’m not going to say I’m excited to have you here, but I’m optimistic that we’ll get this all sorted out in a jiffy.”
 
-  He extends a hand across the desk. His impossibly long arms carry hands and fingers that looked nearly identical to your own. As you shake his hand, you feel like it might pop right off… like a man’s hand on a child’s wrist.
+  He extends a hand across the desk. His impossibly long arms carry hands and fingers that look nearly identical to your own. As you shake his hand, you feel like it might pop right off… like a man’s hand on a child’s wrist.
 
   Beneath a heavy, shelf-like brow ridge sits a shockingly compact head, the size of a grapefruit. His nose is flat and his jaw juts forward with primal strength, yet when he offers a faint half-smile, he reveals a neat row of small, human-shaped teeth.
 
@@ -94,9 +92,13 @@ story: |
 
   “My name comes from a nickname my father received when he used to play tricks on townsfolk perhaps one or two hundred years before I was born. The sand sprite, they called him.”
 
-  “Humans depend on their big brains,” Santa laughs, “And elves rely on the Otherworld. I have both! Best of both worlds.”
+  “Humans depend on their big brains,” Santa laughs, “and elves rely on the Otherworld. I have both! Best of both worlds.”
 
-  Sandabütz shakes his head at Santa’s comment. “So tell me about this solution of yours. I believe it’s called Gemara, if Santa’s notes were accurate.”
+  Sandabütz shakes his head at Santa’s comment. “I’ll take it from here, Santa. I’m sure you have other important business to attend to.”
+
+  Santa laughs heartily and bids the both of you farewell, before dematerializing into a stream of sparkling magic energy that floats out through the open door.
+
+  The elf turns to stare straight at you. “So tell me about this solution of yours. Santa tells me it’s called Gemara.”
 
   {% include "what-is-gemara.yaml" %}
 
@@ -108,10 +110,28 @@ story: |
 
   {% include "tools-you-build.yaml" %}
 
-  Sandabütz tilts his head. “So what’s the difference between Gemara and the same old building and buying that people in the security and compliance have always done?”
+  Sandabütz tilts his head. “So what’s the difference between Gemara and the same old building and buying that people in security and compliance have always done?”
 
   {% include "where-gemara-differs.yaml" %}
 
-  Sandabütz scratches his chin, thoughtfully. “Okay, what do I need to understand about Audits?”
+  Sandabütz squints his eyes. “Enlighten me.”
 
-  {% include "what-is-an-audit.yaml" %}
+  {% include "audits-need-evidence.yaml" %}
+
+  “So it’s not just a bunch of file formats or specifications… but also you can’t get the full value without the specs.” The senior elf is nodding as he speaks now, and looking off to the side as if he’s about to decide something.
+
+  “I have one critical question,” he turns to stare you down. “I’m pursuing two goals here. Closely aligned, but different. The entire North Pole needs to get the presents out on Christmas day, and Santa’s the only one who can harness that particular magic. But Santa insists that he won’t send out the presents unless he knows that we won’t get into hot water with a major government. You can ask me about how that impacts the magic another day… but you see my two goals. We have to make sure our system is robust enough to avoid a fine… and we have to convince Santa of it by Christmas Eve.”
+
+  Sensing that you understand the gravity of the situation, Sandabütz asks, “So how do we pull off both?”
+
+  {% include "two-goals.yaml" %}
+
+  Sandy drums his long fingers on the desk. “I wrote a policy before you got here, so we should start there instead.”
+
+  {% include "policy-is-a-compilation.yaml" %}
+
+  Sandy squints again. “Fine. What’s this about layers?”
+
+  {% include "what-the-layers-are.yaml" %}
+
+  “This all sounds fine.” The elf stands, suddenly ending the conversation. “You’re gonna have to get my team up to speed in a hurry. We’ll start tomorrow afternoon, since you’re probably exhausted from the travel. I’ll walk you to your lodging.”

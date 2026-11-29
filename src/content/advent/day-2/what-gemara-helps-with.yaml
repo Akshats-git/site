@@ -1,8 +1,8 @@
 type: fill-in-the-blank
-text: "Gemara helps with {cross-team interoperability|list}, {tooling orchestration for security and compliance|list}, and {history/traceability in regulated contexts|list}."
+text: "Gemara helps with {cross-team interoperability|list}, {tooling orchestration|list} for {security and compliance}, and {history/traceability|list} in {regulated contexts}."
 decoys:
-  replacing your auditors: Gemara makes evidence easier to gather and trace, but an audit still ends with a person’s opinion.
-  one vendor’s compliance dashboard: Gemara is an open model and set of specifications. It lets tools from many vendors work together.
-  writing your policy for you: Your notes say policy is a compilation document. Gemara gives it structure, but your organization still decides what goes in it.
-correct: That’s the note. The order doesn’t matter, as long as you picked the three real ones.
-hint: Your *Back to Basics* notes from yesterday have this line.
+  manual reviews: Gemara is about automating risk assessment. It cuts down on manual reviews rather than adding them.
+  spreadsheet tracking: Gemara replaces spreadsheet tracking with machine-readable documents.
+  vendor selection: Gemara lets tools from many vendors work together. Picking a vendor isn’t what it’s for.
+correct: That’s the note.
+hint: It’s the second line of yesterday’s notes. The three things Gemara helps with can go in any order.

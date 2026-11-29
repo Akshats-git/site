@@ -1,0 +1,11 @@
+type: fill-in-the-blank
+text: |
+  “Santa’s confidence comes from the {Audit}: one opinion, backed by evidence, at a single point in time.
+  Staying out of trouble after the sleigh leaves comes from {continuous monitoring}.
+  These are built from {the same} pieces, so we start with the end in mind. We look at what a finished Audit needs, then build every piece it depends on.”
+decoys:
+  different: If they were built from different pieces, you’d have to build everything twice before Christmas Eve.
+  Evaluation: An evaluation is one check. Santa wants a single opinion that rolls all of them up.
+  Policy: Policy says what should happen. Santa wants proof that it did.
+correct: Two goals, one set of pieces.
+hint: One goal is a single sign-off before Christmas Eve. The other has to keep going for years.

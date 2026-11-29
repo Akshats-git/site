@@ -1,0 +1,8 @@
+type: fill-in-the-blank
+text: "Audits rely on {evidence}. You could put a link to {evaluator} results or ask engineers to give you {screenshots} and that might keep some folks happy. But you can’t {automate} that, and you definitely can’t get true {traceability} or integration with {continuous monitoring} without something like the {Gemara} specifications."
+decoys:
+  opinions: An audit ends with an opinion, but it has to rest on something firmer. What does an auditor collect?
+  policy: Policy says what the audit checks against. This sentence is about what proves it was followed.
+  budgets: Budgets won’t convince an auditor of anything.
+correct: Screenshots might keep some folks happy for a day. Machine-readable evidence keeps working after the sleigh leaves.
+hint: Read it as Sandy would. What does an audit collect, who produces results, and what can’t you do with a pile of screenshots?

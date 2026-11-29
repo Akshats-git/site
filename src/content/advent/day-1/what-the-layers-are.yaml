@@ -1,0 +1,12 @@
+type: multiple-select
+question: The Gemara layers are…
+options:
+  - text: A loose philosophical structure to organize common business activities.
+    answer: true
+  - text: Presented in a sequence you should follow when doing related activities.
+    hint: The layers aren’t a to-do list. You can start wherever you need to, as you’re about to do with this audit.
+  - text: A strict philosophy to define a new way of doing governance, risk, and compliance (GRC).
+    hint: Gemara organizes work that organizations already do. It doesn’t ask them to reinvent GRC.
+  - text: Presented in a stacked manner to indicate the elements needed to fully complete higher layers.
+    answer: true
+correct: A loose structure, stacked so each layer draws on the ones beneath it.

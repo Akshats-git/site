@@ -6,9 +6,9 @@ tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  The next morning you wake in perhaps the quietest bedroom on the planet. Breakfast is set out on a tray beside the room, covered to stay warm. Spiced tea and sugar-dusted cookies sit beside all the typical breakfast confections you enjoy on your best day at home. Your phone says that you’ve slept in nearly until lunch, although you’re not yet sure how time zones translate from home to here.
+  The next morning you wake in perhaps the quietest bedroom on the planet. Breakfast is set out on a tray outside the room, covered to stay warm. Spiced tea and sugar-dusted cookies sit beside all the typical breakfast confections you enjoy on your best day at home. Your phone says that you’ve slept in nearly until lunch, although you’re not yet sure how time zones translate from home to here.
 
-  No other indicators appear to tell you what’s expected after eating, so you begin to wander through the sprawling lodge. Thick wooden beams hold high ceilings with warm lights bathing every inch in a warm glow. Each room and hall is filled with holly, and gentle royalty-free Christmas music plays from hidden speakers everywhere you go. Near the entrance, a large open space is filled with the warmth of a basin fire in the center of the room.
+  No other indicators appear to tell you what’s expected after eating, so you begin to wander through the sprawling lodge. Thick wooden beams hold high ceilings with warm lights bathing every inch in a soft glow. Each room and hall is filled with holly, and gentle royalty-free Christmas music plays from hidden speakers everywhere you go. Near the entrance, a large open space is filled with the warmth of a basin fire in the center of the room.
 
   The cabin was made for the last human visitors. If Santa’s meandering stories are anything to go by, this building has likely been unused since the height of the Cold War when a large construction crew was brought to the North Pole. Through either an efficient use of magic or quick hard work, the elves have brought the cabin up to the quality of the world’s finest ski resort — just for you.
 
@@ -34,30 +34,50 @@ story: |
 
   Gemara audits are structured, but there’s nothing particularly foreign in there. And engineers all understand monitoring… Continuous Compliance Monitoring is just a different flavor of the same candy.
 
-  But your notes say that some organizations are more comfortable entering the discussion at Layer 3, where they can dig in to their own Risks and start building a custom Policy.
+  But your notes say that some organizations are more comfortable entering the discussion at Layer 3, where they can dig into their own Risks and start building a custom Policy.
 
-  Of course every team gets different value based on the task they’re directly responsible for on a daily basis. But this team of elves doesn’t seem to have any role delegation for security or compliance.
+  Of course every team gets different value based on the task they’re responsible for on a daily basis. But this team of elves doesn’t seem to have any role delegation for security or compliance.
 
   {% include "where-to-start.yaml" %}
 
   You lock in the answer in your mind. The team needs to have some form of continuous monitoring for the long-term compliance, but right now their big boss is asking for a green light on Christmas Eve. That means they’re under the gun to get an Audit across the finish line.
 
-  You crack open the documentation for Gemara Audits, and you’re met with a wall of pseudo-code that looks like a mix between Go code and a spilled Lego box.
+  You crack open the documentation for Gemara Audits, and you’re met with a wall of pseudo-code that looks like a mix between Go code and a spilled LEGO box.
 
   CUE. Configure Unify Execute. It’s the Gemara maintainers’ weapon of choice to author specifications in a way that can be automatically integrated into validation tools or logic type generators.
 
-  The only realistic alternative to CUE would be JSON Schema, but neither one is more or less readable to a layman. This definitely isn’t the place to start your coaching with the elves.
+  An alternative to CUE would be JSON Schema, but neither one is more or less readable to a layman, and they each have tradeoffs. While tempting, this isn’t the place to start your coaching with the elves.
 
   You pull up an example audit file instead. It’s a big JSON file full of URL references to other documents. A lot of other documents. The criteria section holds a list of references to guidance, controls, and policies. The evidence section links to evaluation and enforcement logs. And a bunch of other fields come together to provide the structured opinion of the auditor.
 
   It takes nearly a minute before you find the useful parts that actually say whether the document demonstrates a passing or failing audit. This is going to turn off the elves if you throw them in the deep end right away.
 
-  You make a note to come back to this later with a visualization tool instead of raw YAML or JSON. It’ll help the elves to have some basic understanding of the machine-readable structure, but the basic concept is the only part they need to understand before getting into other topics.
+  You make a note to come back to this later with a visualization tool instead of raw YAML or JSON. It’ll help the elves to have some basic understanding of the machine-readable structure, but the concept is all they need to understand before moving into other topics.
 
-  You flip back to the Gemara Lexicon on the project’s website to remember how the Gemara Whitepaper defined Audits.
+  You flip back to the Gemara Lexicon on the project’s website to remember how Audits are defined.
 
   {% include "audit-definition.yaml" %}
 
-  Audits roll up everything from previous activities the organization is in, so you know you’ll need to coach the elves on that part as well. You look up at the mosaic of stars and try to rebuild the whole Gemara model in your mind.
+  Audits roll up everything from the organization’s earlier activities, so you know you’ll need to coach the elves on that part as well. You look up at the mosaic of stars and try to rebuild the whole Gemara model in your mind.
 
   {% include "layers-and-artifacts.yaml" %}
+
+  Before you can continue studying, a door is opened on a nearby building. A beam of light splashes across the ice as small creature emerges.
+
+  “Hi there,” the diminutive voice shouts, “Could you come with me, please?”
+
+  You do as you’re instructed, following the elf through the cold afternoon darkness until you reach a building with SD painted in a decorative Christmas-themed font along the side.
+
+  Inside, you’re greeted by five more other elves.
+
+  Sandabütz leads the conversation and after a bit of no-nonsense introductions, he pulls out a hand written document with large letters forming a title at the top.
+
+  <aside class="elf-note">
+
+  **Policy for Toys with Software Built or Assembled at the North Pole**
+
+  1. Scan all software for known vulnerabilities before the toy enters Distribution.
+  2. If any vulnerabilities are found the they should be patched before going out.
+  3. All distributed toys and their software must be tracked on a central inventory.
+
+  </aside>

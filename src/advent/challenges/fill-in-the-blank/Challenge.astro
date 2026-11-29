@@ -1,6 +1,8 @@
 ---
-type Blank = { answer: string; group: string };
-const { parts, words, decoys } = Astro.props as { parts: (string | Blank)[]; words: string[]; decoys: Record<string, string> };
+import Blank from './Blank.astro';
+
+type Part = string | { answer: string; group: string; n: number };
+const { table, rows, words, decoys } = Astro.props as { table: boolean; rows: Part[][][]; words: string[]; decoys: Record<string, string> };
 ---
 
 <p class="text-sm text-[var(--color-muted)]">Drag a word into a blank, or tap it to fill the next empty one. Tap a filled blank to put its word back.</p>
@@ -8,19 +10,32 @@ const { parts, words, decoys } = Astro.props as { parts: (string | Blank)[]; wor
 <div data-bank class="mt-2 flex min-h-10 flex-wrap gap-2" data-decoys={JSON.stringify(decoys)}>
   {words.map((word, i) => <button type="button" draggable="true" data-tile={i} class="advent-tile">{word}</button>)}
 </div>
-<p class="mt-5 text-lg leading-loose">
-  {
-    parts.map((part, i) =>
-      typeof part === 'object' ? (
-        <button type="button" data-blank data-answer={part.answer} data-group={part.group} aria-label={`Blank ${(i + 1) / 2}, empty`} class="advent-blank">
-          ______
-        </button>
-      ) : (
-        part
-      ),
-    )
-  }
-</p>
+{
+  table ? (
+    <table class="mt-5 w-full border-collapse text-left text-base">
+      <tbody>
+        {rows.map((cells) => (
+          <tr class="border-b border-[var(--color-line)]">
+            {cells.map((parts, c) => (
+              <td class:list={['px-2 py-2 align-middle leading-loose', c === 0 && 'whitespace-nowrap font-semibold']}>
+                {parts.map((part) => (typeof part === 'object' ? <Blank {...part} /> : part))}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ) : (
+    <p class="mt-5 text-lg leading-loose">
+      {rows.map(([parts], r) => (
+        <>
+          {r > 0 && <br />}
+          {parts.map((part) => (typeof part === 'object' ? <Blank {...part} /> : part))}
+        </>
+      ))}
+    </p>
+  )
+}
 
 <script>
   import { registerCheck } from '../../client';

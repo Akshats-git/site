@@ -1,0 +1,10 @@
+type: multiple-select
+question: Which of these are logs?
+options:
+  - text: Evaluation Log
+    answer: true
+  - text: Control Catalog
+    hint: A catalog lists what could be checked. A log records what happened.
+  - text: Audit Log
+    answer: true
+correct: Both logs record what happened. The catalog says what to check.
