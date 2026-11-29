@@ -3,7 +3,7 @@ text: |
   Layer 1 | Vector Catalog, Principle Catalog, Guidance Catalog
   Layer 2 | Capability Catalog, Threat Catalog, {Control Catalog}
   Layer 3 | Risk Catalog, {Policy}
-  Layer 4 | Software Development Lifecycle
+  Layer 4 | Sensitive Activities
   Layer 5 | {Evaluation Log}
   Layer 6 | Enforcement Log
   Layer 7 | {Audit Log}

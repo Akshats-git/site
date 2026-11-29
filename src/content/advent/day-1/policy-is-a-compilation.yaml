@@ -2,7 +2,7 @@ type: multiple-choice
 question: What should Sandy know about a well formed organizational policy?
 options:
   - text: It’s really hard to write, and we might need to throw his progress away.
-    hint: It takes work, but nothing Sandy wrote has to go to waste. A policy pulls together pieces that may already exist.
+    hint: "Not quite: his work won’t be thrown away. It’ll be incorporated and reshaped as the lower layers come together."
   - text: It’s a compilation document that points to lower-layer resources to inform the Audit.
     answer: true
   - text: We’ll need granular policies for every team and every toy.
