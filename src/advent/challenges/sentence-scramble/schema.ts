@@ -28,22 +28,30 @@ export const schema = z
   .strictObject({
     type: z.literal('sentence-scramble'),
     prompt: z.string(),
-    answer: z.string().refine((s) => words(s).length >= 2, 'needs at least two words'),
+    // One sentence, or a list of every order that counts as right (same words in each); tiles come from the first.
+    answer: z.union([z.string(), z.array(z.string()).min(1)]).transform((a) => (typeof a === 'string' ? [a] : a)),
     // Left out, the words are shuffled at build time, the same on every build.
     scrambled: z.string().optional(),
     correct: z.string(),
     // Wrong orders can't be listed, so one hint for all of them.
     hint: z.string(),
   })
-  .refine((c) => c.scrambled === undefined || sameWords(c.scrambled, c.answer), {
-    path: ['scrambled'],
-    message: 'must hold exactly the words of `answer`',
+  .superRefine((c, ctx) => {
+    const [first, ...rest] = c.answer;
+    if (words(first).length < 2) ctx.addIssue({ code: 'custom', path: ['answer'], message: 'needs at least two words' });
+    rest.forEach((a, i) => {
+      if (!sameWords(a, first)) ctx.addIssue({ code: 'custom', path: ['answer', i + 1], message: 'must hold exactly the words of the first answer' });
+    });
+    if (c.scrambled !== undefined && !sameWords(c.scrambled, first)) {
+      ctx.addIssue({ code: 'custom', path: ['scrambled'], message: 'must hold exactly the words of `answer`' });
+    }
   });
 
 export const prepare = async (c: z.infer<typeof schema>, md: Markdown) => ({
   prompt: await md.block(c.prompt),
-  answer: normalize(c.answer),
-  tiles: c.scrambled ? words(c.scrambled) : shuffle(words(c.answer), c.answer),
+  // Normalized sentences never hold a newline, so one attribute carries them all.
+  answers: c.answer.map(normalize).join('\n'),
+  tiles: c.scrambled ? words(c.scrambled) : shuffle(words(c.answer[0]), c.answer[0]),
   correct: await md.block(c.correct),
   hints: { hint: await md.block(c.hint) },
 });

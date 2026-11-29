@@ -1,11 +1,11 @@
 ---
-const { prompt, answer, tiles } = Astro.props as { prompt: string; answer: string; tiles: string[] };
+const { prompt, answers, tiles } = Astro.props as { prompt: string; answers: string; tiles: string[] };
 ---
 
 <div class="prose" set:html={prompt} />
 <p class="mt-2 text-sm text-[var(--color-muted)]">Tap the words in order. Tap a placed word to take it back.</p>
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Your sentence</p>
-<div data-line={answer} aria-live="polite" class="advent-line mt-2 flex min-h-12 flex-wrap gap-2"></div>
+<div data-line={answers} aria-live="polite" class="advent-line mt-2 flex min-h-12 flex-wrap gap-2"></div>
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Words</p>
 <div data-bank class="mt-2 flex flex-wrap gap-2">
   {tiles.map((word, i) => <button type="button" data-tile={i} class="advent-tile">{word}</button>)}
@@ -42,6 +42,6 @@ const { prompt, answer, tiles } = Astro.props as { prompt: string; answer: strin
   registerCheck('sentence-scramble', (form) => {
     const line = form.querySelector<HTMLElement>('[data-line]')!;
     const built = [...line.querySelectorAll('[data-from]')].map((b) => b.textContent).join(' ');
-    return normalize(built) === line.dataset.line || 'hint';
+    return line.dataset.line!.split('\n').includes(normalize(built)) || 'hint';
   });
 </script>

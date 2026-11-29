@@ -1,5 +1,9 @@
 type: sentence-scramble
 prompt: "What is Gemara? *Gemara is a…*"
-answer: philosophical model for automated risk assessment with a technical ecosystem that includes document specifications and SDKs.
+answer:
+  - philosophical model for automated risk assessment with a technical ecosystem that includes document specifications and SDKs.
+  - philosophical model for automated risk assessment that includes a technical ecosystem with document specifications and SDKs.
+  - philosophical model for automated risk assessment with a technical ecosystem that includes SDKs and document specifications.
+  - philosophical model for automated risk assessment that includes a technical ecosystem with SDKs and document specifications.
 correct: That’s the one-line version from your notes.
 hint: Your notes on the sleigh have this almost word for word. It starts with “philosophical model…”
