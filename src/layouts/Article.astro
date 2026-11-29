@@ -157,6 +157,16 @@ if (guide && guide.faq.length > 0) {
 
         {guide?.days && <SeriesCalendar intro={entry as Guide} />}
 
+        {/* A day ends with the calendar again, to move to another day. */}
+        {
+          series && (
+            <section class="mt-16 max-w-3xl">
+              <h2 class="text-2xl font-semibold tracking-tight">Pick another day</h2>
+              <SeriesCalendar intro={series} current={entry.id} />
+            </section>
+          )
+        }
+
         {/* The reminder sign-up: below the series calendar, and at the end of each day. */}
         {(guide?.days || guide?.series) && <AdventSignup />}
 

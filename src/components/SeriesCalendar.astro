@@ -1,13 +1,15 @@
 ---
 // The series calendar: one door per day. A released day's door opens onto its guide; a locked door
-// shows only its date, so nothing about that day is in the built page until it releases.
+// shows only its date, so nothing about that day is in the built page until it releases. Shown on the
+// series page and at the end of each day page, where `current` marks that day's door.
 import { getAllGuides, href, type Guide } from '../lib/content';
 
 interface Props {
   intro: Guide;
+  current?: string;
 }
 
-const { intro } = Astro.props;
+const { intro, current } = Astro.props;
 const released = (await getAllGuides()).filter((g) => g.data.series === intro.id);
 // Day 1 falls on the intro's `start:` date.
 const dateOf = (n: number) => new Date(intro.data.start!.valueOf() + (n - 1) * 86_400_000);
@@ -26,7 +28,7 @@ const open = released.length;
       const page = released.find((g) => g.data.day === i + 1);
       return page ? (
         <li data-open>
-          <a href={href(page)} aria-label={`${longDate(date)}: ${page.data.title}`} title={page.data.title}>
+          <a href={href(page)} aria-current={page.id === current ? 'page' : undefined} aria-label={`${longDate(date)}: ${page.data.title}`} title={page.data.title}>
             <span>{month(date)}</span> {date.getUTCDate()}
           </a>
         </li>
