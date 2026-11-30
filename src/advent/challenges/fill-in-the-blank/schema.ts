@@ -9,11 +9,16 @@ const answerOf = (blank: string) => blank.split('|')[0];
 // Each line of `text` is its own line on the page. When every line has a bar outside braces
 // ("Layer 2 | Capability Catalog, {Control Catalog}"), the text is a table and the bars split cells.
 const CELL = /\|(?![^{]*\})/;
+// `code: yaml` shows the text as a highlighted code block instead (same renderer as the story's fenced blocks).
+// Each blank is swapped for a marker the highlighter keeps whole, then the marker for the blank button.
+// shortcut: braces always mean a blank, so YAML flow mappings ({a: b}) can't appear in the text.
+const MARKER = /__blank_\d+__/;
 
 export const schema = z
   .strictObject({
     type: z.literal('fill-in-the-blank'),
     text: z.string().regex(BLANK, 'needs at least one {blank}, written as the answer in braces'),
+    code: z.literal('yaml').optional(),
     // Extra words in the bank, each with the hint shown when it's put in a blank.
     decoys: z.record(z.string(), z.string()).default({}),
     correct: z.string(),
@@ -36,10 +41,21 @@ export const prepare = async (c: z.infer<typeof schema>, md: Markdown) => {
   // Text, then { answer, group, n } for each blank, alternating.
   const toParts = (s: string) =>
     s.split(BLANK).map((part, i) => (i % 2 ? { answer: answerOf(part), group: part.split('|')[1] ?? '', n: ++n } : part));
+  let code: unknown[] | undefined;
+  if (c.code) {
+    const blanks = toParts(c.text).filter((part) => typeof part === 'object');
+    let i = 0;
+    const html = await md.block('```' + c.code + '\n' + c.text.trim().replace(new RegExp(BLANK, 'g'), () => `__blank_${i++}__`) + '\n```');
+    const pieces = html.split(MARKER);
+    if (pieces.length !== blanks.length + 1) throw new Error('fill-in-the-blank: the highlighter split a blank; keep each {blank} inside one YAML key or value');
+    // HTML, then a blank, alternating; the HTML pieces are unbalanced and only make sense joined.
+    code = pieces.flatMap((piece, k) => (k < blanks.length ? [piece, blanks[k]] : [piece]));
+  }
   return {
     table,
+    code,
     // Rows of cells of parts. Without a table, each row has one cell.
-    rows: lines.map((l) => (table ? l.split(CELL).map((cell) => cell.trim()) : [l]).map(toParts)),
+    rows: c.code ? [] : lines.map((l) => (table ? l.split(CELL).map((cell) => cell.trim()) : [l]).map(toParts)),
     // One tile per blank (a word used twice gets two tiles), plus the decoys.
     words: [...answers, ...decoys].sort((a, b) => a.localeCompare(b)),
     decoys: Object.fromEntries(decoys.map((word, i) => [word, `decoy-${i}`])),

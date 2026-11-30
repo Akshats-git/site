@@ -204,6 +204,14 @@
     /* A long word still wraps inside its blank; only the gap before trailing punctuation is kept. */
     white-space: normal;
   }
+  /* In a code block the blank takes the code's colours and font, so it reads as part of the YAML. */
+  pre .advent-blank {
+    margin-inline: 0;
+    padding-block: 0;
+    border-color: currentColor;
+    background: transparent;
+    font: inherit;
+  }
   .advent-blank[data-from] {
     border-style: solid;
     font-weight: 600;

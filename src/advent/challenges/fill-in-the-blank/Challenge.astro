@@ -3,7 +3,13 @@ import BlankButton from './Blank.astro';
 
 type Blank = { answer: string; group: string; n: number };
 type Part = string | Blank;
-const { table, rows, words, decoys } = Astro.props as { table: boolean; rows: Part[][][]; words: string[]; decoys: Record<string, string> };
+const { table, code, rows, words, decoys } = Astro.props as {
+  table: boolean;
+  code?: (string | Blank)[];
+  rows: Part[][][];
+  words: string[];
+  decoys: Record<string, string>;
+};
 
 // Punctuation right after a blank is kept on its line, so a comma can't wrap onto a line of its own.
 const PUNCT = /^[,.;:!?)”’]+/;
@@ -23,7 +29,13 @@ const glue = (parts: Part[]) =>
   {words.map((word, i) => <button type="button" draggable="true" data-tile={i} aria-pressed="false" class="advent-tile">{word}</button>)}
 </div>
 {
-  table ? (
+  code ? (
+    <div class="prose mt-5 max-w-none">
+      {code.map((part) =>
+        typeof part === 'object' ? <BlankButton answer={part.answer} group={part.group} n={part.n} /> : <Fragment set:html={part} />,
+      )}
+    </div>
+  ) : table ? (
     <table class="mt-5 w-full border-collapse text-left text-base">
       <tbody>
         {rows.map((cells) => (

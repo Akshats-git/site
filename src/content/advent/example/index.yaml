@@ -41,6 +41,10 @@ story: |
 
   {% include "fill-the-note.yaml" %}
 
+  Clipped behind the note is the policy the log was written against. Some of it has been smudged.
+
+  {% include "fill-the-policy.yaml" %}
+
   Over the workshop door hangs the elves' motto, but the wind has blown the words out of order.
 
   {% include "build-the-motto.yaml" %}
