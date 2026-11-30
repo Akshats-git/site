@@ -17,10 +17,10 @@ const glue = (parts: Part[]) =>
   });
 ---
 
-<p class="text-sm text-[var(--color-muted)]">Drag a word into a blank, or tap it to fill the next empty one. Tap a filled blank to put its word back.</p>
+<p class="text-sm text-[var(--color-muted)]">Drag a word into a blank, or tap a word and then tap a blank. Tap a filled blank to put its word back.</p>
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Word bank</p>
 <div data-bank class="mt-2 flex min-h-10 flex-wrap gap-2" data-decoys={JSON.stringify(decoys)}>
-  {words.map((word, i) => <button type="button" draggable="true" data-tile={i} class="advent-tile">{word}</button>)}
+  {words.map((word, i) => <button type="button" draggable="true" data-tile={i} aria-pressed="false" class="advent-tile">{word}</button>)}
 </div>
 {
   table ? (
@@ -82,6 +82,7 @@ const glue = (parts: Part[]) =>
   const fillIn = (form: HTMLFormElement, blank: HTMLButtonElement, from: HTMLButtonElement) => {
     emptyIn(form, blank);
     from.hidden = true;
+    from.setAttribute('aria-pressed', 'false');
     blank.dataset.from = from.dataset.tile;
     blank.textContent = from.textContent;
     blank.setAttribute('aria-label', `Blank ${blanksOf(form).indexOf(blank) + 1}: ${from.textContent}. Tap to remove.`);
@@ -93,17 +94,28 @@ const glue = (parts: Part[]) =>
     const empty = (blank: HTMLButtonElement) => emptyIn(form, blank);
     const fill = (blank: HTMLButtonElement, from: HTMLButtonElement) => fillIn(form, blank, from);
 
+    // Tap a word to pick it, then tap a blank to place it (drag does not work on phones).
+    const picked = () => form.querySelector<HTMLButtonElement>('[data-tile][aria-pressed="true"]');
+    const unpick = () => picked()?.setAttribute('aria-pressed', 'false');
     form.querySelector('[data-bank]')!.addEventListener('click', (event) => {
       const from = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
-      const next = blanks.find((b) => !b.dataset.from);
-      if (from && !from.disabled && next) fill(next, from);
+      if (!from || from.disabled) return;
+      const was = from === picked();
+      unpick();
+      if (!was) from.setAttribute('aria-pressed', 'true');
     });
     form.querySelector('[data-bank]')!.addEventListener('dragstart', (event) => {
       const from = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
+      unpick();
       if (from) event.dataTransfer!.setData('text/plain', from.dataset.tile!);
     });
     for (const blank of blanks) {
-      blank.addEventListener('click', () => empty(blank));
+      blank.addEventListener('click', () => {
+        const from = picked();
+        unpick();
+        if (from) fill(blank, from);
+        else empty(blank);
+      });
       blank.addEventListener('dragover', (event) => {
         if (blank.disabled) return;
         event.preventDefault();
