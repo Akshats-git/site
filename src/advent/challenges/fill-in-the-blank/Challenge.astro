@@ -136,6 +136,8 @@ const glue = (parts: Part[]) =>
     const sorted = (list: string[]) => list.sort().join('\n');
     return Object.values(groups).every((g) => sorted(g.words) === sorted(g.answers)) || 'hint';
   }, (form) => {
+    // Clear the reader's words first: a skip can come with wrong words in place.
+    blanksOf(form).forEach((blank) => emptyIn(form, blank));
     for (const blank of blanksOf(form)) {
       const from = [...form.querySelectorAll<HTMLButtonElement>('[data-tile]')].find((t) => !t.hidden && t.textContent === blank.dataset.answer);
       if (from) fillIn(form, blank, from);

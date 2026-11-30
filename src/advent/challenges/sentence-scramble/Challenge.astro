@@ -50,6 +50,9 @@ const { prompt, answers, tiles } = Astro.props as { prompt: string; answers: str
     return line.dataset.line!.split('\n').includes(normalize(built)) || 'hint';
   }, (form) => {
     const line = form.querySelector<HTMLElement>('[data-line]')!;
+    // Clear the reader's words first: a skip can come with a wrong order in place.
+    line.replaceChildren();
+    form.querySelectorAll<HTMLButtonElement>('[data-tile]').forEach((t) => (t.disabled = false));
     for (const word of line.dataset.line!.split('\n')[0].split(' ')) {
       const tile = [...form.querySelectorAll<HTMLButtonElement>('[data-tile]:not(:disabled)')].find((t) => normalize(t.textContent!) === word);
       if (tile) place(line, tile).disabled = true;

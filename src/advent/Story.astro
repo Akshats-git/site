@@ -6,7 +6,7 @@ import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 
 interface Props {
   id: string;
-  story: { html: string; challenge?: { id: string; type: string; correct: string; hints: Record<string, string> } }[];
+  story: { html: string; challenge?: { id: string; type: string; skipAfter: number; correct: string; hints: Record<string, string> } }[];
 }
 
 const { id, story } = Astro.props;
@@ -30,11 +30,19 @@ const rendererFor = (type: string) => {
               data-step
               data-challenge={challenge.id}
               data-type={challenge.type}
+              data-skip-after={challenge.skipAfter}
               class="my-10 max-w-3xl rounded-xl border border-[var(--color-line)] bg-[var(--color-bg)] p-6"
             >
               <p class="eyebrow mb-4">Challenge</p>
               <Renderer {...challenge} />
-              <button type="submit" class="btn btn-primary mt-6 disabled:opacity-50">Check</button>
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <button type="submit" class="btn btn-primary disabled:opacity-50">Check</button>
+                {challenge.skipAfter > 0 && (
+                  <button type="button" data-skip hidden class="btn btn-secondary">
+                    Skip and show the answer
+                  </button>
+                )}
+              </div>
               <div aria-live="polite" class="prose mt-4">
                 <div data-correct hidden set:html={challenge.correct} />
                 {Object.entries(challenge.hints).map(([key, hint]) => <div data-hint={key} hidden set:html={hint} />)}
@@ -77,6 +85,7 @@ const rendererFor = (type: string) => {
     const show = (form: HTMLFormElement, which: string) =>
       form.querySelectorAll<HTMLElement>('[data-correct], [data-hint]').forEach((el) => (el.hidden = !el.matches(which)));
     const markSolved = (form: HTMLFormElement) => {
+      form.querySelector<HTMLElement>('[data-skip]')?.setAttribute('hidden', '');
       show(form, '[data-correct]');
       form.querySelectorAll<HTMLInputElement>('input, select, button').forEach((el) => (el.disabled = true));
     };
@@ -88,14 +97,27 @@ const rendererFor = (type: string) => {
         solves.get(form.dataset.type!)?.(form);
         markSolved(form);
       }
-      form.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const result = checks.get(form.dataset.type!)!(form);
-        if (result !== true) return show(form, `[data-hint="${result}"]`);
+      const solve = () => {
         solved.add(form.dataset.challenge!);
         save();
         markSolved(form);
         reveal();
+      };
+      // Wrong answers this visit; an empty or unfinished one doesn't count.
+      let misses = 0;
+      const skipAfter = Number(form.dataset.skipAfter);
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const result = checks.get(form.dataset.type!)!(form);
+        if (result === true) return solve();
+        show(form, `[data-hint="${result}"]`);
+        if (result !== 'unfinished' && result !== 'none' && ++misses >= skipAfter) {
+          form.querySelector<HTMLElement>('[data-skip]')?.removeAttribute('hidden');
+        }
+      });
+      form.querySelector('[data-skip]')?.addEventListener('click', () => {
+        solves.get(form.dataset.type!)?.(form);
+        solve();
       });
     }
     story.querySelector('[data-reset]')?.addEventListener('click', () => {

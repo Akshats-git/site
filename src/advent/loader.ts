@@ -10,6 +10,9 @@ import { challengeTypes, type Markdown } from './challenges';
 const ROOT = 'src/content/advent';
 const INCLUDE = /^\{% include "([^"/]+\.yaml)" %\}$/;
 const DAY_MS = 86_400_000;
+// Wrong answers before a challenge's Skip button appears; a challenge file may set `skip-after:`
+// (0 means it never appears).
+const SKIP_AFTER = 3;
 
 class AdventError extends Error {
   constructor(file: string, message: string) {
@@ -30,12 +33,14 @@ async function loadChallenge(dir: string, file: string, md: Markdown) {
   const raw = await readYaml(path);
   const type = challengeTypes[raw?.type];
   if (!type) throw new AdventError(path, `\`type:\` must be one of ${Object.keys(challengeTypes).join(', ')}`);
-  const result = type.schema.safeParse(raw);
+  const { 'skip-after': skipAfter = SKIP_AFTER, ...fields } = raw;
+  if (!Number.isInteger(skipAfter) || skipAfter < 0) throw new AdventError(path, '`skip-after:` must be a whole number, 0 or more');
+  const result = type.schema.safeParse(fields);
   if (!result.success) {
     const issues = result.error.issues.map((i) => `${i.path.join('.') || 'file'}: ${i.message}`);
     throw new AdventError(path, issues.join('; '));
   }
-  return { id: file.replace(/\.yaml$/, ''), type: raw.type as string, ...(await type.prepare(result.data, md)) };
+  return { id: file.replace(/\.yaml$/, ''), type: raw.type as string, skipAfter, ...(await type.prepare(result.data, md)) };
 }
 
 async function loadDay(ctx: LoaderContext, name: string) {
