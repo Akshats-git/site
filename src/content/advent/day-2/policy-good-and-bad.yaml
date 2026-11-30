@@ -4,7 +4,6 @@ bins:
   Good:
     - Scans before toys enter Distribution
     - Tracks every toy on a central inventory
-    - Covers only toys manufactured at the North Pole
     - Concise and easy to follow
     - Reconcile findings before toys ship
   Missing:

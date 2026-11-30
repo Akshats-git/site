@@ -1,5 +1,5 @@
 type: true-false
 statement: To get value from Gemara, you have to build all of your own tooling.
 answer: false
-correct: False. There are several tools in the Gemara system that can be reused or extended to accelerate your adoption of automated governance.
+correct: You tell the elf that there are several tools in the Gemara system which can be reused or extended to accelerate the adoption of automated governance.
 hint: Users don't need to build everything themselves. Many open source catalogs are designed to be imported and the Privateer toolkit exists to share Gemara-compatible evaluators.

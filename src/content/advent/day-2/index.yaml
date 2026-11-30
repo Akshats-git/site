@@ -18,7 +18,17 @@ story: |
 
   You stare at the awe-inspiring sight for what feels like an eternity, then tear your eyes away to find a seat. Sure enough, the thick wooden beams of the cabin porch are home to a series of wooden rocking chairs. You sit down to review your notes from yesterday.
 
-  You covered all the basics with the lead elf, Sandy. But just to be careful, you flip the screen face down and quiz yourself on the core purpose and value of Gemara.
+  You covered all the basics with the lead elf, Sandy. But just to be careful, you brush up on your notes before the advisory session begins.
+  
+  - *Layer 1:* Use the Cyber Resilience Act text itself, and accent it with the OpenSSF's _Concise Guide for Evaluating Open Source Software_. The same group is working on a _Due Diligence Guidance for Open Source Consumption_, but that may not be released in time for Christmas.
+  - *Layer 2:* Common security tools will have their controls baked into the scanner. Not ideal, but it works. Security hygiene requirements can come from OpenSSF's _Open Source Project Security Baseline_.
+  - *Layer 3:* They need to write their own risk catalog and use that to create a comprehensive policy. Reference the items noted above to build the policy.
+  - *Layer 4:* Figure out what their current SDLC is. If it's mature, some automated evaluations can be triggered from there.
+  - *Layer 5:* Use OpenSSF's Privateer for any scans that they can't get off the shelf. A Privateer Baseline scanner already exists. Other OSS and COTS tools will likely include SCA, SAST, and DAST elements.
+  - *Layer 6:* Basic CI gates might work here. Also check out the OpenSSF's _Darnit_ and _Ampel_ to see if they'll help here.
+  - *Layer 7:* Work with the team to figure out the best way to do their Audits.
+
+  You flip the screen face down and quiz yourself on the Gemara ecosystem.
 
   {% include "what-best-describes-gemara.yaml" %}
 
@@ -87,3 +97,13 @@ story: |
   You look through the little policy and share some thoughts with the SD team.
 
   {% include "policy-good-and-bad.yaml" %}
+
+  The elves circle together, whispering conspiratorily while passing the policy note among themselves. Finally, Sandabütz turns back to you.
+
+  “Adding requirements for how scan results are kept, that is a trivial matter. But how are we supposed to apply these other suggestions?”
+
+  {% include "recommended-resources.yaml" %}
+
+  “Thank you, we’ll look into this. In the meantime, please follow Lily back to your quarters. You were very helpful today.”
+
+  The shortest of the six elves gives you a little wave, then leads you out the door. You walk under the stars through the Christmas wonderland until you reach the lodge. A cart now sits beside the basin fire in the main room, with all the materials to make your own s’mores and hot cocoa.

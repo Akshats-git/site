@@ -3,10 +3,10 @@ question: What should Sandy know about a well formed organizational policy?
 options:
   - text: It’s really hard to write, and we might need to throw his progress away.
     hint: "Not quite: his work won’t be thrown away. It’ll be incorporated and reshaped as the lower layers come together."
-  - text: It’s a compilation document that points to lower-layer resources to inform the Audit.
+  - text: It’s a compilation document that points to lower-layer resources which will shape the Audit.
     answer: true
   - text: We’ll need granular policies for every team and every toy.
-    hint: One policy can cover many teams and toys by pointing each of them to the requirements that apply.
+    hint: One policy can cover many teams and toys by pointing each of them to the requirements that apply to the relevant scenarios.
   - text: All of the above
-    hint: Only one of these is true.
+    hint: Only one of these is fully accurate.
 correct: A policy pulls together risks, guidance and requirements from the lower layers, so the audit can trace back through it.

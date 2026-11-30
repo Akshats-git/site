@@ -8,7 +8,7 @@ text: |
   Layer 6 | Enforcement Log
   Layer 7 | {Audit Log}
 decoys:
-  Compliance Report: Gemara has no compliance report. Which artifact records an audit?
-  Threat Model: Close, but Gemara’s Layer 2 threat artifact is the Threat Catalog, and it’s already on the table.
-correct: That’s the whole model, from guidance up to the audit log.
+  Compliance Report: Gemara has no artifact type with this name.
+  Threat Model: Close, but Gemara’s Layer 2 threat artifact is the Threat Catalog, and it’s already placed on the table.
+correct: Here's the whole model, from guidance up to the audit log.
 hint: Layer 2 says what to check, Layer 3 decides what applies, and Layers 5 to 7 are logs of what happened.

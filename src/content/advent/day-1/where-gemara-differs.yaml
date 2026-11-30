@@ -13,4 +13,4 @@ options:
     hint: Enforcement matters, but it isn’t where your notes say to start the conversation.
   - text: Audits
     answer: true
-correct: Audits. Start with the end in mind.
+correct: You explain that there are many differences, and Audits are where it all culminates.

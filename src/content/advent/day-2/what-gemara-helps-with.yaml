@@ -1,5 +1,5 @@
 type: fill-in-the-blank
-text: "Gemara helps with {cross-team interoperability|list}, {tooling orchestration|list} for {security and compliance}, and {history/traceability|list} in {regulated contexts}."
+text: "Gemara helps with {cross-team interoperability|list}, {tooling orchestration|list}, and {history/traceability|list} in {regulated contexts}."
 decoys:
   manual reviews: Gemara is about automating risk assessment. It cuts down on manual reviews rather than adding them.
   spreadsheet tracking: Gemara replaces spreadsheet tracking with machine-readable documents.

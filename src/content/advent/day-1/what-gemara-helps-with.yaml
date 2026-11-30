@@ -9,4 +9,4 @@ options:
     hint: True, but that’s not all of it.
   - text: All of the above
     answer: true
-correct: Yep, all three.
+correct: You explain that Gemara helps with all of these things.
