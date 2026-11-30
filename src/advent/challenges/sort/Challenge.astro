@@ -31,15 +31,16 @@ const { prompt, bins, terms } = Astro.props as { prompt: string; bins: string[];
       const el = event.target as HTMLElement;
       const tile = el.closest<HTMLButtonElement>('[data-tile]');
       if (tile?.disabled) return;
+      const bin = el.closest<HTMLElement>('.advent-bin');
+      const picked = form.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+      // With a term picked, a tap anywhere in a section (even on a sorted term, which fills a phone-width section) places it.
+      if (bin && picked) return listOf(bin).append(picked), unpick();
       if (tile && tile.parentElement !== bank) return bank.append(tile), unpick(); // a sorted term goes back
       if (tile) {
         const was = tile.getAttribute('aria-pressed') === 'true';
         unpick();
-        return tile.setAttribute('aria-pressed', String(!was));
+        tile.setAttribute('aria-pressed', String(!was));
       }
-      const bin = el.closest<HTMLElement>('.advent-bin');
-      const picked = form.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
-      if (bin && picked) listOf(bin).append(picked), unpick();
     });
     form.addEventListener('dragstart', (event) => {
       const tile = (event.target as HTMLElement).closest<HTMLElement>('[data-tile]');

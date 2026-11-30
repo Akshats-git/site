@@ -214,6 +214,8 @@
     border: 1px dashed var(--color-line-strong);
     border-radius: 0.5rem;
     background: var(--color-surface);
+    /* iOS Safari only sends taps on a plain element to a delegated listener when it looks clickable. */
+    cursor: pointer;
   }
   /* A solved sort keeps its answer readable. */
   .advent-bin .advent-tile[data-tile]:disabled {
