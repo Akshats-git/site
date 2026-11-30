@@ -1,0 +1,56 @@
+# DRAFT exercise. Filled in, the YAML passes `cue vet -d '#Policy'` against the published Gemara spec.
+type: fill-in-the-blank
+code: yaml
+text: |
+  title: Policy for Toys with Software Built or Assembled at the North Pole
+  metadata:
+    id: sd-toy-software-policy
+    type: Policy
+    gemara-version: 1.0.0
+    description: Scan, patch, record and track the software in every toy.
+    author:
+      id: sd-team
+      name: SD Team
+      type: Human
+    mapping-references:
+      - id: eu-cra
+        title: Cyber Resilience Act
+        version: Regulation (EU) 2024/2847
+      - id: openssf-concise-guide
+        title: Concise Guide for Evaluating Open Source Software
+        version: "2023"
+  contacts:
+    {responsible}:
+      - name: SD Team
+    {accountable}:
+      - name: Sandabütz
+  scope:
+    in:
+      technologies: [toys with software built or assembled at the North Pole]
+  imports:
+    {guidance}:
+      - reference-id: eu-cra
+      - reference-id: openssf-concise-guide
+  adherence:
+    evaluation-methods:
+      - id: vulnerability-scan
+        type: {Intent}
+        mode: Automated
+        required: true
+        description: Scan all software for known vulnerabilities before the toy enters Distribution.
+    enforcement-methods:
+      - id: patch-before-distribution
+        type: {Gate}
+        mode: Manual
+        required: true
+        description: Patch every vulnerability found before the toy goes out.
+      - id: report-exploited-vulnerability
+        type: {Remediation}
+        mode: Manual
+        required: true
+        description: Report an exploited vulnerability in a distributed toy to ENISA within 24 hours.
+decoys:
+  catalogs: The CRA and the Concise Guide are Layer 1 guidance. Control catalogs are Layer 2.
+  Behavioral: A vulnerability scan examines what was built, like software composition analysis. Behavioral evaluations watch the toy in action.
+correct: You confirm the gaps, and the assistant saves the SD team’s first Gemara Policy.
+hint: Some words are in the wrong blanks. A gate stops a toy before it goes out; remediation fixes things after.

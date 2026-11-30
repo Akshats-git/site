@@ -1,0 +1,54 @@
+title: "December 3: Designing the Policy"
+description: "The elves bring back a revised policy, and you help turn it into Gemara."
+date: 2026-12-03
+draft: true
+authors: [revanite]
+tags: [gemara]
+image: /images/advent-of-gemara-og-v2.png
+
+story: |
+  When you wake the next day, you find yourself slightly more comfortable in the new surroundings. You enjoy your breakfast by the apparently unceasing basin fire, and then head to the porch to study under the stars.
+
+  {% include "policy-components.yaml" %}
+
+  A musical sound of sleigh bells rings somewhere in the distance as you continue studying.
+
+  {% include "evaluation-scramble.yaml" %}
+
+  You sip some hot cocoa while staring up at the dominating presence of the Milky Way above the horizon.
+
+  {% include "definition-measurement-sort.yaml" %}
+
+  “Hi there!” A voice startles you from behind. “I’m Amka!”
+
+  It’s not clear how old the strange looking humanoid is, or even its gender. The same has been true of all the creatures, and your professional training as a consultant has taught you to simply leave the matter aside.
+
+  “My name means *friendly spirit!* I was renamed after my third Christmas. What’s your name?”
+
+  You engage in small talk with the elf for a little while, before she beckons you to follow her down to the SD building again.
+
+  Inside, the five elves from yesterday are present without Sandabütz.
+
+  “We revised Sandy’s policy, like you suggested,” Amka tells you.
+
+  A new page is thrust into your hands.
+
+  <aside class="elf-note">
+
+  **Policy for Toys with Software Built or Assembled at the North Pole**
+
+  This policy implements the EU *Cyber Resilience Act* and the OpenSSF *Concise Guide for Evaluating Open Source Software*.
+
+  1. Scan all software for known vulnerabilities before the toy enters Distribution, using the controls built into our scanners.
+  2. If any vulnerabilities are found, they must be patched before the toy goes out.
+  3. Keep a record of every scan: which toy, which software, when, which tool and what it found.
+  4. All distributed toys and their software must be tracked on a central inventory.
+  5. If a vulnerability in a distributed toy is being exploited, report it to ENISA’s Single Reporting Platform within 24 hours, with a full notification within 72 hours.
+
+  </aside>
+
+  The SD team seems to have internalized yesterday’s advice to produce a small but functional policy.
+
+  You pull out your tablet and take a photo of the policy. You drop it into your AI assistant with the Gemara MCP enabled, and most of the content is automatically filled. The computer asks you to confirm a few spaces.
+
+  {% include "policy-fill-in-the-blank.yaml" %}

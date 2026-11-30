@@ -1,0 +1,17 @@
+# DRAFT exercise.
+type: multiple-select
+question: Which of these are sections of a Gemara Policy?
+options:
+  - text: Scope, saying what the policy applies to
+    answer: true
+  - text: Imports, naming the guidance and control catalogs it builds on
+    answer: true
+  - text: Adherence, saying how compliance is evaluated and enforced
+    answer: true
+  - text: Contacts, saying who is responsible and who is accountable
+    answer: true
+  - text: Findings, saying which toys passed their scans
+    hint: Findings come later, from evaluations. A policy says what should happen, not what did.
+  - text: An auditor’s opinion on whether the policy was followed
+    hint: That’s an audit, at Layer 7. The policy is what the audit checks against.
+correct: A policy sets the rules. Findings and opinions come from the layers that measure them.
