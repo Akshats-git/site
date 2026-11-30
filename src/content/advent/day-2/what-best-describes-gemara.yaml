@@ -5,5 +5,5 @@ text: |
 decoys:
   consultants: Consultants like you can help, but they aren’t part of Gemara itself.
   regulations: Gemara helps you show that you meet regulations, but it doesn’t contain them.
-correct: Gemara is a philosophical model for automated risk assessment with a technical ecosystem that includes document specifications and software development kits (SDKs).
+correct: Gemara is a logical model for automated risk assessment with a technical ecosystem that includes document specifications and software development kits (SDKs).
 hint: Three parts, in any order. The ideas, the documents that write them down, and the software that works with them.
