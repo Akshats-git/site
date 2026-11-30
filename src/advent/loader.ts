@@ -11,7 +11,7 @@ const ROOT = 'src/content/advent';
 const INCLUDE = /^\{% include "([^"/]+\.yaml)" %\}$/;
 const DAY_MS = 86_400_000;
 // Wrong answers before a challenge's Skip button appears; a challenge file may set `skip-after:`
-// (0 means it never appears).
+// (0: the button is there from the start).
 const SKIP_AFTER = 3;
 
 class AdventError extends Error {

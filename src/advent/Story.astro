@@ -37,11 +37,9 @@ const rendererFor = (type: string) => {
               <Renderer {...challenge} />
               <div class="mt-6 flex flex-wrap items-center gap-3">
                 <button type="submit" class="btn btn-primary disabled:opacity-50">Check</button>
-                {challenge.skipAfter > 0 && (
-                  <button type="button" data-skip hidden class="btn btn-secondary">
-                    Skip and show the answer
-                  </button>
-                )}
+                <button type="button" data-skip hidden={challenge.skipAfter > 0} class="btn btn-secondary">
+                  Skip and show the answer
+                </button>
               </div>
               <div aria-live="polite" class="prose mt-4">
                 <div data-correct hidden set:html={challenge.correct} />
