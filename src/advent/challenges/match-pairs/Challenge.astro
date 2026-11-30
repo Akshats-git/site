@@ -1,12 +1,17 @@
 ---
-const { prompt, lefts, rights } = Astro.props as { prompt: string; lefts: string[]; rights: { text: string; key: string }[] };
+const { prompt, lefts, rights } = Astro.props as { prompt: string; lefts: { text: string; count: number }[]; rights: { text: string; key: string }[] };
 ---
 
 <div class="prose" set:html={prompt} />
 <p class="mt-2 text-sm text-[var(--color-muted)]">Tap one item in each column to pair them. Tap another item in the same column to change your pick.</p>
 <div class="mt-4 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-3 gap-y-2">
   <div data-column="left" class="flex flex-col gap-2">
-    {lefts.map((text) => <button type="button" data-tile data-key={text} aria-pressed="false" class="advent-tile">{text}</button>)}
+    {lefts.map(({ text, count }) => (
+      <button type="button" data-tile data-key={text} data-left={count} aria-pressed="false" class="advent-tile relative">
+        {text}
+        {count > 1 && <span data-count class="absolute -top-2 -right-2 rounded-full border border-[var(--color-line-strong)] bg-[var(--color-surface)] px-1.5 text-xs font-normal leading-5" aria-label={`${count} to match`}>×{count}</span>}
+      </button>
+    ))}
   </div>
   <div data-column="right" class="flex flex-col gap-2">
     {rights.map(({ text, key }) => <button type="button" data-tile data-key={key} aria-pressed="false" class="advent-tile justify-start text-left">{text}</button>)}
@@ -28,7 +33,20 @@ const { prompt, lefts, rights } = Astro.props as { prompt: string; lefts: string
       if (!b) return;
       a.setAttribute('aria-pressed', 'false');
       b.setAttribute('aria-pressed', 'false');
-      if (a.dataset.key === b.dataset.key) a.disabled = b.disabled = true;
+      if (a.dataset.key === b.dataset.key) {
+        // A left label with several rights stays open until all are matched.
+        for (const t of [a, b]) {
+          const left = Number(t.dataset.left ?? 1) - 1;
+          t.dataset.left = String(left);
+          t.disabled = left === 0;
+          const count = t.querySelector('[data-count]');
+          if (count) {
+            count.textContent = `×${left}`;
+            count.setAttribute('aria-label', `${left} to match`);
+            count.hidden = left < 2;
+          }
+        }
+      }
       else form.dataset.miss = '';
       form.requestSubmit();
     });
@@ -42,5 +60,6 @@ const { prompt, lefts, rights } = Astro.props as { prompt: string; lefts: string
   }, (form) => {
     // Every pair matched: every tile faded.
     form.querySelectorAll<HTMLButtonElement>('[data-tile]').forEach((t) => (t.disabled = true));
+    form.querySelectorAll<HTMLElement>('[data-count]').forEach((c) => (c.hidden = true));
   });
 </script>

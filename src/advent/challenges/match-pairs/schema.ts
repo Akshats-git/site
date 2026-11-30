@@ -2,7 +2,7 @@ import { z } from 'astro/zod';
 import type { Markdown } from '..';
 import { shuffle } from '../sentence-scramble/schema';
 
-// Each pair is `[left, right]`. A left label may repeat ("Layer 1" three times): any of its rights matches any copy.
+// Each pair is `[left, right]`. A left label may repeat ("Layer 1" three times): it is shown once and takes all its rights.
 export const schema = z
   .strictObject({
     type: z.literal('match-pairs'),
@@ -25,7 +25,8 @@ export const prepare = async (c: z.infer<typeof schema>, md: Markdown) => {
   const rights = shuffle(c.pairs.map(([, r]) => r), c.pairs.flat().join('|'));
   return {
     prompt: await md.block(c.prompt),
-    lefts: c.pairs.map(([l]) => l),
+    // Each left label once, with how many rights it takes.
+    lefts: [...Map.groupBy(c.pairs, ([l]) => l)].map(([text, ps]) => ({ text, count: ps.length })),
     rights: rights.map((r) => ({ text: r, key: keyOf.get(r)! })),
     correct: await md.block(c.correct),
     hints: { hint: await md.block(c.hint), unfinished: await md.block('Match every pair first.') },
