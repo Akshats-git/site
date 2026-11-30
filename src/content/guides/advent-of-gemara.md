@@ -21,7 +21,7 @@ Now, things are different from the way they used to be. Every time a kid somewhe
 
 For the first six months every year, the elf Sandabütz goes through the annual slog of conversations, paperwork, and planning to make sure that the workshop has everything it needs for both the magical and physical production lines. Then for another five months he works to coordinate team leads across the workshop to keep things moving toward Christmas day.
 
-But in the last week of November in the year of 2026, Santa pulled his Christmas Operations Officer into an impromptu conversation on the balcony overlooking Workshop #1.
+But in the last week of November 2026, Santa pulled his Christmas Operations Officer into an impromptu conversation on the balcony overlooking Workshop #1.
 
 “Sandy, it seems you overlooked something.”
 
@@ -41,9 +41,9 @@ Sandy didn’t like when Santa used diminutives when speaking to him — the per
 
 “But that doesn’t apply yet!” Sandabütz protested. “We have until 2027, and even then… we’re not sure it even applies to us!”
 
-Then Santa said the most terrifying words a COO can ever be blind-sided by.
+Then Santa said the most terrifying words a COO can ever be blindsided by.
 
-“I’ve privately consulted with a subject matter expert.” Santa’s face tightened, a sign that Sandabütz knew too well. The discussion was over, and whatever Santa says next is what will happen.
+“I’ve privately consulted with a subject matter expert.” Santa’s face tightened, a sign that Sandabütz knew too well. The discussion was over, and whatever Santa said next was what would happen.
 
 “Reporting requirements began in September of this year. That means any manufacturer of products with digital elements will need to report exploited vulnerabilities through ENISA’s Single Reporting Platform within 24 hours.”
 
