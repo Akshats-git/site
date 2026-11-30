@@ -7,7 +7,7 @@ text: |
   Layer 3 | {Policy for Toys with Software Built or Assembled at the North Pole}
   Layer 4 | Software Development Lifecycle
   Layer 5 | {OpenSSF's Privateer project|l5}, {SCA, SAST, DAST|l5}
-  Layer 6 | {OpenSSF's Ampel or Darnit projects|l6}, {CI/CD Gates|l6}
+  Layer 6 | {OpenSSF's Darnit project|l6}, {CI/CD Gates|l6}
   Layer 7 | {North Pole Annual Audit Flow}
 correct: You give the elves several resources that might be helpful.
 hint: Your notes from this morning list what to use at each layer. Within a layer, the order doesn’t matter.

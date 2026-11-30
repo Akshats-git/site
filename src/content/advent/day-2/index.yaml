@@ -25,7 +25,7 @@ story: |
   - *Layer 3:* They need to write their own risk catalog and use that to create a comprehensive policy. Reference the items noted above to build the policy.
   - *Layer 4:* Figure out what their current SDLC is. If it's mature, some automated evaluations can be triggered from there.
   - *Layer 5:* Use OpenSSF's Privateer for any scans that they can't get off the shelf. A Privateer Baseline scanner already exists. Other OSS and COTS tools will likely include SCA, SAST, and DAST elements.
-  - *Layer 6:* Basic CI gates might work here. Also check out the OpenSSF's _Darnit_ and _Ampel_ to see if they'll help here.
+  - *Layer 6:* Basic CI gates might work here. Also check out the OpenSSF's _Darnit_ to see if it'll help here.
   - *Layer 7:* Work with the team to figure out the best way to do their Audits.
 
   You flip the screen face down and quiz yourself on the Gemara ecosystem.
