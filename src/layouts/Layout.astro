@@ -73,15 +73,21 @@ const [ogWidth, ogHeight] = ogSize ? [ogSize.readUInt32BE(16), ogSize.readUInt32
     <meta name="theme-color" content="#0c0a09" />
     {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5XZB1W3P7L" is:inline></script>
+    <!-- Google tag (gtag.js), on the live site only: dev servers, local builds and test runs must not
+         report views (they show unreleased Advent days under their real titles). -->
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+      if (location.hostname === 'revanite.io' || location.hostname === 'www.revanite.io') {
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-5XZB1W3P7L';
+        document.head.append(tag);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          dataLayer.push(arguments);
+        };
+        gtag('js', new Date());
+        gtag('config', 'G-5XZB1W3P7L');
       }
-      gtag('js', new Date());
-      gtag('config', 'G-5XZB1W3P7L');
     </script>
   </head>
   <body class="min-h-screen flex flex-col">
