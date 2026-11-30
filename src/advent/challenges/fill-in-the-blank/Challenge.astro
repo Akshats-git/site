@@ -1,8 +1,20 @@
 ---
-import Blank from './Blank.astro';
+import BlankButton from './Blank.astro';
 
-type Part = string | { answer: string; group: string; n: number };
+type Blank = { answer: string; group: string; n: number };
+type Part = string | Blank;
 const { table, rows, words, decoys } = Astro.props as { table: boolean; rows: Part[][][]; words: string[]; decoys: Record<string, string> };
+
+// Punctuation right after a blank is kept on its line, so a comma can't wrap onto a line of its own.
+const PUNCT = /^[,.;:!?)”’]+/;
+const glue = (parts: Part[]) =>
+  parts.map((part, i) => {
+    if (typeof part === 'object') {
+      const next = parts[i + 1];
+      return { ...part, after: (typeof next === 'string' && next.match(PUNCT)?.[0]) || '' };
+    }
+    return typeof parts[i - 1] === 'object' ? part.replace(PUNCT, '') : part;
+  });
 ---
 
 <p class="text-sm text-[var(--color-muted)]">Drag a word into a blank, or tap it to fill the next empty one. Tap a filled blank to put its word back.</p>
@@ -18,7 +30,16 @@ const { table, rows, words, decoys } = Astro.props as { table: boolean; rows: Pa
           <tr class="border-b border-[var(--color-line)]">
             {cells.map((parts, c) => (
               <td class:list={['px-2 py-2 align-middle leading-loose', c === 0 && 'whitespace-nowrap font-semibold']}>
-                {parts.map((part) => (typeof part === 'object' ? <Blank {...part} /> : part))}
+                {glue(parts).map((part) =>
+                  typeof part === 'object' ? (
+                    <span class="whitespace-nowrap">
+                      <BlankButton answer={part.answer} group={part.group} n={part.n} />
+                      {part.after}
+                    </span>
+                  ) : (
+                    part
+                  ),
+                )}
               </td>
             ))}
           </tr>
@@ -30,7 +51,16 @@ const { table, rows, words, decoys } = Astro.props as { table: boolean; rows: Pa
       {rows.map(([parts], r) => (
         <>
           {r > 0 && <br />}
-          {parts.map((part) => (typeof part === 'object' ? <Blank {...part} /> : part))}
+          {glue(parts).map((part) =>
+            typeof part === 'object' ? (
+              <span class="whitespace-nowrap">
+                <BlankButton answer={part.answer} group={part.group} n={part.n} />
+                {part.after}
+              </span>
+            ) : (
+              part
+            ),
+          )}
         </>
       ))}
     </p>

@@ -201,6 +201,8 @@
     border-radius: 0.375rem;
     background: var(--color-surface);
     cursor: pointer;
+    /* A long word still wraps inside its blank; only the gap before trailing punctuation is kept. */
+    white-space: normal;
   }
   .advent-blank[data-from] {
     border-style: solid;
