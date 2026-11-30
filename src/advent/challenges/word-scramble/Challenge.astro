@@ -22,5 +22,8 @@ const { id, clue, answer, scrambled } = Astro.props;
   registerCheck('word-scramble', (form) => {
     const input = form.querySelector<HTMLInputElement>('input[data-answer]')!;
     return input.value.toLowerCase().replace(/\s/g, '') === input.dataset.answer || 'hint';
+  }, (form) => {
+    const input = form.querySelector<HTMLInputElement>('input[data-answer]')!;
+    input.value = input.dataset.answer!;
   });
 </script>

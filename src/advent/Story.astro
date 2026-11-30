@@ -51,7 +51,7 @@ const rendererFor = (type: string) => {
 </div>
 
 <script>
-  import { checks } from './client';
+  import { checks, solves } from './client';
 
   const story = document.querySelector<HTMLElement>('[data-advent-story]');
   if (story) {
@@ -82,7 +82,12 @@ const rendererFor = (type: string) => {
     };
 
     for (const form of story.querySelectorAll<HTMLFormElement>('form[data-challenge]')) {
-      if (solved.has(form.dataset.challenge!)) markSolved(form);
+      if (solved.has(form.dataset.challenge!)) {
+        // A returning reader sees their answer: the challenge is filled in with the right one.
+        form.dataset.restored = '';
+        solves.get(form.dataset.type!)?.(form);
+        markSolved(form);
+      }
       form.addEventListener('submit', (event) => {
         event.preventDefault();
         const result = checks.get(form.dataset.type!)!(form);

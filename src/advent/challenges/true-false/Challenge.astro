@@ -21,5 +21,7 @@ const { id, statement, answer } = Astro.props;
   registerCheck('true-false', (form) => {
     const picked = form.querySelector<HTMLInputElement>('input:checked')!.value;
     return picked === form.querySelector('fieldset')!.dataset.answer || 'hint';
+  }, (form) => {
+    form.querySelector<HTMLInputElement>(`input[value="${form.querySelector('fieldset')!.dataset.answer}"]`)!.checked = true;
   });
 </script>

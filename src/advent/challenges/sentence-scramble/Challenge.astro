@@ -16,20 +16,25 @@ const { prompt, answers, tiles } = Astro.props as { prompt: string; answers: str
   // The same rule as schema.ts: ignore case and the final punctuation.
   const normalize = (s: string) => s.trim().replace(/[.!?,;:]+$/, '').replace(/\s+/g, ' ').toLowerCase();
 
+  // Moves a word from the bank to the end of the sentence.
+  const place = (line: HTMLElement, tile: HTMLButtonElement) => {
+    const placed = document.createElement('button');
+    placed.type = 'button';
+    placed.className = 'advent-tile';
+    placed.textContent = tile.textContent;
+    placed.dataset.from = tile.dataset.tile;
+    placed.setAttribute('aria-label', `Remove ${tile.textContent}`);
+    line.append(placed);
+    tile.disabled = true;
+    return placed;
+  };
+
   // Tap a word to add it to the sentence; tap a placed word to put it back.
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-type="sentence-scramble"]')) {
     const line = form.querySelector<HTMLElement>('[data-line]')!;
     form.querySelector('[data-bank]')!.addEventListener('click', (event) => {
       const tile = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
-      if (!tile || tile.disabled) return;
-      const placed = document.createElement('button');
-      placed.type = 'button';
-      placed.className = 'advent-tile';
-      placed.textContent = tile.textContent;
-      placed.dataset.from = tile.dataset.tile;
-      placed.setAttribute('aria-label', `Remove ${tile.textContent}`);
-      line.append(placed);
-      tile.disabled = true;
+      if (tile && !tile.disabled) place(line, tile);
     });
     line.addEventListener('click', (event) => {
       const placed = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-from]');
@@ -43,5 +48,11 @@ const { prompt, answers, tiles } = Astro.props as { prompt: string; answers: str
     const line = form.querySelector<HTMLElement>('[data-line]')!;
     const built = [...line.querySelectorAll('[data-from]')].map((b) => b.textContent).join(' ');
     return line.dataset.line!.split('\n').includes(normalize(built)) || 'hint';
+  }, (form) => {
+    const line = form.querySelector<HTMLElement>('[data-line]')!;
+    for (const word of line.dataset.line!.split('\n')[0].split(' ')) {
+      const tile = [...form.querySelectorAll<HTMLButtonElement>('[data-tile]:not(:disabled)')].find((t) => normalize(t.textContent!) === word);
+      if (tile) place(line, tile).disabled = true;
+    }
   });
 </script>

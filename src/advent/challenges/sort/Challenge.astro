@@ -74,5 +74,10 @@ const { prompt, bins, terms } = Astro.props as { prompt: string; bins: string[];
     );
     wrong.forEach((t) => bank.append(t));
     return !wrong.length || 'hint';
+  }, (form) => {
+    for (const t of form.querySelectorAll<HTMLButtonElement>('[data-tile]')) {
+      form.querySelector(`[data-drop="${t.dataset.key}"] [data-list]`)!.append(t);
+      t.disabled = true;
+    }
   });
 </script>

@@ -40,23 +40,28 @@ const { table, rows, words, decoys } = Astro.props as { table: boolean; rows: Pa
 <script>
   import { registerCheck } from '../../client';
 
+  const blanksOf = (form: HTMLFormElement) => [...form.querySelectorAll<HTMLButtonElement>('[data-blank]')];
+  const tileOf = (form: HTMLFormElement, i: string) => form.querySelector<HTMLButtonElement>(`[data-tile="${i}"]`)!;
+  const emptyIn = (form: HTMLFormElement, blank: HTMLButtonElement) => {
+    if (blank.dataset.from) tileOf(form, blank.dataset.from).hidden = false;
+    delete blank.dataset.from;
+    blank.textContent = '______';
+    blank.setAttribute('aria-label', `Blank ${blanksOf(form).indexOf(blank) + 1}, empty`);
+  };
+  // Putting a word in a filled blank sends the old word back to the bank.
+  const fillIn = (form: HTMLFormElement, blank: HTMLButtonElement, from: HTMLButtonElement) => {
+    emptyIn(form, blank);
+    from.hidden = true;
+    blank.dataset.from = from.dataset.tile;
+    blank.textContent = from.textContent;
+    blank.setAttribute('aria-label', `Blank ${blanksOf(form).indexOf(blank) + 1}: ${from.textContent}. Tap to remove.`);
+  };
+
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-type="fill-in-the-blank"]')) {
-    const blanks = [...form.querySelectorAll<HTMLButtonElement>('[data-blank]')];
-    const tile = (i: string) => form.querySelector<HTMLButtonElement>(`[data-tile="${i}"]`)!;
-    const empty = (blank: HTMLButtonElement) => {
-      if (blank.dataset.from) tile(blank.dataset.from).hidden = false;
-      delete blank.dataset.from;
-      blank.textContent = '______';
-      blank.setAttribute('aria-label', `Blank ${blanks.indexOf(blank) + 1}, empty`);
-    };
-    // Putting a word in a filled blank sends the old word back to the bank.
-    const fill = (blank: HTMLButtonElement, from: HTMLButtonElement) => {
-      empty(blank);
-      from.hidden = true;
-      blank.dataset.from = from.dataset.tile;
-      blank.textContent = from.textContent;
-      blank.setAttribute('aria-label', `Blank ${blanks.indexOf(blank) + 1}: ${from.textContent}. Tap to remove.`);
-    };
+    const blanks = blanksOf(form);
+    const tile = (i: string) => tileOf(form, i);
+    const empty = (blank: HTMLButtonElement) => emptyIn(form, blank);
+    const fill = (blank: HTMLButtonElement, from: HTMLButtonElement) => fillIn(form, blank, from);
 
     form.querySelector('[data-bank]')!.addEventListener('click', (event) => {
       const from = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
@@ -100,5 +105,10 @@ const { table, rows, words, decoys } = Astro.props as { table: boolean; rows: Pa
     });
     const sorted = (list: string[]) => list.sort().join('\n');
     return Object.values(groups).every((g) => sorted(g.words) === sorted(g.answers)) || 'hint';
+  }, (form) => {
+    for (const blank of blanksOf(form)) {
+      const from = [...form.querySelectorAll<HTMLButtonElement>('[data-tile]')].find((t) => !t.hidden && t.textContent === blank.dataset.answer);
+      if (from) fillIn(form, blank, from);
+    }
   });
 </script>

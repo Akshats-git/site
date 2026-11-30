@@ -27,5 +27,8 @@ const { id, question, options, answers } = Astro.props;
     const wrong = ticked.find((v) => !right.includes(v));
     if (wrong) return `option-${wrong}`;
     return right.every((v) => ticked.includes(v)) || 'missing';
+  }, (form) => {
+    const right = form.querySelector('fieldset')!.dataset.answers!.split(',');
+    form.querySelectorAll<HTMLInputElement>('input').forEach((i) => (i.checked = right.includes(i.value)));
   });
 </script>

@@ -39,5 +39,8 @@ const { prompt, lefts, rights } = Astro.props as { prompt: string; lefts: string
     delete form.dataset.miss;
     if (!form.querySelector('[data-tile]:not(:disabled)')) return true;
     return missed ? 'hint' : 'unfinished';
+  }, (form) => {
+    // Every pair matched: every tile faded.
+    form.querySelectorAll<HTMLButtonElement>('[data-tile]').forEach((t) => (t.disabled = true));
   });
 </script>
