@@ -1,12 +1,12 @@
 type: fill-in-the-blank
 text: |
-  Layer 1 | Vector Catalog, Principle Catalog, Guidance Catalog
-  Layer 2 | Capability Catalog, Threat Catalog, {Control Catalog}
-  Layer 3 | Risk Catalog, {Policy}
-  Layer 4 | Sensitive Activities
-  Layer 5 | {Evaluation Log}
-  Layer 6 | Enforcement Log
   Layer 7 | {Audit Log}
+  Layer 6 | Enforcement Log
+  Layer 5 | {Evaluation Log}
+  Layer 4 | Sensitive Activities
+  Layer 3 | Risk Catalog, {Policy}
+  Layer 2 | Capability Catalog, Threat Catalog, {Control Catalog}
+  Layer 1 | Vector Catalog, Principle Catalog, Guidance Catalog
 decoys:
   Compliance Report: Gemara has no artifact type with this name.
   Threat Model: Close, but Gemara’s Layer 2 threat artifact is the Threat Catalog, and it’s already placed on the table.

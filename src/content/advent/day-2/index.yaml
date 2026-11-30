@@ -50,7 +50,7 @@ story: |
 
   {% include "where-to-start.yaml" %}
 
-  You lock in the answer in your mind. The team needs to have some form of continuous monitoring for the long-term compliance, but right now their big boss is asking for a green light on Christmas Eve. That means they’re under the gun to get an Audit across the finish line.
+  You lock in the answer in your mind. The team needs to have some form of continuous monitoring for the long-term compliance, but right now their big boss is asking for a green light on Christmas Eve. That means they’re under the gun to get an internal Audit across the finish line.
 
   You crack open the documentation for Gemara Audits, and you’re met with a wall of pseudo-code that looks like a mix between Go code and a spilled LEGO box.
 
@@ -102,7 +102,7 @@ story: |
 
   “Adding requirements for how scan results are kept, that is a trivial matter. But how are we supposed to apply these other suggestions?”
 
-  {% include "recommended-resources.yaml" %}
+  {% include "advice-for-the-gaps.yaml" %}
 
   “Thank you, we’ll look into this. In the meantime, please follow Lily back to your quarters. You were very helpful today.”
 

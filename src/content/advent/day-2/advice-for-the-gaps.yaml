@@ -1,0 +1,11 @@
+type: match-pairs
+prompt: Match each gap in Sandy’s policy to your advice for it.
+pairs:
+  - [Regulation or guidance, Start from the Cyber Resilience Act itself]
+  - [Regulation or guidance, Add OpenSSF’s Concise Guide for Evaluating Open Source Software]
+  - [Controls & requirements, Use the controls built into your scanners]
+  - [Controls & requirements, Take hygiene requirements from the OSPS Baseline]
+  - [Findings after shipping, "Keep evaluating on a schedule, with Privateer for what tools can’t scan"]
+  - [Findings after shipping, "Report exploited flaws within 24 hours, even for toys already delivered"]
+correct: You walk Sandy through each gap, one piece of advice at a time.
+hint: Not a pair. Guidance says what good looks like, controls say what to check, and shipped toys still need watching.
