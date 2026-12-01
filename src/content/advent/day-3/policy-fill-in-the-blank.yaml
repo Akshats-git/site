@@ -14,10 +14,10 @@ text: |
       name: SD Team
       type: Human
     mapping-references:
-      - id: eu-cra
+      - id: {eu-cra}
         title: Cyber Resilience Act
         version: Regulation (EU) 2024/2847
-      - id: openssf-concise-guide
+      - id: {openssf-concise-guide}
         title: Concise Guide for Evaluating Open Source Software
         version: "2023"
   contacts:
@@ -27,7 +27,8 @@ text: |
       - name: Sandabütz
   scope:
     in:
-      technologies: [toys with software built or assembled at the North Pole]
+      technologies:
+        - toys with digital elements
   imports:
     {guidance}:
       - reference-id: eu-cra

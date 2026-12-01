@@ -12,5 +12,5 @@ bins:
     - Evaluation Log
     - Enforcement Log
     - Audit Log
-correct: Definition layers produce documents that say what should happen. Measurement layers produce timestamped logs of what did.
+correct: Definition layers produce documents that say what should happen. Measurement layers produce timestamped logs of what did happen.
 hint: The ones that went back were in the wrong pile. Catalogs and policies are written ahead of time; logs are written as things happen.
