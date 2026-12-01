@@ -33,7 +33,17 @@ const section = isPost
   : series
     ? { href: `/guides/${series.id}`, label: series.data.title }
     : { href: '/guides', label: 'All guides' };
-const eyebrow = isPost ? 'Blog' : guide?.eyebrow === false ? undefined : guide?.layout === 'how-to' ? 'How-to guide' : 'Explainer';
+const eyebrow = isPost
+  ? 'Blog'
+  : series?.data.days && guide?.day
+    ? `Day ${guide.day} of ${series.data.days}`
+    : guide?.eyebrow === false
+      ? undefined
+      : guide?.layout === 'how-to'
+        ? 'How-to guide'
+        : 'Explainer';
+// The Advent of Gemara intro and its days get the Christmas styling (global.css, [data-advent]).
+const advent = !!(guide?.days || series);
 
 // Explainers end with the how-to guides that share a topic.
 const related =
@@ -100,7 +110,7 @@ if (guide && guide.faq.length > 0) {
       </section>
     )
   }
-  <article data-page={entry.id} data-preview-gate={hidden ? '' : undefined} hidden={hidden} class="border-t border-[var(--color-line)]">
+  <article data-page={entry.id} data-advent={advent ? '' : undefined} data-preview-gate={hidden ? '' : undefined} hidden={hidden} class="border-t border-[var(--color-line)]">
     <div class="container-page py-16 md:py-20">
       {
         hidden && published && (

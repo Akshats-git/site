@@ -326,35 +326,137 @@
   }
 }
 
-/* Advent of Gemara teaser (/guides/advent-of-gemara): a first pass at Christmas styling, on that
-   page only (Article sets data-page to the entry id). CSS only; colours sit on the site tokens.
+/* Advent of Gemara: the series intro and every day page (Article sets data-advent on both), plus the
+   calendar, sign-up and elf notes. CSS only; the palette below is the one place it leaves the site tokens.
    Unlayered so it beats the typography plugin's utilities layer. */
-[data-page='advent-of-gemara'],
+[data-advent],
 .advent-doors,
 .advent-signup,
 .elf-note {
   --advent-red: #9b1c2c;
   --advent-green: #1d5b45;
   --advent-gold: #a8823a;
+  --advent-pine: #143d2f;
 }
-[data-page='advent-of-gemara'] {
-  border-top: 3px solid var(--advent-red);
-  /* A warm glow and a light fall of snow behind the header. */
-  background-color: var(--color-bg);
-  background-image:
-    radial-gradient(ellipse at 90% 0%, color-mix(in oklab, var(--advent-gold) 16%, transparent), transparent 55%),
-    radial-gradient(circle, var(--color-line-strong) 1px, transparent 1.6px),
-    radial-gradient(circle, var(--color-line) 1.6px, transparent 2.2px);
-  background-size: auto, 37px 37px, 61px 61px;
-  background-position: 0 0, 0 0, 19px 23px;
-}
-:root[data-theme='dark'] [data-page='advent-of-gemara'],
+:root[data-theme='dark'] [data-advent],
 :root[data-theme='dark'] .advent-doors,
 :root[data-theme='dark'] .advent-signup,
 :root[data-theme='dark'] .elf-note {
   --advent-red: oklch(0.7 0.15 22);
   --advent-green: oklch(0.74 0.1 160);
   --advent-gold: oklch(0.8 0.11 85);
+  --advent-pine: oklch(0.27 0.05 165);
+}
+
+/* The header: pine green under a gold glow, with snow falling behind it. The story below sits on its own
+   opaque background, so the snow only shows behind the header. */
+[data-advent] {
+  position: relative;
+  isolation: isolate;
+  border-top: 3px solid var(--advent-red);
+  background:
+    linear-gradient(to bottom, color-mix(in oklab, var(--advent-pine) 80%, black), var(--advent-pine));
+}
+[data-advent]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* Snow: two tiles of scattered flakes, sized so they never line up, falling at different speeds. */
+  background-image:
+    radial-gradient(circle at 7% 11%, rgb(255 255 255 / 0.8) 1.3px, transparent 2.0px),
+    radial-gradient(circle at 31% 64%, rgb(255 255 255 / 0.5) 2px, transparent 2.7px),
+    radial-gradient(circle at 52% 23%, rgb(255 255 255 / 0.4) 1px, transparent 1.7px),
+    radial-gradient(circle at 78% 47%, rgb(255 255 255 / 0.65) 1.6px, transparent 2.3px),
+    radial-gradient(circle at 91% 83%, rgb(255 255 255 / 0.45) 1.1px, transparent 1.8px),
+    radial-gradient(circle at 16% 72%, rgb(255 255 255 / 0.55) 1.8px, transparent 2.5px),
+    radial-gradient(circle at 63% 91%, rgb(255 255 255 / 0.7) 1.2px, transparent 1.9px),
+    radial-gradient(circle at 44% 5%, rgb(255 255 255 / 0.5) 1.5px, transparent 2.2px),
+    radial-gradient(circle at 12% 38%, rgb(255 255 255 / 0.35) 1px, transparent 1.7px),
+    radial-gradient(circle at 37% 81%, rgb(255 255 255 / 0.5) 1.4px, transparent 2.1px),
+    radial-gradient(circle at 58% 14%, rgb(255 255 255 / 0.4) 1.1px, transparent 1.8px),
+    radial-gradient(circle at 83% 62%, rgb(255 255 255 / 0.6) 1.7px, transparent 2.4px),
+    radial-gradient(circle at 26% 97%, rgb(255 255 255 / 0.3) 1px, transparent 1.7px),
+    radial-gradient(circle at 71% 33%, rgb(255 255 255 / 0.45) 1.3px, transparent 2.0px);
+  background-size: 331px 293px, 331px 293px, 331px 293px, 331px 293px, 331px 293px, 331px 293px, 331px 293px, 331px 293px, 227px 251px, 227px 251px, 227px 251px, 227px 251px, 227px 251px, 227px 251px;
+  animation: advent-snow 90s linear infinite;
+}
+/* Each tile falls a whole number of its own heights per loop, so the loop has no jump. */
+@keyframes advent-snow {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 331px 2930px, 331px 2930px, 331px 2930px, 331px 2930px, 331px 2930px, 331px 2930px, 331px 2930px, 331px 2930px, -227px 2510px, -227px 2510px, -227px 2510px, -227px 2510px, -227px 2510px, -227px 2510px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-advent]::before {
+    animation: none;
+  }
+}
+/* Light text in the header only: the site's tokens, re-set for the dark green. */
+[data-advent] > .container-page {
+  --color-fg: #fbf6ea;
+  --color-muted: rgb(251 246 234 / 0.82);
+  --color-subtle: rgb(251 246 234 / 0.66);
+  --color-line-strong: rgb(251 246 234 / 0.35);
+  --color-surface: rgb(251 246 234 / 0.08);
+  --color-accent: #e3c27a;
+  color: var(--color-fg);
+}
+[data-advent] header .eyebrow::before {
+  content: '★ ';
+  content: '★ ' / '';
+}
+
+/* Each challenge is a gift: a ribbon across the top, red until it's solved, then green. */
+[data-advent] form[data-challenge] {
+  position: relative;
+  overflow: hidden;
+  padding-top: 2.25rem;
+  border-color: color-mix(in oklab, var(--advent-gold) 55%, var(--color-line));
+}
+[data-advent] form[data-challenge]::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.6rem;
+  background:
+    linear-gradient(to bottom, transparent 40%, color-mix(in oklab, var(--advent-gold) 70%, transparent) 40% 60%, transparent 60%),
+    var(--advent-red);
+}
+[data-advent] form[data-challenge]:has([data-correct]:not([hidden]))::before {
+  background:
+    linear-gradient(to bottom, transparent 40%, color-mix(in oklab, var(--advent-gold) 70%, transparent) 40% 60%, transparent 60%),
+    var(--advent-green);
+}
+[data-advent] form[data-challenge] > .eyebrow {
+  color: var(--advent-red);
+}
+
+[data-advent] form[data-challenge] .btn-primary {
+  background: var(--advent-red);
+  color: var(--color-bg);
+}
+[data-advent] form[data-challenge] .btn-primary:hover {
+  background: color-mix(in oklab, var(--advent-red) 85%, var(--color-fg));
+}
+
+/* Every day opens with a drop cap, like the intro. The paragraph holds the cap, so a short first
+   paragraph doesn't push the next one sideways. */
+[data-advent] [data-advent-story] > .prose:first-child > p:first-child {
+  display: flow-root;
+}
+[data-advent] [data-advent-story] > .prose:first-child > p:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.6em;
+  font-weight: 600;
+  line-height: 0.85;
+  color: var(--advent-red);
 }
 
 /* The story reads as a story: serif text and a drop cap. */
@@ -369,14 +471,14 @@
   line-height: 0.85;
   color: var(--advent-red);
 }
-[data-page='advent-of-gemara'] .prose hr {
+[data-advent] .prose hr {
   height: auto;
   overflow: visible;
   border: 0;
   margin-block: 3.5rem 2.5rem;
   text-align: center;
 }
-[data-page='advent-of-gemara'] .prose hr::after {
+[data-advent] .prose hr::after {
   content: '✦ ✦ ✦';
   content: '✦ ✦ ✦' / '';
   letter-spacing: 0.75em;
