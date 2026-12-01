@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
 
   # Daily rebuild publishes entries whose `date:` has arrived (Advent of Gemara releases a day at a time).
-  # 05:00 UTC is midnight US Eastern.
+  # 05:00 UTC is midnight US Eastern. Off the hour, because top-of-the-hour runs started 9-11 hours late.
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "17 5 * * *"
 
 # Deny all permissions by default
 permissions: {}

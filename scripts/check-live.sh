@@ -22,7 +22,7 @@ attempt() {
     if grep -q '^draft: *true' "$f"; then want=404
     elif released "$f"; then want=open
     else want=hidden; fi
-    body=$(curl -s -w '\n%{http_code}' "$site/guides/$page")
+    body=$(curl -sL -w '\n%{http_code}' "$site/guides/$page")
     code=${body##*$'\n'}
     if [[ $code == 404 ]]; then got=404
     elif [[ $code != 200 ]]; then got="HTTP $code"
@@ -30,12 +30,12 @@ attempt() {
     else got=open; fi
     [[ $got == "$want" ]] || { echo "  /guides/$page: $got, expected $want"; ok=1; }
   done
-  got=$(curl -s -o /dev/null -w '%{http_code}' "$site/guides/advent-of-gemara")
+  got=$(curl -sL -o /dev/null -w '%{http_code}' "$site/guides/advent-of-gemara")
   [[ $got == 200 ]] || { echo "  /guides/advent-of-gemara: HTTP $got, expected 200"; ok=1; }
   if (( built < $(date -u -d '2027-01-02 05:00' +%s) )); then
-    curl -s "$site/" | grep -qF "$BANNER" || { echo "  homepage banner is missing"; ok=1; }
+    curl -sL "$site/" | grep -qF "$BANNER" || { echo "  homepage banner is missing"; ok=1; }
   else
-    ! curl -s "$site/" | grep -qF "$BANNER" || { echo "  homepage banner is still up"; ok=1; }
+    ! curl -sL "$site/" | grep -qF "$BANNER" || { echo "  homepage banner is still up"; ok=1; }
   fi
   return $ok
 }
