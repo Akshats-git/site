@@ -19,7 +19,7 @@ story: |
 
   {% include "definition-measurement-sort.yaml" %}
 
-  “Hi there!” A voice startles you from behind. “I’m Amka!”
+  “Hi there!” A voice startles you from behind. “I didn’t introduce myself yesterday, I’m Amka.”
 
   “My name means *friendly spirit!* I was renamed after my third Christmas. What’s your name?”
 
