@@ -1,4 +1,5 @@
-# DRAFT exercise. Filled in, the YAML passes `cue vet -d '#Policy'` against the published Gemara spec.
+# DRAFT exercise. Amka's item 5 (reporting to ENISA) is left out: it belongs to continuous monitoring
+# and alerting, which the Gemara spec doesn't cover yet. Filled in, the YAML passes `cue vet -d '#Policy'` against the published Gemara spec.
 type: fill-in-the-blank
 code: yaml
 text: |
@@ -44,13 +45,9 @@ text: |
         mode: Manual
         required: true
         description: Patch every vulnerability found before the toy goes out.
-      - id: report-exploited-vulnerability
-        type: {Remediation}
-        mode: Manual
-        required: true
-        description: Report an exploited vulnerability in a distributed toy to ENISA within 24 hours.
 decoys:
   catalogs: The CRA and the Concise Guide are Layer 1 guidance. Control catalogs are Layer 2.
+  Remediation: Remediation fixes things after a toy is out in the world. This patch has to happen before it goes out.
   Behavioral: A vulnerability scan examines what was built, like software composition analysis. Behavioral evaluations watch the toy in action.
 correct: You confirm the gaps, and the assistant saves the SD team’s first Gemara Policy.
-hint: Some words are in the wrong blanks. A gate stops a toy before it goes out; remediation fixes things after.
+hint: Some words are in the wrong blanks. Who does the work, and who answers for it?
