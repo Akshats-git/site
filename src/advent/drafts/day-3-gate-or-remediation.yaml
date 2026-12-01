@@ -1,0 +1,13 @@
+# Parked: Day 3 candidate (draft), not built. To use it, move it into src/content/advent/day-3/ and include it there.
+type: multiple-choice
+question: Amka’s policy says vulnerabilities must be patched before the toy goes out. What kind of enforcement is that?
+options:
+  - text: Preventive enforcement, a gate that stops the toy before it ships.
+    answer: true
+  - text: Remediative enforcement, a fix after the toy is in the world.
+    hint: Remediation is “corrective action in response to non-compliance in a deployed activity.” This toy hasn’t been deployed yet.
+  - text: An intent evaluation.
+    hint: The scan is the evaluation. Holding the toy back until it’s patched is what acts on the scan’s findings.
+  - text: An audit.
+    hint: An audit looks back over the whole program later. This happens on every toy, before it ships.
+correct: A gate. Preventive enforcement “interrupts another process which would otherwise cause non-compliance”, and here the process is Distribution.

@@ -1,0 +1,11 @@
+# Parked: Day 3 candidate (draft), not built. To use it, move it into src/content/advent/day-3/ and include it there.
+type: fill-in-the-blank
+text: |
+  A policy is a clearly-scoped set of rules based on an organization’s {Risk Appetite}.
+  That appetite is the level of Risk it is willing to {accept} in pursuit of its objectives.
+  When a policy leaves a risk unmitigated on purpose, it records a Risk {Acceptance}.
+decoys:
+  Tolerance: Close, but Gemara’s Lexicon uses a different word for how much risk an organization is willing to take on.
+  avoid: Avoiding risk is one choice, but the definition is about how much risk you’re willing to take on.
+correct: Appetite sets the line, and an acceptance is the written record of each risk left on the far side of it.
+hint: Some words are in the wrong blanks. The first blank is a two-word Lexicon term.

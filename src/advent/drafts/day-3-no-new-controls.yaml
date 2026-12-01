@@ -1,0 +1,6 @@
+# Parked: Day 3 candidate (draft), not built. To use it, move it into src/content/advent/day-3/ and include it there.
+type: true-false
+statement: The SD team has to write its own controls before the policy can be finished.
+answer: false
+hint: Look at the first line of Amka’s page. Where do the requirements come from?
+correct: A policy can import control catalogs and guidance, like the CRA and the Concise Guide, instead of writing its own. It only adds constraints where it needs something stricter.

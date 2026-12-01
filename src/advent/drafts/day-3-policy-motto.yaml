@@ -1,0 +1,6 @@
+# Parked: Day 3 candidate (draft), not built. To use it, move it into src/content/advent/day-3/ and include it there.
+type: sentence-scramble
+prompt: Rebuild the Gemara Lexicon’s definition of a policy.
+answer: A policy is a clearly scoped set of rules based on risk appetite.
+correct: That’s it. The rules come from how much risk the organization is willing to accept.
+hint: It starts “A policy is”, and ends with what the rules are based on.

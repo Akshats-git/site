@@ -1,0 +1,11 @@
+# Parked: Day 3 candidate (draft), not built. To use it, move it into src/content/advent/day-3/ and include it there.
+type: match-pairs
+prompt: Match each part of Amka’s policy to the section of a Gemara Policy where it belongs.
+pairs:
+  - [“Toys with software built or assembled at the North Pole”, scope]
+  - [“Implements the Cyber Resilience Act and the Concise Guide”, imports]
+  - [“Scan all software for known vulnerabilities”, adherence → evaluation methods]
+  - [“Patched before the toy goes out”, adherence → enforcement methods]
+  - [“Keep a record of every scan”, adherence → retention obligations]
+correct: Every line of Amka’s page has a home in the Gemara Policy.
+hint: Not a pair. Ask whether the line says what’s covered, what it builds on, how it’s checked, how it’s enforced, or what’s kept.

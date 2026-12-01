@@ -1,0 +1,15 @@
+# Parked: Day 3 candidate (draft), not built. To use it, move it into src/content/advent/day-3/ and include it there.
+type: sort
+prompt: The SD team could check a toy in many ways. Which are intent evaluations, and which are behavior evaluations?
+bins:
+  Intent:
+    - Scan the toy’s software for known vulnerabilities
+    - Review the toy’s source code
+    - Check the elves’ training records
+    - Read the toy’s configuration files
+  Behavior:
+    - Play with the toy the way a child would
+    - Try to break into the toy over Wi-Fi
+    - Send a secret shopper to the Distribution desk
+correct: Intent evaluations check that the toy was built and prepared right. Behavior evaluations watch what it does.
+hint: The ones that went back were in the wrong pile. Is the elf looking at how the toy was made, or at what it does when used?

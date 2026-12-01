@@ -1,0 +1,17 @@
+# Parked: Day 3 candidate (draft), not built. To use it, move it into src/content/advent/day-3/ and include it there.
+# From Gemara's Layer 3 page: "A complete Policy document will be time-bound, contain references to
+# Threat-informed Controls with Assessment Requirements, and include a clear plan for rolling out the Policy."
+type: multiple-select
+question: Gemara says a complete policy has three things. Which are they?
+options:
+  - text: It’s time-bound.
+    answer: true
+  - text: It references threat-informed controls with assessment requirements.
+    answer: true
+  - text: It has a clear plan for rolling it out to the people it affects.
+    answer: true
+  - text: It names the scanning tool and its version.
+    hint: Tools come and go. The policy says what has to be checked, and the evaluations say which tool checked it.
+  - text: It’s signed off by an auditor.
+    hint: The auditor reviews the policy and how well it was followed, at Layer 7. They don’t sign it into being.
+correct: Time-bound, threat-informed, and with a rollout plan. Amka’s page doesn’t have dates or a rollout plan yet.
