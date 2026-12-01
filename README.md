@@ -1,5 +1,7 @@
 # revanite.io
 
+Day 1 is released (requires a push to update site)
+
 Source for [revanite.io](https://revanite.io): a static [Astro](https://astro.build) site. Blog posts and guides are Markdown files, gathered into topic pages.
 
 ```bash
