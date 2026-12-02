@@ -1,3 +1,4 @@
+# DRAFT exercise. PLACEHOLDER correct/hint: rewrite.
 type: sort
 prompt: What are the pros and cons of metadata elements, such as the author information?
 bins:
@@ -7,5 +8,5 @@ bins:
   Cons:
     - Information may change or expire
     - Needs to be repeated or injected across documents
-correct: 
-hint: 
+correct: Metadata makes documents easy to find and link, but it has to be kept current everywhere it appears.
+hint: The ones that went back were in the wrong pile. Which of these help you, and which cost you upkeep?
