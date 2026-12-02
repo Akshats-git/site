@@ -9,11 +9,11 @@ image: /images/advent-of-gemara-og-v2.png
 story: |
   When you wake the next day, you find yourself slightly more comfortable in the new surroundings. You enjoy your breakfast by the apparently unceasing basin fire, and then head to the porch to study under the stars.
 
-  {% include "policy-components.yaml" %}
+  {% include "policy-components-multiple-select.yaml" %}
 
   A musical sound of sleigh bells rings somewhere in the distance as you continue studying.
 
-  {% include "evaluation-scramble.yaml" %}
+  {% include "evaluation-word-scramble.yaml" %}
 
   You sip some hot cocoa while staring up at the dominating presence of the Milky Way above the horizon.
 
@@ -25,7 +25,7 @@ story: |
 
   You engage in small talk with the elf for a little while, before she beckons you to follow her down to the SD building again.
 
-  Inside, the five elves from yesterday are present without Sandabütz.
+  Inside, the other four elves from yesterday are waiting, without Sandabütz.
 
   “We revised Sandy’s policy, like you suggested,” Amka tells you.
 
@@ -47,6 +47,30 @@ story: |
 
   The SD team seems to have internalized yesterday’s advice to produce a small but functional policy.
 
-  You pull out your tablet and take a photo of the policy. You drop it into your AI assistant with the Gemara MCP enabled, and most of the content is automatically filled. The computer asks you to confirm a few spaces.
+  You pull out your tablet and take a photo of the policy. You drop it into your AI assistant with the Gemara MCP enabled, and most of the content is automatically filled. The computer asks you to fill in a few blanks.
 
   {% include "policy-fill-in-the-blank.yaml" %}
+
+  “Hey!” One of the elves exclaims, then quickly goes quiet. He whispers something into Amka’s ear.
+
+  Amka looks at the tablet screen closely, then turns to you. “This needs to be corrected. It says that the SD team is human.”
+
+  The other elf nods and waves his hands toward his peers as if trying to remind you that the elves are not, in fact, human.
+
+  {% include "author-types-multiple-select.yaml" %}
+
+  The elves begrudgingly accept your answer, but Amka has a follow-up question. “Why didn’t you put it as _software_ or _software assisted_? You just used the AI assistant to create that document.”
+
+  {% include "author-type-assignment-multiple-choice.yaml" %}
+
+  “This doesn’t seem like it helps anyone.”
+
+  {% include "metadata-pros-cons-sort.yaml" %}
+
+  The elves huddle up and whisper among themselves.
+
+  “The team needs to get back to work, but this was good information for today. I’ll walk you back to the lodge.”
+
+  On your way back to the big cabin, Amka reminds you that exploring the North Pole is not allowed. She implies that something went wrong when humans came a few decades ago, but she seems hesitant to share more.
+  
+  You get back to the lodge and start thinking about how you can best use the very small windows that the elves give you each day. If they don’t commit to significant progress soon, there’s no way they’ll complete their objective in time.

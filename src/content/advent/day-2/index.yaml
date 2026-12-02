@@ -30,11 +30,11 @@ story: |
 
   You flip the screen face down and quiz yourself on the Gemara ecosystem.
 
-  {% include "what-best-describes-gemara.yaml" %}
+  {% include "what-best-describes-gemara-fill-in-the-blank.yaml" %}
 
   Happy with your answer, you look at the next note and then flip the screen to try rebuilding the answer in your mind.
 
-  {% include "what-gemara-helps-with.yaml" %}
+  {% include "what-gemara-helps-with-fill-in-the-blank.yaml" %}
 
   Satisfied again, you start to think about what this team might need first.
 
@@ -48,7 +48,7 @@ story: |
 
   Of course every team gets different value based on the task they’re responsible for on a daily basis. But this team of elves doesn’t seem to have any role delegation for security or compliance.
 
-  {% include "where-to-start.yaml" %}
+  {% include "where-to-start-multiple-choice.yaml" %}
 
   You lock in the answer in your mind. The team needs to have some form of continuous monitoring for the long-term compliance, but right now their big boss is asking for a green light on Christmas Eve. That means they’re under the gun to get an internal Audit across the finish line.
 
@@ -66,11 +66,11 @@ story: |
 
   You flip back to the Gemara Lexicon on the project’s website to remember how Audits are defined.
 
-  {% include "audit-definition.yaml" %}
+  {% include "audit-definition-multiple-choice.yaml" %}
 
   Audits roll up everything from the organization’s earlier activities, so you know you’ll need to coach the elves on that part as well. You look up at the mosaic of stars and try to rebuild the whole Gemara model in your mind.
 
-  {% include "layers-and-artifacts.yaml" %}
+  {% include "layers-and-artifacts-fill-in-the-blank.yaml" %}
 
   Before you can continue studying, a door opens on a nearby building. A beam of light splashes across the ice as a small silhouette emerges.
 
@@ -96,13 +96,13 @@ story: |
 
   You look through the little policy and share some thoughts with the SD team.
 
-  {% include "policy-good-and-bad.yaml" %}
+  {% include "policy-good-and-bad-sort.yaml" %}
 
   The elves circle together, whispering conspiratorily while passing the policy note among themselves. Finally, Sandabütz turns back to you.
 
   “Adding requirements for how scan results are kept, that is a trivial matter. But how are we supposed to apply these other suggestions?”
 
-  {% include "advice-for-the-gaps.yaml" %}
+  {% include "advice-for-the-gaps-match-pairs.yaml" %}
 
   “Thank you, we’ll look into this. In the meantime, please follow Lily back to your quarters. You were very helpful today.”
 

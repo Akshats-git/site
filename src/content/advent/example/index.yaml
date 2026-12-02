@@ -24,41 +24,41 @@ story: |
 
   Before we chase the author, let's agree on what an audit is.
 
-  {% include "audit-is-human.yaml" %}
+  {% include "audit-is-human-true-false.yaml" %}
 
   An audit ends with a human opinion. A machine can gather evidence, but someone has to sign
   their name to the conclusion.
 
   The log has six sections. One of them is stamped with the organization's seal.
 
-  {% include "which-section.yaml" %}
+  {% include "which-section-multiple-choice.yaml" %}
 
   The policy names who should have reviewed the results. One word keeps turning up in the margins.
 
-  {% include "scramble-evaluation.yaml" %}
+  {% include "evaluation-word-scramble.yaml" %}
 
   Before they file it away, the elves write a note on the cover.
 
-  {% include "fill-the-note.yaml" %}
+  {% include "note-fill-in-the-blank.yaml" %}
 
   Clipped behind the note is the policy the log was written against. Some of it has been smudged.
 
-  {% include "fill-the-policy.yaml" %}
+  {% include "policy-fill-in-the-blank.yaml" %}
 
   Over the workshop door hangs the elves' motto, but the wind has blown the words out of order.
 
-  {% include "build-the-motto.yaml" %}
+  {% include "motto-sentence-scramble.yaml" %}
 
   Pinned under the motto is a list of who fills in what. The pins have fallen out.
 
-  {% include "match-the-logs.yaml" %}
+  {% include "logs-match-pairs.yaml" %}
 
   Two of the papers on the desk are logs. The rest is reference material.
 
-  {% include "which-logs.yaml" %}
+  {% include "which-logs-multiple-select.yaml" %}
 
   The elves tidy the desk into two piles.
 
-  {% include "sort-the-desk.yaml" %}
+  {% include "desk-sort.yaml" %}
 
   That's the trail. Tomorrow we follow it back to the guidance it all started from.

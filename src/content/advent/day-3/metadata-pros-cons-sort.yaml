@@ -1,0 +1,11 @@
+type: sort
+prompt: What are the pros and cons of metadata elements, such as the author information?
+bins:
+  Pros:
+    - Enables quick retrieval and sorting
+    - Enables cross-document linking
+  Cons:
+    - Information may change or expire
+    - Needs to be repeated or injected across documents
+correct: 
+hint: 

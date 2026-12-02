@@ -33,6 +33,11 @@ async function loadChallenge(dir: string, file: string, md: Markdown) {
   const raw = await readYaml(path);
   const type = challengeTypes[raw?.type];
   if (!type) throw new AdventError(path, `\`type:\` must be one of ${Object.keys(challengeTypes).join(', ')}`);
+  // A challenge file's name ends in its type, e.g. audit-definition-multiple-choice.yaml. Day 1 keeps its
+  // older names: the name is the id readers' progress is saved under, and Day 1 was live before this rule.
+  if (!dir.endsWith('/day-1') && !file.endsWith(`-${raw.type}.yaml`)) {
+    throw new AdventError(path, `is a ${raw.type} challenge, so its name must end in -${raw.type}.yaml`);
+  }
   const { 'skip-after': skipAfter = SKIP_AFTER, ...fields } = raw;
   if (!Number.isInteger(skipAfter) || skipAfter < 0) throw new AdventError(path, '`skip-after:` must be a whole number, 0 or more');
   const result = type.schema.safeParse(fields);

@@ -1,0 +1,12 @@
+type: multiple-select
+question: Why is the author type Human?
+options:
+  - text: The AI made a mistake.
+    hint: That’s a valid concern, but not the issue at hand.
+  - text: You made a mistake.
+    hint: Also a valid concern, but not the issue at hand.
+  - text: The spec authors didn’t anticipate an author that is neither human nor software.
+    answer: true
+  - text: The available options are “Human”, “Software” and “Software Assisted”.
+    answer: true
+correct: You apologetically explain that the required field has limited options.

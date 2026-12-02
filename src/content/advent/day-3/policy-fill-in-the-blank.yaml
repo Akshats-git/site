@@ -1,5 +1,7 @@
 # DRAFT exercise. Amka's item 5 (reporting to ENISA) is left out: it belongs to continuous monitoring
-# and alerting, which the Gemara spec doesn't cover yet. Filled in, the YAML passes `cue vet -d '#Policy'` against the published Gemara spec.
+# and alerting, which the Gemara spec doesn't cover yet. Filled in, the YAML passes `cue vet -d '#Policy'` against
+# Gemara main (the v1.7.0 shape: contacts hold role ids, stakeholders say who holds each role). The author and
+# parties say Human on purpose: the story's next scene has the elves catch it.
 type: fill-in-the-blank
 code: yaml
 text: |
@@ -16,15 +18,35 @@ text: |
     mapping-references:
       - id: {eu-cra}
         title: Cyber Resilience Act
-        version: Regulation (EU) 2024/2847
-      - id: {openssf-concise-guide}
+        version: {Regulation (EU) 2024/2847}
+      - id: openssf-concise-guide
         title: Concise Guide for Evaluating Open Source Software
         version: "2023"
   contacts:
     {responsible}:
-      - name: SD Team
+      - software-development
     {accountable}:
-      - name: Sandabütz
+      - operations-officer
+  stakeholders:
+    parties:
+      - id: sd-team
+        name: North Pole SD Team
+        type: Human
+      - id: sandabutz
+        name: Sandabütz
+        type: Human
+    roles:
+      - id: software-development
+        title: Software Development
+      - id: operations-officer
+        title: Christmas Operations Officer
+    assignments:
+      - role-id: software-development
+        party-ids:
+          - sd-team
+      - role-id: operations-officer
+        party-ids:
+          - sandabutz
   scope:
     in:
       technologies:
