@@ -61,11 +61,7 @@ story: |
 
   The elves begrudgingly accept your answer, but Amka has a follow-up question. “Why didn’t you put it as _software_ or _software assisted_? You just used the AI assistant to create that document.”
 
-  {% include "author-type-assignment-multiple-choice.yaml" %}
-
   “This doesn’t seem like it helps anyone.”
-
-  {% include "metadata-pros-cons-sort.yaml" %}
 
   The elves huddle up and whisper among themselves.
 
