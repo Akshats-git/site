@@ -25,5 +25,5 @@ export const prepare = async (c: z.infer<typeof schema>, md: Markdown) => ({
   answer: c.answer.toLowerCase().replace(/\s/g, ''),
   scrambled: (c.scrambled ?? letters(c.answer)).toUpperCase().replace(/\s/g, ''),
   correct: await md.block(c.correct),
-  hints: { hint: await md.block(c.hint) },
+  hints: { hint: await md.block(c.hint), unfinished: await md.block('Use every letter first.') },
 });
