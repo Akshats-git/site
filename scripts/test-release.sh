@@ -50,16 +50,18 @@ check() {
   echo "checked $when"
 }
 
-check 2026-11-30T05:00Z on 24 -- advent-of-gemara-day-1 advent-of-gemara-day-2
-check 2026-12-01T04:59Z on 24 -- advent-of-gemara-day-1 advent-of-gemara-day-2
-check 2026-12-01T05:00Z on 23 advent-of-gemara-day-1 -- advent-of-gemara-day-2
-check 2026-12-02T04:59Z on 23 advent-of-gemara-day-1 -- advent-of-gemara-day-2
-check 2026-12-02T05:00Z on 22 advent-of-gemara-day-1 advent-of-gemara-day-2
-# Days 3-24 are not written yet, so they stay locked; update these counts as days are added.
-check 2026-12-24T05:00Z on 22 advent-of-gemara-day-1 advent-of-gemara-day-2
-check 2026-12-25T05:00Z on 22 advent-of-gemara-day-1 advent-of-gemara-day-2
-check 2027-01-02T04:59Z on 22 advent-of-gemara-day-1 advent-of-gemara-day-2
-check 2027-01-02T05:00Z off 22 advent-of-gemara-day-1 advent-of-gemara-day-2
+check 2026-11-30T05:00Z on 24 -- advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3
+check 2026-12-01T04:59Z on 24 -- advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3
+check 2026-12-01T05:00Z on 23 advent-of-gemara-day-1 -- advent-of-gemara-day-2 advent-of-gemara-day-3
+check 2026-12-02T04:59Z on 23 advent-of-gemara-day-1 -- advent-of-gemara-day-2 advent-of-gemara-day-3
+check 2026-12-02T05:00Z on 22 advent-of-gemara-day-1 advent-of-gemara-day-2 -- advent-of-gemara-day-3
+check 2026-12-03T04:59Z on 22 advent-of-gemara-day-1 advent-of-gemara-day-2 -- advent-of-gemara-day-3
+check 2026-12-03T05:00Z on 21 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3
+# Days 4-24 are not written yet, so they stay locked; update these counts as days are added.
+check 2026-12-24T05:00Z on 21 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3
+check 2026-12-25T05:00Z on 21 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3
+check 2027-01-02T04:59Z on 21 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3
+check 2027-01-02T05:00Z off 21 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3
 
 # With the HubSpot form config empty (src/lib/hubspot.ts), no sign-up block reaches the build.
 when='empty HubSpot config'

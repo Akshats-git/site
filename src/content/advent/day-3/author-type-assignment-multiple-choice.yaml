@@ -1,13 +1,12 @@
-# DRAFT exercise. PLACEHOLDER: question, options and hints are first-pass defaults; rewrite.
 type: multiple-choice
 question: Why is the author type Human and not Software or Software Assisted?
 options:
-  - text: The SD team wrote the policy; the AI assistant only copied it into Gemara.
-    answer: true
   - text: Gemara doesn’t allow software to author a policy.
     hint: Software and Software Assisted are both valid author types. Who decided what the policy says?
   - text: The AI assistant isn’t trustworthy enough to be named.
     hint: Trust isn’t what the field records. It records who wrote the content.
   - text: Software Assisted is only for code, not documents.
     hint: The author types apply to any Gemara document. Did the assistant change what the policy says?
+  - text: The SD team wrote the policy; the AI assistant only copied it into Gemara.
+    answer: true
 correct: The author is whoever decided what the document says. The elves wrote the policy; your assistant only transcribed it.
