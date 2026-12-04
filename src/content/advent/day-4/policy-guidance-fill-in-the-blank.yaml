@@ -1,0 +1,35 @@
+# An excerpt: the Concise Guide moves to the post-Christmas policy, and the CNCF Automated Governance Maturity
+# Model (TAG Security, May 2025; no version number, so the month) joins the CRA as guidance. The whole policy,
+# with today's risks and implementation plan, passes `cue vet -d '#Policy'` against Gemara main (checked
+# 2026-12-04, at 7276ae9).
+type: fill-in-the-blank
+layout: code
+text: |
+  title: Policy for Toys with Software Built or Assembled at the North Pole
+  metadata:
+    id: sd-toy-software-policy
+    # ... type, gemara-version, description and author are unchanged ...
+    date: 2026-12-04T00:00:00Z
+    mapping-references:
+      - id: eu-cra
+        title: Cyber Resilience Act
+        version: Regulation (EU) 2024/2847
+      - id: north-pole-risks
+        title: North Pole Risk Catalog
+        version: 1.0.0
+      - id: cncf-agmm
+        title: Automated Governance Maturity Model
+        version: "2025-05"
+        url: https://tag-security.cncf.io/community/resources/automated-governance-maturity-model/
+  # ... contacts, stakeholders and scope are unchanged ...
+  imports:
+    {guidance}:
+      - reference-id: {eu-cra|guides}
+      - reference-id: {cncf-agmm|guides}
+  # ... adherence and risks are unchanged ...
+decoys:
+  openssf-concise-guide: The Concise Guide is moving to the policy that starts on Christmas. This policy no longer references it at all.
+  north-pole-risks: The Risk Catalog isn’t guidance. The policy already points at its risks, in the risks section.
+  controls: The maturity model describes how governance work matures, from manual to automated. It’s guidance, not a catalog of controls.
+correct: The policy now follows two pieces of guidance. The CRA says what the toys must meet, and the maturity model says how the elves can meet it without slowing down.
+hint: Some words are in the wrong blanks. Imports can only use ids from the mapping references above, and the Risk Catalog has its own place in the policy.

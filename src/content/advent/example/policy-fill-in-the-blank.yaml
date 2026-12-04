@@ -4,9 +4,9 @@ type: fill-in-the-blank
 # so YAML flow mappings ({a: b}) can't be used here.
 layout: code
 text: |
+  title: Workshop Audit Policy
   metadata:
     id: {workshop}-policy
-    title: Workshop Audit Policy
   {scope}:
     in:
       technologies: [audit logs]

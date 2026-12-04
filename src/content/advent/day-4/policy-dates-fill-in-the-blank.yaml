@@ -1,0 +1,27 @@
+# An excerpt: the implementation-plan section added to Day 3's policy (with today's risks section). Merged
+# into Day 3's filled-in policy, it passes `cue vet -d '#Policy'` against Gemara main (checked 2026-12-04, at
+# 7276ae9), and a bare date like 2026-12-25 fails it, so that decoy is a real mistake.
+type: fill-in-the-blank
+layout: code
+text: |
+  title: Policy for Toys with Software Built or Assembled at the North Pole
+  metadata:
+    id: sd-toy-software-policy
+    # ... the rest of the metadata is unchanged ...
+  # ... contacts, stakeholders, scope, imports, adherence and risks are unchanged ...
+  {implementation-plan}:
+    notification-process: Amka walks the SD team through the policy today, and a copy hangs above the Distribution desk until Christmas Eve.
+    {evaluation-timeline|timelines}:
+      {start}: 2026-12-04T00:00:00Z
+      end: {2026-12-25T00:00:00Z}
+      notes: Scan every toy’s software before it enters Distribution. Ends when the sleigh leaves on Christmas Eve, when a continuous monitoring policy takes over for the toys already delivered.
+    {enforcement-timeline|timelines}:
+      start: 2026-12-04T00:00:00Z
+      {end}: 2026-12-25T00:00:00Z
+      notes: Hold back any toy with an unpatched vulnerability until it’s fixed. Ends with the last delivery on Christmas Eve, since nothing enters Distribution after that.
+decoys:
+  expires: Gemara has no single expiry date for a policy. Each timeline has its own start and end.
+  2026-12-25: Gemara dates are full timestamps, with a time and a time zone. A bare date won’t pass validation.
+  monitoring-timeline: Continuous monitoring gets its own policy after Christmas. This plan has two timelines, one for evaluation and one for enforcement.
+correct: The policy is now time-bound. Both timelines start today and end as Christmas Eve does, and the notes say what takes over after that.
+hint: Some words are in the wrong blanks. The section holds two timelines, each with a start and an end, and every date needs a time and a time zone.

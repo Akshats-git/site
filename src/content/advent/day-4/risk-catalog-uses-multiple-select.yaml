@@ -2,14 +2,18 @@
 type: multiple-select
 question: What can a Risk Catalog do for the SD team?
 options:
-  - text: Triage scan findings by the risk they pose to the North Pole
+  - text: Help triage scan findings by the risk they pose to the North Pole
     answer: true
-  - text: Show why each rule in the policy exists
-    answer: true
-  - text: Decide when and how new policies are needed
-    answer: true
-  - text: Replace the vulnerability scans
-    hint: The catalog says which findings matter most. The scans still have to find them.
   - text: List every vulnerability in every toy
     hint: Vulnerabilities come from evaluations. The catalog records what they could cost the North Pole.
+  - text: Rate each risk by the CVSS score of the flaw behind it
+    hint: A CVSS score rates a flaw in general. A risk weighs the impact on the North Pole against how likely it is, so the same flaw can be a big risk in one toy and a small one in another.
+  - text: Inform when and how new policies are needed
+    answer: true
+  - text: List every risk that must be mitigated
+    hint: The risk appetite decides how much risk the North Pole will carry. Some risks are accepted, on purpose and in writing.
+  - text: Show why each rule in the policy exists
+    answer: true
+  - text: Prove that the toys are compliant
+    hint: The Risk Catalog says what could go wrong. Evaluations and the audit show whether the rules were followed.
 correct: A Risk Catalog tells the elves which problems matter most, and gives every policy rule a reason.

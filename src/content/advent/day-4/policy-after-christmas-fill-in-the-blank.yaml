@@ -1,0 +1,31 @@
+# An excerpt: the post-Christmas policy, started as a copy of today's. Gemara's `metadata.draft` marks it
+# as a pre-release version, open to change. The whole document passes `cue vet -d '#Policy'` against Gemara
+# main (checked 2026-12-04, at 7276ae9).
+type: fill-in-the-blank
+layout: code
+text: |
+  title: Policy for Monitoring Delivered Toys with Software
+  metadata:
+    id: sd-toy-monitoring-policy
+    {draft}: true
+    # type, gemara-version, description, author and mapping-references start as a copy of today’s policy,
+    # plus the Concise Guide
+  # contacts, stakeholders, scope, adherence and risks start as a copy too, to be rewritten before Christmas Eve
+  imports:
+    guidance:
+      - reference-id: eu-cra
+      - reference-id: {openssf-concise-guide}
+      - reference-id: cncf-agmm
+  implementation-plan:
+    evaluation-timeline:
+      {start}: {2026-12-25T00:00:00Z}
+      notes: Monitor delivered toys for newly exploited vulnerabilities, from the moment the Christmas policy ends.
+    enforcement-timeline:
+      start: 2026-12-25T00:00:00Z
+      notes: Report exploited vulnerabilities in delivered toys to ENISA within 24 hours. The details are written before the sleigh leaves.
+decoys:
+  status: Gemara doesn’t have a status field. A pre-release document says so with one true or false field.
+  end: This policy takes over when the Christmas policy ends. It doesn’t need an end date yet.
+  "2026-12-24T00:00:00Z": That’s the start of Christmas Eve, and the Christmas policy still runs all that day.
+correct: The second policy is saved as a draft. It takes over the moment the first one ends, and it brings the Concise Guide back for next year’s toys.
+hint: Some words are in the wrong blanks. A draft is marked in the metadata, and the timeline starts the moment Christmas Eve is over.

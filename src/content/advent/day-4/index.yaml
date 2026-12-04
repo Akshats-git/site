@@ -39,10 +39,32 @@ story: |
   
   {% include "policy-risk-fill-in-the-blank.yaml" %}
 
-  Amka glances at the tablet, then at the clock on the wall. “Is that it?”
+  “That looks fine, but it’s not moving us forward. What’s next?”
+  
+  Contrary to Amka’s intuition, this has moved you forward. Before, you may have spent time exploring a wider variety of controls, but now you realize that would introduce critical risk to the project.
+  
+  The policy currently imports two pieces of guidance: the CRA itself, and the OpenSSF’s Concise Guide. The Concise Guide can wait. It helps a team choose which open source to build on, and this year’s code is nearly finished. Next year’s toys can use it.
 
-  For today, it is. Three risks, one catalog, and a policy that finally says why it exists.
+  There is also the matter of how the organization should build and behave in light of the CRA requirements. The elves need a process that’s by the book, automated wherever possible, and that doesn’t slow them down in the busiest month of the year. A guidance document specific to the compliance process could help with that.
 
-  “Good,” she says, already turning back toward the desks. “Lily will walk you out.”
+  You remember one: the CNCF’s *Automated Governance Maturity Model*. It says nothing about toys. It describes how an organization’s policy, evaluation, enforcement and audit practices mature from manual work to automation, which lines up neatly with the Gemara layers you’ve been teaching all week.
 
-  At the door, you look back. All five elves are already at their desks, typing as if the sleigh were leaving tonight.
+  You open the current policy doc, remove the Concise Guide for now, and add the maturity model to the list beside the CRA.
+
+  {% include "policy-guidance-fill-in-the-blank.yaml" %}
+  
+  Also, you observe the nuance in the dates. It may serve the team to have a policy that is only active until Christmas Eve, when another takes its place.
+
+  You open the policy and add a new section: an implementation plan. Gemara expects a complete policy to be time-bound. It should say when its rules start being evaluated and enforced, and when they stop. For most organizations that’s a formality. For the North Pole, the dates are the plan.
+
+  This policy exists to get toys out the door safely: scan them, patch them, record the scans and track every toy. Once the sleigh leaves on Christmas Eve, that job is over. Nothing new goes into Distribution until next year, and the work turns to watching the toys already in children’s hands. That means continuous monitoring, and the 24-hour reporting clock that comes with it. It deserves its own policy, one you’ll write with the elves before the sleigh leaves.
+
+  So this policy gets an end date. Gemara gives it two timelines, one for evaluation and one for enforcement. Both start today and run until Christmas Eve is over, and each one notes what happens when it ends.
+
+  {% include "policy-dates-fill-in-the-blank.yaml" %}
+
+  The policy that takes over on Christmas doesn’t exist yet, so you start it now. You copy today’s policy, rename it, and give it timelines that start the moment the first policy ends. The Concise Guide goes here, ready for next year’s toys.
+
+  Most of it will be rewritten before Christmas Eve, so you mark the whole document as a draft. Gemara’s metadata has a field for that: a draft is a pre-release version, still open to change.
+
+  {% include "policy-after-christmas-fill-in-the-blank.yaml" %}
