@@ -1,8 +1,6 @@
 title: "December 4: What Could Go Wrong"
-description: "The SD team lists everything that could go wrong, and Sandy decides how much of it he can live with."
+description: "The SD team has no time to spare, so you help them write down only the risks that matter before Christmas."
 date: 2026-12-04
-# Draft: written by Claude Code as a trial of an AI-written day, for Eddie to read before it goes anywhere.
-draft: true
 authors: [revanite]
 tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
@@ -13,7 +11,7 @@ story: |
   
   “What kind of question is that,” Amka responds to your last inquiry. “You already know why we’re doing this.”
   
-  You just mentioned that a policy document should link to the risks its designed to mitigate… and that’s being welcomed like a cool breeze on a winter night.
+  You just mentioned that a policy document should link to the risks it’s designed to mitigate… and that’s being welcomed like a cool breeze on a winter night.
   
   Sandy is absent again, and all of the other elves are once more speaking through Amka.
   
@@ -37,6 +35,14 @@ story: |
   
   {% include "risk-catalog-fill-in-the-blank.yaml" %}
   
-  With the new risk catalog complete, you plug it in to the policy document.
+  With the new risk catalog complete, you plug it into the policy document.
   
   {% include "policy-risk-fill-in-the-blank.yaml" %}
+
+  Amka glances at the tablet, then at the clock on the wall. “Is that it?”
+
+  For today, it is. Three risks, one catalog, and a policy that finally says why it exists.
+
+  “Good,” she says, already turning back toward the desks. “Lily will walk you out.”
+
+  At the door, you look back. All five elves are already at their desks, typing as if the sleigh were leaving tonight.
