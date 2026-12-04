@@ -1,3 +1,4 @@
+# Parked: from the AI-written Day 4 draft (a5b4fea), not built. To use it, move it into src/content/advent/day-4/ and include it there.
 type: word-scramble
 clue: "The Gemara Lexicon defines a Risk as “the potential for loss or damage when a Threat is actualized, determined by calculating the impact of an event to an organization and the ______ of its occurrence.”"
 answer: likelihood

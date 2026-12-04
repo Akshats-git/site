@@ -8,104 +8,35 @@ tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  Breakfast is waiting outside your door again, but this morning a folded card leans against the teapot. The handwriting is cramped and precise, as if every letter was budgeted in advance.
-
-  <aside class="elf-note">
-
-  The team is clear of other duties until supper. Be ready at noon.
-
-  — S.
-
-  </aside>
-
-  You read it twice. Either Sandabütz has decided you’re worth a whole afternoon, or Santa has decided it for him. Either way, you’ll take it.
-
-  You carry the tray out to the porch. The wind has dropped overnight, and the cold is the still kind that settles into your fingers whenever you take them out of your sleeves. The sleigh bells are ringing again somewhere out past the lights, and they don’t sound any closer than they did yesterday.
-
-  Yesterday’s policy said what the elves will do. It didn’t say why. You scroll back through your notes to the line you wrote on the first night:
-
-  > Policy is a compilation document. Needs pre-defined risks, guidance, and requirements before the policy is complete.
-
-  The guidance is in place, and the scanners bring their own controls. The risks were never written down. Amka’s page took a guess at them, and it was a good guess, but a guess won’t trace back to anything when an auditor comes asking.
-
-  You open the Gemara Lexicon and quiz yourself on the definition that everything else today will hang from.
-
-  {% include "likelihood-word-scramble.yaml" %}
-
-  Two numbers, then: how bad it would be, and how likely it is. The Layer 3 page on the Gemara website adds a third thing that you underline:
-
-  > Risk Appetite is the level of Risk an organization is willing to accept in pursuit of its objectives.
-
-  {% include "where-appetite-lives-multiple-choice.yaml" %}
-
-  At noon exactly, the door of the nearest cabin opens and Lily marches across the ice toward you, mittens swinging.
-
-  “Sandy says it’s a full day,” Lily says, in the tone of someone delivering a weather warning. “Bring your tablet.”
-
-  The SD building is warmer than you remember. Someone has dragged a chalkboard into the middle of the room, and across the top, in letters a foot high, it reads THINGS THAT COULD GO WRONG. Most of the board is already filled in.
-
-  Amka is standing beside it, chalk dust up to her elbows. “We started without you,” she says proudly. “We couldn’t sleep.”
-
-  The elf who objected to being called human yesterday introduces himself as Tobbe. He doesn’t say anything else for most of the afternoon.
-
-  Sandabütz is here this time too. He sits on a stool against the back wall with his long arms folded across his knees, watching.
-
-  You read the board. It’s a good list. It’s also three different lists tangled together, and the elves have filed all of it under the same heading.
-
-  {% include "threat-vulnerability-risk-sort.yaml" %}
-
-  Amka wipes the board clean and redraws it as three columns. The Risks column is the shortest by far.
-
-  “That’s the wrong way round,” she says. “There should be more risks than anything.”
-
-  You explain that the short column is the one that matters to Santa. The threats and vulnerabilities are how a risk comes about. The risk is what it would cost the North Pole if it did. Fixing a vulnerability nobody cares about is busywork, and a scary-sounding threat that can’t touch anything important isn’t worth an elf’s afternoon.
-
-  “Then how do we know which risk matters most?” Amka asks.
-
-  {% include "weighing-risk-fill-in-the-blank.yaml" %}
-
-  The elves spend the next hour arguing about likelihood. Lily is convinced that every toy with a microphone will be hacked by Boxing Day. Amka thinks Lily has been reading the news again. You let them argue. It’s the first time they’ve argued about their own toys instead of about you.
-
-  When things quiet down, Tobbe raises his hand.
-
-  “The singing reindeer,” he says. “It only connects to its own remote. Somebody would have to stand in the child’s bedroom. That’s not likely. So we accept that one, and then we don’t have to worry about it.”
-
-  {% include "acceptance-is-not-ignoring-true-false.yaml" %}
-
-  Tobbe nods slowly, as if filing that away, and then turns around on his stool to look at Sandabütz. So does everyone else.
-
-  “Who decides how much we accept?” Amka asks. She’s asking the room, but she’s looking at her boss.
-
-  {% include "who-sets-appetite-multiple-choice.yaml" %}
-
-  Sandabütz unfolds himself from the stool and walks to the chalkboard. He stands there for a long moment with his hands behind his back.
-
-  “Santa’s appetite for anything involving the Europeans,” he says at last, “is, as far as I can tell, nothing at all.”
-
-  He taps the short column.
-
-  “For these, we take as little risk as we can manage, and we’ll pay what it costs. For the toy shop’s paint colors, I don’t care. I need to know which is which before Christmas Eve, and I need it written somewhere that Santa can read.”
-
-  He turns to you. “Now tell me whether yesterday’s policy was a waste of time.”
-
-  You pull up Amka’s page on your tablet and hold it next to the board. Line by line, it isn’t a waste at all. Every rule on the page answers something in the short column.
-
-  {% include "policy-answers-risks-match-pairs.yaml" %}
-
-  Sandabütz studies the tablet, then the board, then the tablet again.
-
-  “So the policy was right,” he says, “and we couldn’t prove why.”
-
-  You tell him that’s exactly it. And until the risks are written down, the elves can’t prove that nothing on the board was forgotten, either.
-
-  The elf doesn’t smile, exactly, but something in his heavy brow eases. “Then we write them down. Lily, walk our guest home. The rest of you, copy that board before somebody leans on it.”
-
-  Outside, the sky has gone from twilight to full dark. Lily leads the way between the cabins in silence, mittens swinging. Halfway to the lodge, you hear a low hum under your boots, coming up through the ice.
-
-  Off to your left, one of the tunnel mouths is lit from inside. A line of small, open carts glides past its entrance on a pair of rails, one after another, each one stacked high with boxes in bright paper. They move with no sound but the hum, and there’s no elf anywhere along the line.
-
-  You stop walking. Lily doesn’t.
-
-  “Those aren’t for you yet,” Lily calls back, without turning around.
-
-  By the time you catch up, the tunnel mouth has gone dark.
+  
+  The next day, you notice that the SD team’s meeting area has not a single chair or table aside from the five desks and chairs on the other side of the wide room. You stand with your tablet in hand, trying to get through the rest of the Gemara basics with the SD team.
+  
+  “What kind of question is that,” Amka responds to your last inquiry. “You already know why we’re doing this.”
+  
+  You just mentioned that a policy document should link to the risks its designed to mitigate… and that’s being welcomed like a cool breeze on a winter night.
+  
+  Sandy is absent again, and all of the other elves are once more speaking through Amka.
+  
+  For two days you’ve used your limited time with the elves to help them understand the value of Audits and Policies, and you didn’t mean to spend much time on risks… but here you are, explaining how risks can be used to triage findings based on the risk they pose to the organization.
+  
+  {% include "risk-catalog-uses-multiple-select.yaml" %}
+  
+  “I’m sure that’s great for a bank that has a dozen extra people who can just sit in their igloo tower and write theories,” Amka chides, “but we barely have any time away from the workshop right now. It’s crunch time at the North Pole!”
+  
+  One of the quiet elves whispers in Amka’s ear, and she nods before adding, “The only thing we care about right now is making sure this delivery gets out. We can’t bear another year in that state.”
+  
+  They all visibly shudder at some unspoken memory. Unsure of whether you should press for more context, you focus on your tablet.
+  
+  Amka furrows her brow. “We’re having another busy day today. We need to get the last pieces of code shipped onto the toy hardware right now, before they go to packaging. We can’t stand here with you all day.”
+  
+  Perhaps without realizing it, Amka just helped you with one more point for the risk triaging.
+  
+  {% include "write-the-risks-sort.yaml" %}
+  
+  You pull up a template risk catalog and fill in the details.
+  
+  {% include "risk-catalog-fill-in-the-blank.yaml" %}
+  
+  With the new risk catalog complete, you plug it in to the policy document.
+  
+  {% include "policy-risk-fill-in-the-blank.yaml" %}

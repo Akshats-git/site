@@ -1,0 +1,16 @@
+# Placeholder: Eddie to replace with the real challenge. Options drawn from the Lexicon's Risk Catalog
+# definition and the Layer 3 page.
+type: multiple-select
+question: What can a Risk Catalog do for the SD team?
+options:
+  - text: Triage scan findings by the risk they pose to the North Pole
+    answer: true
+  - text: Show why each rule in the policy exists
+    answer: true
+  - text: Decide when and how new policies are needed
+    answer: true
+  - text: Replace the vulnerability scans
+    hint: The catalog says which findings matter most. The scans still have to find them.
+  - text: List every vulnerability in every toy
+    hint: Vulnerabilities come from evaluations. The catalog records what they could cost the North Pole.
+correct: A Risk Catalog tells the elves which problems matter most, and gives every policy rule a reason.

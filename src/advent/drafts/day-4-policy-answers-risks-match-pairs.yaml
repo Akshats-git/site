@@ -1,3 +1,4 @@
+# Parked: from the AI-written Day 4 draft (a5b4fea), not built. To use it, move it into src/content/advent/day-4/ and include it there.
 type: match-pairs
 prompt: Match each rule in Amka’s policy to the risk it answers.
 pairs:

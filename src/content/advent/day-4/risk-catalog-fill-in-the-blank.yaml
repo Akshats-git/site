@@ -1,0 +1,45 @@
+# Filled in, the YAML passes `cue vet -d '#RiskCatalog'` against Gemara latest (checked 2026-12-04).
+# RiskCatalog changes in Gemara v1.8.0 (gemaraproj/gemara#636), so expect to update this when it ships.
+type: fill-in-the-blank
+layout: code
+text: |
+  title: North Pole Risk Catalog
+  metadata:
+    id: north-pole-risks
+    type: {RiskCatalog}
+    gemara-version: 1.0.0
+    description: The risks that could stop the Christmas delivery, written down first.
+    author:
+      id: sd-team
+      name: SD Team
+      type: Human
+  groups:
+    - id: christmas-delivery
+      title: Christmas Delivery
+      description: Anything that could make the presents late, or stop them going out at all.
+      appetite: {Minimal}
+    - id: regulatory-compliance
+      title: Regulatory Compliance
+      description: Fines and disputes with governments over the toys we build.
+      appetite: Low
+  risks:
+    - id: slow-compliance
+      title: Delivery delays due to slow compliance processes
+      description: The team spends time on the wrong activities, causing the final Audit deadline to be missed.
+      group: {christmas-delivery}
+      severity: Critical
+    - id: santa-cancels
+      title: Delivery cancellation due to low confidence from Santa
+      description: If Santa doesn't believe our process is sufficient, he may cancel Christmas because he can’t see that the toys are compliant.
+      group: christmas-delivery
+      severity: Critical
+    - id: incomplete-inventory
+      title: Santa is hit with regulatory fines due to an incomplete inventory of toys
+      description: If our systems don't accurately reflect which delivered toys carry a vulnerable component, we can't monitor for vulnerabilities.
+      group: {regulatory-compliance}
+      severity: {High}
+decoys:
+  ThreatCatalog: Threats are what could happen, while Risks record what it would cost the North Pole.
+  Moderate: A moderate appetite tolerates some risk when it pays off. Is there any payoff worth a late Christmas?
+correct: You save the North Pole’s first Risk Catalog, with three risks in two groups.
+hint: Some words are in the wrong blanks. Each risk’s group must be one of the group ids above it, and the delivery group has the smallest appetite Gemara allows.

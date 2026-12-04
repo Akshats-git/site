@@ -1,0 +1,16 @@
+type: sort
+prompt: The elves don’t have time to write down every risk. Which need to be in the Risk Catalog before Christmas Eve, and which can wait until January?
+bins:
+  Before Christmas Eve:
+      - Delivery delays due to slow compliance processes
+      - Delivery cancellation due to low confidence from Santa
+      - Regulatory fines due to an incomplete inventory of toys with digital elements
+  Can wait until January:
+    - Exposure of children’s data through hacked toys
+    - Regulatory fines for exploited vulnerabilities reported late
+    - Loss of airspace approvals after a dispute with a government
+    - Reputational impact from poor quality toys
+    - Rising costs from supplier licensing disputes
+    - Unerstanding other requirements of the CRA
+correct: You jot down three quick items and table the rest. The risk Cctalog doesn’t have to be complete right away.
+hint: Most elements can be improved after the shipment goes out. The elves are focused on anything that could cause the Christmas shipment to go out late, or be cancelled by Santa entirely.
