@@ -39,4 +39,7 @@ story: |
   
   {% include "policy-risk-fill-in-the-blank.yaml" %}
 
-  “That looks fine, but it’s not moving us forward. What’s next?”
+  “That looks fine, but it’s not moving us forward. Let's regroup tomorrow, and could you please bring something that helps us start closing some loops here?”
+
+  Contrary to Amka’s intuition, this _has_ moved you forward. You could have easily spent days exploring a wider variety of controls and then setting up CI checks and gates around them all. But now you realize that would introduce critical risk to the project's timelines.
+ 
