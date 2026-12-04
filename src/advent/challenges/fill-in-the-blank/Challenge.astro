@@ -23,7 +23,7 @@ const glue = (parts: Part[]) =>
   });
 ---
 
-<p class="text-sm text-[var(--color-muted)]">Drag a word into a blank, or tap a word and then tap a blank. Tap a filled blank to put its word back.</p>
+<p class="text-sm text-[var(--color-muted)]">Drag a word into a blank or between blanks, or tap a word and then tap a blank. Tap a filled blank to put its word back.</p>
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Word bank</p>
 <div data-bank class="mt-2 flex min-h-10 flex-wrap gap-2" data-decoys={JSON.stringify(decoys)}>
   {words.map((word, i) => <button type="button" draggable="true" data-tile={i} aria-pressed="false" class="advent-tile">{word}</button>)}
@@ -87,6 +87,7 @@ const glue = (parts: Part[]) =>
   const emptyIn = (form: HTMLFormElement, blank: HTMLButtonElement) => {
     if (blank.dataset.from) tileOf(form, blank.dataset.from).hidden = false;
     delete blank.dataset.from;
+    blank.draggable = false;
     blank.textContent = '______';
     blank.setAttribute('aria-label', `Blank ${blanksOf(form).indexOf(blank) + 1}, empty`);
   };
@@ -96,6 +97,7 @@ const glue = (parts: Part[]) =>
     from.hidden = true;
     from.setAttribute('aria-pressed', 'false');
     blank.dataset.from = from.dataset.tile;
+    blank.draggable = true;
     blank.textContent = from.textContent;
     blank.setAttribute('aria-label', `Blank ${blanksOf(form).indexOf(blank) + 1}: ${from.textContent}. Tap to remove.`);
   };
@@ -116,10 +118,24 @@ const glue = (parts: Part[]) =>
       unpick();
       if (!was) from.setAttribute('aria-pressed', 'true');
     });
-    form.querySelector('[data-bank]')!.addEventListener('dragstart', (event) => {
-      const from = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
+    // A drag starts from a bank word or a filled blank; `dragBlank` is that blank, if it was one.
+    let dragBlank: HTMLButtonElement | null = null;
+    form.addEventListener('dragstart', (event) => {
+      const from = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile], [data-blank]');
       unpick();
-      if (from) event.dataTransfer!.setData('text/plain', from.dataset.tile!);
+      if (!from || from.disabled) return event.preventDefault();
+      dragBlank = from.matches('[data-blank]') ? from : null;
+      event.dataTransfer!.setData('text/plain', dragBlank ? dragBlank.dataset.from! : from.dataset.tile!);
+    });
+    form.addEventListener('dragend', () => (dragBlank = null));
+    // A filled blank dragged to the bank empties.
+    const bank = form.querySelector<HTMLElement>('[data-bank]')!;
+    bank.addEventListener('dragover', (event) => {
+      if (dragBlank) event.preventDefault();
+    });
+    bank.addEventListener('drop', (event) => {
+      event.preventDefault();
+      if (dragBlank) empty(dragBlank);
     });
     for (const blank of blanks) {
       blank.addEventListener('click', () => {
@@ -138,7 +154,12 @@ const glue = (parts: Part[]) =>
         event.preventDefault();
         delete blank.dataset.over;
         const i = event.dataTransfer!.getData('text/plain');
-        if (form.querySelector(`[data-tile="${i}"]`)) fill(blank, tile(i));
+        if (!form.querySelector(`[data-tile="${i}"]`) || blank === dragBlank) return;
+        // A word moved between blanks swaps with the word it lands on, if any.
+        const swapped = blank.dataset.from;
+        if (dragBlank) empty(dragBlank);
+        fill(blank, tile(i));
+        if (dragBlank && swapped) fill(dragBlank, tile(swapped));
       });
     }
   }
