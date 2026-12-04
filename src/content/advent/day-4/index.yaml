@@ -7,19 +7,25 @@ image: /images/advent-of-gemara-og-v2.png
 
 story: |
   
-  The next day, you notice that the SD team’s meeting area has not a single chair or table aside from the five desks and chairs on the other side of the wide room. You stand with your tablet in hand, trying to get through the rest of the Gemara basics with the SD team. You start with the Lexicon’s definition of a risk.
+  The next day, you notice that the SD team’s meeting area has not a single chair or table aside from the five desks and chairs on the other side of the wide room. Today they pulled a whiteboard into the center of the room at your request.
+  
+  You stand with your tablet in hand, trying to get through the rest of the Gemara basics with the SD team. You start with the Lexicon’s definition of a risk, asking them to unscramble letters to guess the missing word.
   
   {% include "likelihood-word-scramble.yaml" %}
-  
+
+  Then you scratch a sentence onto the whiteboard with several blanks.
+
   {% include "weighing-risk-fill-in-the-blank.yaml" %}
   
-  “What kind of question is that,” Amka responds to your last inquiry. “You already know why we’re doing this.”
-  
-  You just mentioned that a policy document should link to the risks it’s designed to mitigate… and that’s being welcomed like a cool breeze on a winter night.
+  You mentioned that a policy document should link to the risks it’s designed to mitigate… and that idea is welcomed like a cool breeze on a winter night.
+
+  "None of us understand why this part matters," Amka complains.
   
   Sandy is absent again, and all of the other elves are once more speaking through Amka.
   
-  For two days you’ve used your limited time with the elves to help them understand the value of Audits and Policies, and you didn’t mean to spend much time on risks… but here you are, explaining how risks can be used to triage findings based on the risk they pose to the organization. First, the elves need to tell a risk apart from the threats and weaknesses behind it.
+  For two days you’ve used your limited time with the elves to help them understand the value of Audits and Policies, and you didn’t mean to spend much time on risks… but here you are, hoping to explain how risks can be used to triage findings based on the damage they could do to the organization.
+  
+  But first, the elves need to tell a risk apart from threats or weaknesses.
   
   {% include "threat-vulnerability-risk-sort.yaml" %}
   
@@ -27,11 +33,11 @@ story: |
   
   {% include "risk-catalog-uses-multiple-select.yaml" %}
   
-  “I’m sure that’s great for a bank that has a dozen extra people who can just sit in their igloo tower and write theories,” Amka chides, “but we barely have any time away from the workshop right now. It’s crunch time at the North Pole!”
+  “I’m sure that’s great for a bank that has a dozen extra people who can just sit in their igloo tower and write theories,” Amka chides, “but we barely get any time away from the workshop right now. It’s crunch time at the North Pole!”
   
   One of the quiet elves whispers in Amka’s ear, and she nods before adding, “The only thing we care about right now is making sure this delivery gets out. We can’t bear another year in that state.”
   
-  They all visibly shudder at some unspoken memory. Unsure of whether you should press for more context, you focus on your tablet.
+  They all visibly shudder at some unspoken memory. Unsure of whether you should press for more context, you start to draw up a risk catalog on your tablet.
   
   Amka furrows her brow. “We’re having another busy day today. We need to get the last pieces of code shipped onto the toy hardware right now, before they go to packaging. We can’t stand here with you all day.”
   
@@ -39,11 +45,11 @@ story: |
   
   {% include "write-the-risks-sort.yaml" %}
   
-  Three risks, and the elves won’t tolerate any of them. That tolerance needs a home too.
+  Three active risks, and the elves won’t tolerate any of them.
   
   {% include "where-appetite-lives-multiple-choice.yaml" %}
   
-  You pull up a template risk catalog and fill in the details, focusing on the risks that the elves won't tolerate.
+  You pull up a template risk catalog and fill in the details, focusing on the risks that the elves won't accept.
   
   {% include "risk-catalog-fill-in-the-blank.yaml" %}
   
