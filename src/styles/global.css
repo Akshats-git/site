@@ -494,11 +494,6 @@
   letter-spacing: 0.75em;
   color: var(--advent-gold);
 }
-[data-page='advent-of-gemara'] .prose .advent-unlock {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  color: var(--advent-green);
-}
 
 /* The 24 days as doors (src/components/SeriesCalendar.astro): locked ones show only their date. */
 .advent-doors {

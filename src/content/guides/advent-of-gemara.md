@@ -76,5 +76,3 @@ Sandabütz was flabbergasted. They hadn’t had outsiders at the North Pole sinc
 With that final derisive comment, Santa waved his hand through the air. In a burst, he turned into a stream of sparkles that wisped across the workshop and out into the icy night.
 
 ---
-
-<p class="advent-unlock">Day 1 unlocks on December 1.</p>
