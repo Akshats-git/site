@@ -24,18 +24,18 @@ text: |
       appetite: Low
   risks:
     - id: slow-compliance
-      title: Delivery delays due to slow compliance processes
-      description: The team spends time on the wrong activities, causing the final Audit deadline to be missed.
+      title: Delivery is delayed due to slow compliance processes
+      description: The team spends time on the wrong activities, so the toys aren’t ready when the sleigh leaves.
       group: {christmas-delivery}
       severity: Critical
     - id: santa-cancels
-      title: Delivery cancellation due to low confidence from Santa
+      title: Delivery is cancelled due to low confidence from Santa
       description: If Santa doesn't believe our process is sufficient, he may cancel Christmas because he can’t see that the toys are compliant.
       group: christmas-delivery
       severity: Critical
     - id: incomplete-inventory
-      title: Santa is hit with regulatory fines due to an incomplete inventory of toys
-      description: If our systems don't accurately reflect which delivered toys carry a vulnerable component, we can't monitor for vulnerabilities.
+      title: Inventory of delivered toys is incomplete and can’t be rebuilt later
+      description: Once a toy leaves, nobody can go back and record which software it carries. Without that record, we can’t tell which delivered toys a new vulnerability affects, or report on them as the CRA requires.
       group: {regulatory-compliance}
       severity: {High}
 decoys:

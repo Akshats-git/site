@@ -9,7 +9,7 @@ text: |
   metadata:
     id: sd-toy-software-policy
     # ... type, gemara-version, description and author are unchanged ...
-    date: 2026-12-04T00:00:00Z
+    date: 2026-12-05T00:00:00Z
     mapping-references:
       - id: eu-cra
         title: Cyber Resilience Act

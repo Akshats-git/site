@@ -12,11 +12,11 @@ text: |
   {implementation-plan}:
     notification-process: Amka walks the SD team through the policy today, and a copy hangs above the Distribution desk until Christmas Eve.
     {evaluation-timeline|timelines}:
-      {start}: 2026-12-04T00:00:00Z
+      {start}: 2026-12-05T00:00:00Z
       end: {2026-12-25T00:00:00Z}
       notes: Scan every toy’s software before it enters Distribution. Ends when the sleigh leaves on Christmas Eve, when a continuous monitoring policy takes over for the toys already delivered.
     {enforcement-timeline|timelines}:
-      start: 2026-12-04T00:00:00Z
+      start: 2026-12-05T00:00:00Z
       {end}: 2026-12-25T00:00:00Z
       notes: Hold back any toy with an unpatched vulnerability until it’s fixed. Ends with the last delivery on Christmas Eve, since nothing enters Distribution after that.
 decoys:

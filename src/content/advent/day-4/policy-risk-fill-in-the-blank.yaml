@@ -1,6 +1,7 @@
 # An excerpt: Day 3's policy with the new Risk Catalog reference and a risks section. Merged into Day 3's
 # filled-in policy, it passes `cue vet -d '#Policy'` against Gemara main (checked 2026-12-04, at 7276ae9).
-# slow-compliance is left out on purpose: no rule about toys fixes it (see `correct`).
+# All three risks are mitigated. Nothing in the policy reduces slow-compliance yet; Day 5's guidance (the CNCF
+# Automated Governance Maturity Model) does, and the story says so there.
 type: fill-in-the-blank
 layout: code
 text: |
@@ -31,9 +32,13 @@ text: |
         risk:
           {reference-id}: north-pole-risks
           entry-id: {incomplete-inventory}
+      - id: compliance-speed
+        risk:
+          reference-id: north-pole-risks
+          entry-id: {slow-compliance}
 decoys:
-  accepted: An accepted risk is one the policy leaves unmitigated on purpose. Every rule on Amka’s page is there to reduce one of these risks.
+  accepted: An accepted risk is one the policy leaves unmitigated on purpose. The elves won’t tolerate any of these three, so the policy has to answer every one.
   christmas-delivery: That’s a group in the Risk Catalog. The policy points at individual risks, by their ids.
   threats: Threats live in Layer 2 threat catalogs. The policy points at the risks in the North Pole’s own catalog.
-correct: The policy now points at the risks it answers. The scan records give Santa his confidence, and the inventory keeps the fines away. The slow compliance risk isn’t on the list, because no rule about toys can fix that one. That one is up to you.
+correct: The policy now points at the risks it answers. The scan records give Santa his confidence, and the inventory is recorded while the toys can still be counted. Slow compliance is on the list too, though nothing on Amka’s page makes the work any faster yet. That gap is next.
 hint: Some words are in the wrong blanks. The reference id has to match one in the metadata, and each entry id has to match a risk in the catalog you just saved.
