@@ -1,5 +1,6 @@
 // Tap-to-place tiles, shared by sentence-scramble (words) and word-scramble (letters): tap a tile in the
-// bank to add it to the end of the line, tap a placed tile to put it back.
+// bank to add it to the end of the line, tap a placed tile to put it back. With a mouse, tiles can also be
+// dragged into any spot in the line, moved within it, or dragged back to the bank (drag does not work on phones).
 
 // Moves a tile from the bank to the end of the line.
 export const place = (line: HTMLElement, tile: HTMLButtonElement) => {
@@ -9,6 +10,7 @@ export const place = (line: HTMLElement, tile: HTMLButtonElement) => {
   placed.textContent = tile.textContent;
   placed.dataset.from = tile.dataset.tile;
   placed.setAttribute('aria-label', `Remove ${tile.textContent}`);
+  placed.draggable = true;
   line.append(placed);
   tile.disabled = true;
   return placed;
@@ -17,15 +19,75 @@ export const place = (line: HTMLElement, tile: HTMLButtonElement) => {
 export const wireTiles = (type: string) => {
   for (const form of document.querySelectorAll<HTMLFormElement>(`form[data-type="${type}"]`)) {
     const line = form.querySelector<HTMLElement>('[data-line]')!;
-    form.querySelector('[data-bank]')!.addEventListener('click', (event) => {
+    const bank = form.querySelector<HTMLElement>('[data-bank]')!;
+    const unplace = (placed: HTMLButtonElement) => {
+      form.querySelector<HTMLButtonElement>(`[data-tile="${placed.dataset.from}"]`)!.disabled = false;
+      placed.remove();
+    };
+    bank.addEventListener('click', (event) => {
       const tile = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
       if (tile && !tile.disabled) place(line, tile);
     });
     line.addEventListener('click', (event) => {
       const placed = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-from]');
-      if (!placed || placed.disabled) return;
-      form.querySelector<HTMLButtonElement>(`[data-tile="${placed.dataset.from}"]`)!.disabled = false;
-      placed.remove();
+      if (placed && !placed.disabled) unplace(placed);
+    });
+
+    // Drag: a bank tile or a placed tile; dropped on the line it goes before or after the tile under the
+    // pointer (or at the end), dropped on the bank a placed tile goes back.
+    bank.querySelectorAll<HTMLButtonElement>('[data-tile]').forEach((t) => (t.draggable = true));
+    let dragging: HTMLButtonElement | null = null;
+    let mark: HTMLElement | null = null;
+    const unmark = () => {
+      delete mark?.dataset.over;
+      mark = null;
+    };
+    form.addEventListener('dragstart', (event) => {
+      const tile = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile], [data-from]');
+      if (!tile || tile.disabled) return event.preventDefault();
+      dragging = tile;
+      event.dataTransfer!.setData('text/plain', tile.textContent!);
+    });
+    form.addEventListener('dragend', () => {
+      dragging = null;
+      unmark();
+      delete line.dataset.over;
+    });
+    // The tile the drop lands next to, and on which side; null means the end of the line.
+    const spot = (event: DragEvent) => {
+      const over = (event.target as HTMLElement).closest<HTMLElement>('[data-from]');
+      if (!over || over === dragging) return null;
+      const box = over.getBoundingClientRect();
+      return { over, side: event.clientX < box.left + box.width / 2 ? 'before' : 'after' } as const;
+    };
+    line.addEventListener('dragover', (event) => {
+      if (!dragging) return;
+      event.preventDefault();
+      unmark();
+      const at = spot(event);
+      if (at) (mark = at.over).dataset.over = at.side;
+      line.dataset.over = '';
+    });
+    line.addEventListener('dragleave', (event) => {
+      if (!line.contains(event.relatedTarget as Node)) {
+        unmark();
+        delete line.dataset.over;
+      }
+    });
+    line.addEventListener('drop', (event) => {
+      event.preventDefault();
+      if (!dragging) return;
+      const at = spot(event);
+      const tile = dragging.dataset.from ? dragging : place(line, dragging);
+      if (at) at.over[at.side](tile);
+      else line.append(tile);
+    });
+    bank.addEventListener('dragover', (event) => {
+      if (dragging?.dataset.from) event.preventDefault();
+    });
+    bank.addEventListener('drop', (event) => {
+      event.preventDefault();
+      if (dragging?.dataset.from) unplace(dragging);
     });
   }
 };

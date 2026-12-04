@@ -194,6 +194,16 @@
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--color-line-strong);
   }
+  .advent-line[data-over] {
+    border-bottom-color: var(--color-accent);
+  }
+  /* Where a dragged tile will land. */
+  .advent-tile[data-over='before'] {
+    box-shadow: -4px 0 0 var(--color-accent);
+  }
+  .advent-tile[data-over='after'] {
+    box-shadow: 4px 0 0 var(--color-accent);
+  }
   .advent-blank {
     margin-inline: 0.25rem;
     padding: 0.125rem 0.375rem;

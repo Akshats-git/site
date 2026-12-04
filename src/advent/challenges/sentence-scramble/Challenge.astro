@@ -3,7 +3,7 @@ const { prompt, answers, tiles } = Astro.props as { prompt: string; answers: str
 ---
 
 <div class="prose" set:html={prompt} />
-<p class="mt-2 text-sm text-[var(--color-muted)]">Tap the words in order. Tap a placed word to take it back.</p>
+<p class="mt-2 text-sm text-[var(--color-muted)]">Tap the words in order, or drag them into place. Tap a placed word to take it back.</p>
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Your sentence</p>
 <div data-line={answers} aria-live="polite" class="advent-line mt-2 flex min-h-12 flex-wrap gap-2"></div>
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Words</p>

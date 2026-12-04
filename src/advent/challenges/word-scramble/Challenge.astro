@@ -3,7 +3,7 @@ const { clue, answer, scrambled } = Astro.props;
 ---
 
 <div class="prose" set:html={clue} />
-<p class="mt-2 text-sm text-[var(--color-muted)]">Tap the letters in order. Tap a placed letter to take it back.</p>
+<p class="mt-2 text-sm text-[var(--color-muted)]">Tap the letters in order, or drag them into place. Tap a placed letter to take it back.</p>
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Your word</p>
 <div data-line={answer} aria-live="polite" class="advent-line mt-2 flex min-h-12 flex-wrap gap-1.5"></div>
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Letters</p>
