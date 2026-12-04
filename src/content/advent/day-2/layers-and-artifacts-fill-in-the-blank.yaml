@@ -1,4 +1,5 @@
 type: fill-in-the-blank
+layout: table
 text: |
   Layer 7 | {Audit Log}
   Layer 6 | Enforcement Log

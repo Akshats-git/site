@@ -1,8 +1,8 @@
 type: fill-in-the-blank
-# `code: yaml` shows the text as a highlighted YAML block. Blanks work as in any fill-in-the-blank,
+# `layout: code` shows the text as a highlighted YAML block. Blanks work as in any fill-in-the-blank,
 # and can stand for a whole key, a whole value or part of one. Braces always mean a blank,
 # so YAML flow mappings ({a: b}) can't be used here.
-code: yaml
+layout: code
 text: |
   metadata:
     id: {workshop}-policy

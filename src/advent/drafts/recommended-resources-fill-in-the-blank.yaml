@@ -1,6 +1,7 @@
 # Parked: the layer-by-layer resources table, taken off the end of Day 2 (2026-11-30) to reuse as a
 # review on a later day. Files here are not built; move it into a day's directory and include it there.
 type: fill-in-the-blank
+layout: table
 text: |
   Layer 1 | {EU's Cyber Resilience Act|l1}, {OpenSSF's Concise Guide for Evaluating Open Source Software|l1}
   Layer 2 | {OpenSSF's Open Source Project Security Baseline}, Scanner Built-in Control Catalogs

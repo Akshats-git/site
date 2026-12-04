@@ -3,7 +3,7 @@
 # Gemara main (the v1.7.0 shape: contacts hold role ids, stakeholders say who holds each role). The author and
 # parties say Human on purpose: the story's next scene has the elves catch it.
 type: fill-in-the-blank
-code: yaml
+layout: code
 text: |
   title: Policy for Toys with Software Built or Assembled at the North Pole
   metadata:
