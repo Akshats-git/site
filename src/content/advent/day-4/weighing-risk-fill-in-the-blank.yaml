@@ -1,0 +1,11 @@
+type: fill-in-the-blank
+text: |
+  A risk is the potential for {loss} when a {Threat} is actualized.
+  To rank risks, weigh each one’s {impact} on the North Pole against the {likelihood} that it happens.
+  The answer is the risk’s {severity}, and the most severe risks go to the top of the list.
+decoys:
+  vulnerability: A vulnerability can make a threat more likely, but the Lexicon says a risk comes from a threat being actualized.
+  appetite: Appetite is how much risk the North Pole will accept. It’s the line you compare a risk against, not part of weighing it.
+  cost: Cost matters when you choose how to treat a risk. It isn’t one of the two things the Lexicon says to weigh.
+correct: Impact and likelihood together give each risk its severity, and severity tells the elves where to start.
+hint: Some words are in the wrong blanks. The first line is this morning’s Lexicon definition, and you rebuilt its missing word yourself.

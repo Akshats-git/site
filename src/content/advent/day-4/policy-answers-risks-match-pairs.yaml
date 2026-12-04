@@ -1,0 +1,9 @@
+type: match-pairs
+prompt: Match each rule in Amka’s policy to the risk it answers.
+pairs:
+  - [Scan and patch before Distribution, A toy reaches a child with a publicly known flaw]
+  - [Keep a record of every scan, Nobody can show Santa that the scans happened]
+  - [Track every toy on a central inventory, A flaw turns up and nobody knows which toys carry it]
+  - [Report exploited flaws to ENISA within 24 hours, A fine and lost airspace approvals for reporting late]
+correct: Every rule answers a risk. Once the risks are written down, the policy can point to them and an auditor can follow the line from one to the other.
+hint: Not a pair. Ask what would go wrong for the North Pole if that rule were dropped.

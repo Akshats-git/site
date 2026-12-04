@@ -1,0 +1,12 @@
+type: multiple-choice
+question: Who should set the North Pole’s risk appetite?
+options:
+  - text: The SD team, because they know the toys best.
+    hint: They know the toys, and their estimates of likelihood and impact matter. But appetite is about the whole North Pole’s objectives.
+  - text: The European Union, since it wrote the regulation.
+    hint: The regulation sets obligations the North Pole has to meet. How much other risk to carry is still the North Pole’s own call.
+  - text: The auditor, since they’ll judge the results.
+    hint: The auditor checks the program against the appetite afterward. If they set it too, nobody would be checking them.
+  - text: The leaders accountable for the North Pole’s objectives, which means Sandy, and in the end Santa.
+    answer: true
+correct: Appetite is “the level of Risk an organization is willing to accept in pursuit of its objectives”, so it belongs to whoever answers for those objectives. On yesterday’s policy, that’s Sandy.
