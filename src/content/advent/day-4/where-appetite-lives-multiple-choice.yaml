@@ -1,0 +1,14 @@
+type: multiple-choice
+question: Which Gemara document should record the North Pole’s risk appetite?
+options:
+  - text: The Threat Catalog
+    hint: A threat catalog says what could happen. It doesn’t say how much of it the North Pole is willing to live with.
+  - text: The Control Catalog
+    hint: Controls say what to check. Appetite decides which of them matter enough to require.
+  - text: The Risk Catalog
+    answer: true
+  - text: The Policy
+    hint: The policy is built on the appetite. Its rules come from it, so the appetite has to be written down first.
+  - text: The Audit Log
+    hint: The audit checks the program against the appetite much later. It doesn’t set it.
+correct: The Risk Catalog. It groups the organization’s risks and says how much of each kind it will accept, and the policy is written from it.
