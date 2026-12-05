@@ -10,7 +10,7 @@ options:
   - text: The OSPS Baseline
     hint: The Baseline is a catalog of controls, Layer 2. It says what to check.
   - text: The North Pole Risk Catalog
-    hint: The elves wrote this themselves, at Layer 3. Guidance comes from outside the North Pole.
+    hint: The elves wrote this at Layer 3. It says what could go wrong for the North Pole, not what good looks like.
   - text: The checks built into the scanners
     hint: Those are controls that ship inside a tool.
 correct: A regulation is guidance. It says what must be true of the toys, not how to test them. Best practices like the Concise Guide are guidance too, and so is a framework like the maturity model, which describes how governance work matures from manual to automated.
