@@ -10,7 +10,7 @@ text: |
     # ... the rest of the metadata is unchanged ...
   # ... contacts, stakeholders, scope, imports, adherence and risks are unchanged ...
   {implementation-plan}:
-    notification-process: Amka walks the SD team through the policy today, and a copy hangs above the Distribution desk until Christmas Eve.
+    notification-process: Sandabütz and the SD team read the policy together over Saturday breakfast, and a copy hangs above the Distribution desk until Christmas Eve.
     {evaluation-timeline|timelines}:
       {start}: 2026-12-05T00:00:00Z
       end: {2026-12-25T00:00:00Z}

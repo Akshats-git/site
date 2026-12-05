@@ -35,7 +35,7 @@ story: |
 
   {% include "what-counts-as-guidance-multiple-select.yaml" %}
 
-  “And which of those helps five elves?”
+  “And which of those helps five elves?” You tell him one of them doesn’t, not this year: the Concise Guide is about choosing software carefully, and this year’s choices are already loaded onto the toys.
 
   {% include "policy-guidance-fill-in-the-blank.yaml" %}
 
