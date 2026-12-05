@@ -1,5 +1,5 @@
 title: "December 5: Planning the Rollout"
-description: "Working title. The policy gets guidance that keeps compliance fast, an end date, and a successor for after Christmas."
+description: "You give the policy guidance that keeps compliance fast, an end date on Christmas Eve, and a draft successor for after."
 date: 2026-12-05
 draft: true
 authors: [revanite]
@@ -7,7 +7,9 @@ tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  Contrary to Amka’s intuition, this has moved you forward. Before, you may have spent time exploring a wider variety of controls, but now you realize that would introduce critical risk to the project.
+  The next morning, the ice outside the lodge is smooth and unbroken, as if nothing had gone through it. You decide not to ask Amka about the container. Not yet.
+
+  The elves are busy until the afternoon, so you spend the morning with yesterday’s risk catalog. It’s short, and that’s the point: every risk on it threatens Christmas, and anything that doesn’t is gone.
   
   The policy currently imports two pieces of guidance: the CRA itself, and the OpenSSF’s Concise Guide. The Concise Guide can wait. It helps a team choose which open source to build on, and this year’s code is nearly finished. Next year’s toys can use it.
 
@@ -34,3 +36,9 @@ story: |
   Most of it will be rewritten before Christmas Eve, so you mark the whole document as a draft. Gemara’s metadata has a field for that: a draft is a pre-release version, still open to change.
 
   {% include "policy-after-christmas-fill-in-the-blank.yaml" %}
+
+  When Amka arrives, you show her both policies side by side: one that ends on Christmas Eve, and a draft that picks up the moment it does.
+
+  She reads the dates twice. “The SD team has never had a plan that ends,” she says. “They’ll like that.”
+
+  On her way out she stops at the window and looks at the ice for a long moment. Then she leaves without a word.
