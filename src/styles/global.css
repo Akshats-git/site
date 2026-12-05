@@ -337,11 +337,10 @@
 }
 
 /* Advent of Gemara: the series intro and every day page (Article sets data-advent on both), plus the
-   calendar, sign-up and elf notes. CSS only; the palette below is the one place it leaves the site tokens.
+   calendar and elf notes. CSS only; the palette below is the one place it leaves the site tokens.
    Unlayered so it beats the typography plugin's utilities layer. */
 [data-advent],
 .advent-doors,
-.advent-signup,
 .elf-note {
   --advent-red: #9b1c2c;
   --advent-green: #1d5b45;
@@ -350,7 +349,6 @@
 }
 :root[data-theme='dark'] [data-advent],
 :root[data-theme='dark'] .advent-doors,
-:root[data-theme='dark'] .advent-signup,
 :root[data-theme='dark'] .elf-note {
   --advent-red: oklch(0.7 0.15 22);
   --advent-green: oklch(0.74 0.1 160);
@@ -577,60 +575,6 @@
 .advent-doors li:has(a[aria-current]) {
   outline: 2px solid var(--advent-red);
   outline-offset: 2px;
-}
-
-/* The daily reminder sign-up (src/components/AdventSignup.astro), on the series page and every day page. */
-.advent-signup {
-  max-width: 44rem;
-  margin-top: 3.5rem;
-  padding: 1.5rem;
-  border: 1px solid var(--advent-gold);
-  border-top: 3px solid var(--advent-red);
-  border-radius: 0.75rem;
-  background: color-mix(in oklab, var(--advent-gold) 8%, var(--color-bg));
-}
-.advent-signup-line {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--color-fg);
-}
-.advent-signup-line::before {
-  content: '✦ ';
-  content: '✦ ' / '';
-  color: var(--advent-gold);
-}
-.advent-signup-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-.advent-signup-form input {
-  flex: 1 1 16rem;
-  min-width: 0;
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--color-line-strong);
-  border-radius: 0.5rem;
-  background: var(--color-surface);
-  color: var(--color-fg);
-}
-.advent-signup-form input:focus-visible {
-  outline: 2px solid var(--advent-green);
-  outline-offset: 1px;
-}
-.advent-signup-form .btn-primary {
-  background: var(--advent-red);
-  color: var(--color-bg);
-}
-.advent-signup-form .btn-primary:hover {
-  background: color-mix(in oklab, var(--advent-red) 85%, var(--color-fg));
-}
-.advent-signup-status:not(:empty) {
-  margin-top: 0.75rem;
-  font-weight: 600;
-  color: var(--advent-green);
 }
 
 /* An elf's handwritten note inside an Advent day's story: <aside class="elf-note"> around Markdown. */
