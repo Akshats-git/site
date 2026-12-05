@@ -38,7 +38,7 @@ story: |
 
   {% include "policy-guidance-fill-in-the-blank.yaml" %}
 
-  “So we start by hand and automate as we go. Fine,” Sandabütz says. “But Santa asked for ten years of monitoring. This plan ends in twenty days and says another policy takes over… so show me the other policy.”
+  “So we start by hand and automate as we go. Fine,” Sandabütz says. “This plan ends in twenty days and says another policy takes over… so show me the other policy.”
 
   {% include "policy-after-christmas-fill-in-the-blank.yaml" %}
 
