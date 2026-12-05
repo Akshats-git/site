@@ -1,0 +1,12 @@
+type: multiple-choice
+question: What’s the most important thing to come out of the first week?
+options:
+  - text: A policy the SD team can follow forever
+    hint: The policy matters, but nothing in it has to last forever. Most of it only has to hold until the sleigh leaves.
+  - text: A list of every vulnerability in every toy
+    hint: The Risk Catalog lists what could hurt the North Pole, not the flaws in each toy.
+  - text: A decision that most of this work can wait until after Christmas
+    answer: true
+  - text: CI gates for every control
+    hint: Gates for every control would take days to build. That is the slow compliance risk from yesterday’s Risk Catalog.
+correct: Slow compliance is one of the three critical risks, so the work itself has to stay small. Only what must be true before the sleigh leaves happens now, and the rest waits until after Christmas.

@@ -1,0 +1,16 @@
+type: multiple-select
+question: Which of these are guidance? Mark all that apply.
+options:
+  - text: The Cyber Resilience Act
+    answer: true
+  - text: The OpenSSF Concise Guide for Evaluating Open Source Software
+    answer: true
+  - text: The CNCF Automated Governance Maturity Model
+    answer: true
+  - text: The OSPS Baseline
+    hint: The Baseline is a catalog of controls, Layer 2. It says what to check.
+  - text: The North Pole Risk Catalog
+    hint: The elves wrote this themselves, at Layer 3. Guidance comes from outside the North Pole.
+  - text: The checks built into the scanners
+    hint: Those are controls that ship inside a tool.
+correct: A regulation is guidance. It says what must be true of the toys, not how to test them. Best practices like the Concise Guide are guidance too, and so is a framework like the maturity model, which describes how governance work matures from manual to automated.

@@ -1,5 +1,5 @@
-title: "December 5: Planning the Rollout"
-description: "You give the policy guidance that keeps compliance fast, an end date on Christmas Eve, and a draft successor for after."
+title: "December 5: What Can Wait"
+description: "Sandabütz is back, and over breakfast you show him what has to happen before the sleigh leaves… and what doesn’t."
 date: 2026-12-05
 draft: true
 authors: [revanite]
@@ -7,38 +7,40 @@ tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  The next morning, the ice outside the lodge is smooth and unbroken, as if nothing had gone through it. You decide not to ask Amka about the container. Not yet.
+  Saturday morning marks the first variation since you arrived at the North Pole: there is no breakfast outside your door. Curious, you head to the central lobby area.
 
-  The elves are busy until the afternoon, so you spend the morning with yesterday’s risk catalog. It’s short, and that’s the point: every risk on it threatens Christmas, and anything that doesn’t is gone.
-  
-  The policy currently imports two pieces of guidance: the CRA itself, and the OpenSSF’s Concise Guide. The Concise Guide can wait. It helps a team choose which open source to build on, and this year’s code is nearly finished. Next year’s toys can use it.
+  Sitting around the basin fire is every member of the SD team, including Sandabütz.
 
-  There is also the matter of how the organization should build and behave in light of the CRA requirements. The elves need a process that’s by the book, automated wherever possible, and that doesn’t slow them down in the busiest month of the year. A guidance document specific to the compliance process could help with that. It’s the one risk in the catalog that nothing in the policy answers yet: slow compliance.
+  “Happy Saturday!” Sandabütz calls out as you approach. “We’re technically *resting* until lunch time, but the SD team told me that you prepared something useful today. I’m curious to see what progress we made in the first work-week of December.”
 
-  You remember one: the CNCF’s *Automated Governance Maturity Model*. It says nothing about toys. It describes how an organization’s policy, evaluation, enforcement and audit practices mature from manual work to automation, which lines up neatly with the Gemara layers you’ve been teaching all week.
+  Your breakfast, it turns out, wasn’t forgotten… it’s spread across a long table beside the fire, with enough spiced tea and sugar-dusted cookies for seven.
 
-  You open the current policy doc, remove the Concise Guide for now, and add the maturity model to the list beside the CRA.
+  You ask who’s running the workshop while its whole software team eats cookies. “The second shift,” Sandabütz says… and leaves it there.
 
-  {% include "policy-guidance-fill-in-the-blank.yaml" %}
-  
-  Also, you observe the nuance in the dates. It may serve the team to have a policy that is only active until Christmas Eve, when another takes its place.
+  Sandabütz sets down his tea and waits.
 
-  You open the policy and add a new section: an implementation plan. Gemara expects a complete policy to be time-bound. It should say when its rules start being evaluated and enforced, and when they stop. For most organizations that’s a formality. For the North Pole, the dates are the plan.
+  {% include "week-one-progress-multiple-choice.yaml" %}
 
-  This policy exists to get toys out the door safely: scan them, patch them, record the scans and track every toy. Once the sleigh leaves on Christmas Eve, that job is over. Nothing new goes into Distribution until next year, and the work turns to watching the toys already in children’s hands. That means continuous monitoring, and the 24-hour reporting clock that comes with it. It deserves its own policy, one you’ll write with the elves before the sleigh leaves.
-
-  So this policy gets an end date. Gemara gives it two timelines, one for evaluation and one for enforcement. Both start today and run until Christmas Eve is over, and each one notes what happens when it ends.
+  Sandabütz stops chewing. “Santa won’t take ‘later’ for an answer. What exactly are we doing before that sleigh leaves?”
 
   {% include "policy-dates-fill-in-the-blank.yaml" %}
 
-  The policy that takes over on Christmas doesn’t exist yet, so you start it now. You copy today’s policy, rename it, and give it timelines that start the moment the first policy ends. The Concise Guide goes here, ready for next year’s toys.
+  Sandabütz reads the dates twice, and his jaw sets. “Most of this is done by hand. That’s five elves… for effectively every toy on the planet.”
 
-  Most of it will be rewritten before Christmas Eve, so you mark the whole document as a draft. Gemara’s metadata has a field for that: a draft is a pre-release version, still open to change.
+  You tell him there’s guidance written for teams in exactly this spot. Sandabütz snorts. “Guidance. I already have a law telling me what to do… why would I want more opinions?”
+
+  {% include "guidance-word-scramble.yaml" %}
+
+  “So the law is guidance. Then what isn’t?”
+
+  {% include "what-counts-as-guidance-multiple-select.yaml" %}
+
+  “And which of those helps five elves?”
+
+  {% include "policy-guidance-fill-in-the-blank.yaml" %}
+
+  “So we start by hand and automate as we go. Fine,” Sandabütz says. “But Santa asked for ten years of monitoring. This plan ends in twenty days and says another policy takes over… so show me the other policy.”
 
   {% include "policy-after-christmas-fill-in-the-blank.yaml" %}
 
-  When Amka arrives, you show her both policies side by side: one that ends on Christmas Eve, and a draft that picks up the moment it does.
-
-  She reads the dates twice. “The SD team has never had a plan that ends,” she says. “They’ll like that.”
-
-  On her way out she stops at the window and looks at the ice for a long moment. Then she leaves without a word.
+  Sandabütz pushes his plate aside. “That covers after Christmas. And before we get on with your weekend morning… nobody leaves this fire until we’ve read that maturity model and marked every line that five elves can actually do by Christmas Eve.”
