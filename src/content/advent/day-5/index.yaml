@@ -22,6 +22,10 @@ story: |
 
   Sandabütz stops chewing. “Santa won’t take ‘later’ for an answer. What exactly are we doing before that sleigh leaves?”
 
+  {% include "before-the-sleigh-sort.yaml" %}
+
+  “Four jobs, and the rest waits.” Sandabütz taps the table. “Then the policy should say so. When do those four start, and when do they stop?”
+
   {% include "policy-dates-fill-in-the-blank.yaml" %}
 
   Sandabütz reads the dates twice, and his jaw sets. “Most of this is done by hand. That’s five elves… for effectively every toy on the planet.”

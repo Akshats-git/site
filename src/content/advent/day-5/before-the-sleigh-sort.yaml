@@ -1,0 +1,16 @@
+# The four jobs are the Day 3 policy's rules; everything else waits for the policy that starts on Christmas.
+type: sort
+prompt: Sandabütz wants to know exactly what the SD team does before the sleigh leaves. Which jobs happen now, and which wait until after Christmas?
+bins:
+  Before the sleigh leaves:
+    - Scan every toy’s software before it enters Distribution
+    - Patch every vulnerability found before the toy goes out
+    - Record every scan, with the toy, software, date, tool and findings
+    - Track every toy and its software on the central inventory
+  After Christmas:
+    - Watch delivered toys for newly exploited vulnerabilities
+    - Use the Concise Guide to choose open source for next year’s toys
+    - Build CI gates for the OSPS Baseline controls
+    - Write down the risks that can wait until January
+correct: Four jobs before Christmas Eve, the same four the elves already wrote into their policy. Everything else belongs to the policy that takes over after Christmas.
+hint: Keep only what has to be true when the toys leave. Anything about toys already delivered, next year’s toys, or new tooling can wait.
