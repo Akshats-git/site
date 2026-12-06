@@ -1,0 +1,19 @@
+# Lines paraphrased from the CNCF Automated Governance Maturity Model (CC BY 4.0). The bins follow the first-pass
+# sort of all 65 lines against the Christmas policy: 12 already true, 14 by Christmas Eve, the rest after Christmas.
+type: sort
+prompt: Sandabütz wants every line in one of three piles. Which are already true of the SD team, which can five elves make true by Christmas Eve, and which wait until after Christmas?
+bins:
+  Already true:
+    - Each policy has exactly one owner
+    - Policies are based on the regulations that apply to the business unit
+    - Policies are understandable, with nothing superfluous
+  By Christmas Eve:
+    - Evaluation results are versioned and accessible
+    - Services are evaluated before they are approved for deployment
+    - Evidence can be queried and accessed quickly
+  After Christmas:
+    - Running services are evaluated at least daily
+    - Evaluation tooling integrates with pipelines
+    - Policies are updated as the threat landscape changes
+correct: The policy already has one owner, already follows the CRA, and lost everything superfluous yesterday. The scan before Distribution and the scan record take care of the middle pile. Anything that watches toys after they leave, or needs new tooling, waits for the policy that starts on Christmas.
+hint: Some lines are in the wrong pile. Already true means the policy says so today. By Christmas Eve means one of the four jobs makes it true. Anything about delivered toys or new tooling waits.

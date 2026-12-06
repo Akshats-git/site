@@ -1,0 +1,22 @@
+# Lines paraphrased from the CNCF Automated Governance Maturity Model (CC BY 4.0). The severity line is
+# deliberately wrong here: the policy can't meet it until the next challenge changes it.
+type: multiple-select
+question: Which of these can five elves make true by Christmas Eve? Mark all that apply.
+options:
+  - text: Decisions are made in feedback loops shorter than two business days
+    answer: true
+  - text: Every role can quickly find its responsibilities under the policy
+    answer: true
+  - text: It’s always possible to tell whether an evaluation was manual or automated
+    answer: true
+  - text: Evidence is usable by people who aren’t technical
+    answer: true
+  - text: Non-compliant systems are taken out of service automatically
+    hint: The elves hold toys back by hand. Building a system to do it for them is exactly the slow compliance the Risk Catalog warns about.
+  - text: Evaluation tooling integrates with IDEs
+    hint: Nobody is writing new toy software this month, only patches. An IDE plugin would take longer to set up than it would save.
+  - text: Policy exceptions are tracked and risk-assessed on a schedule
+    hint: The policy has no exceptions to track. A toy that can’t be fixed simply stays off the sleigh.
+  - text: Enforcement responses depend on the type and severity of a violation
+    hint: Not the way the policy reads today. It says to patch every vulnerability, whatever its severity.
+correct: The elves already meet around the fire every day, and each of the four jobs can have a named elf. One more field on the scan record says whether a person or a tool did the check, and Santa can read the record without help from anyone.

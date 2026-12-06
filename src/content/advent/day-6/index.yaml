@@ -1,0 +1,36 @@
+title: "December 6: Marking the Model"
+description: "Around the fire, the SD team reads the maturity model line by line and keeps only what five elves can do by Christmas Eve."
+date: 2026-12-06
+draft: true
+authors: [revanite]
+tags: [gemara]
+image: /images/advent-of-gemara-og-v2.png
+
+story: |
+  Nobody leaves the fire. Someone fetches more tea, and you put the maturity model up on your tablet and pass it around.
+
+  It’s a checklist of sixty-five lines in four sections: Policy, Evaluation, Enforcement and Audit. Each line describes something a mature governance program does. Tick the ones you do, and your share of the list is your grade.
+
+  Sandabütz reads the first page and hands the tablet to the nearest elf. “Some of this we already do. Some of it we never will this year. Sort it.”
+
+  {% include "agmm-before-christmas-sort.yaml" %}
+
+  “Three piles,” Sandabütz says. “Good. The middle one is the only pile I care about this month.”
+
+  He takes the tablet back and reads a few more lines aloud, one at a time, waiting after each for an elf to say yes or no.
+
+  {% include "five-elves-multiple-select.yaml" %}
+
+  The elves count the marks. Twelve lines are already true, and fourteen more can be true by Christmas Eve. That’s twenty-six of sixty-five.
+
+  {% include "agmm-grade-multiple-choice.yaml" %}
+
+  Sandabütz scrolls back to one line nobody marked. *Enforcement responses are differentiated based on the type and severity of a violation.*
+
+  “Our policy says patch *every* vulnerability,” he says. “Every one. Five elves. Is that what the law asks for?”
+
+  You tell him the CRA asks for something narrower: toys must go to market without *known exploitable* vulnerabilities. Everything else still gets recorded, and it gets fixed under the policy that starts on Christmas.
+
+  {% include "exploitable-fill-in-the-blank.yaml" %}
+
+  Sandabütz reads the new line twice, then sets the tablet face down on the table. “That one line just gave us back a week.”

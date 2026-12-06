@@ -1,0 +1,13 @@
+# The model grades by share of lines ticked: A ≥ 80%, B 65–79%, C 50–64%, D 35–49%, F < 35%. 26 of 65 is 40%.
+type: multiple-choice
+question: Twenty-six of sixty-five lines is 40%, a D on the model’s scale. What should the SD team do about the grade?
+options:
+  - text: Start automating the weakest section before Christmas
+    hint: The model says the weakest section may give the best return, but this month any new build is slow compliance.
+  - text: Accept the D and plan the rest for after Christmas
+    answer: true
+  - text: Drop the maturity model from the policy
+    hint: The model just told the elves which lines matter now and which to plan for. That’s what guidance is for.
+  - text: Count the partly-done lines as done
+    hint: Rounding up would make the grade look better without making a single toy safer.
+correct: The grade measures the governance program, not whether the toys are safe. A D that gets every toy scanned before the sleigh leaves is the right D for December, and the other thirty-nine lines become the plan for the policy that starts on Christmas.
