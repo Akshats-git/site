@@ -7,27 +7,27 @@ tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  Sunday morning, breakfast is back outside your door, and so is your tablet. Somebody borrowed it last night.
+  Sunday morning, you join the group for breakfast around the fire once again.
+  
+  As you sit down with a plate in your lap, Amka wheels a TV in from an adjacent hall. You eat as you watch her plug it into her laptop. A moment later, the maturity model fills the screen: all sixty-five lines crammed into a spreadsheet with four sections, Policy, Evaluation, Enforcement and Audit. Every line has a mark beside it: done, December, or later. A few of the *December* marks have a question mark after them.
 
-  The elves stayed at the fire long after you went to bed. The maturity model is still open on the screen, all sixty-five lines in four sections: Policy, Evaluation, Enforcement and Audit. Every line now has a mark beside it: done, December, or later. A note in the margin says *please check our work* in five different handwritings.
+  Sandabütz looks at you over his spiced tea. “Before I put my name to it, tell me what we got wrong.”
 
-  You find Sandabütz and the SD team back in their meeting room, the whiteboard still in the middle of it. “We marked every line,” Sandabütz says. “Before I put my name to it, tell me where we got it wrong.”
-
-  You start with a handful of lines and ask the elves to sort them again, this time out loud.
+  You read out a handful of lines and ask the team where they belong.
 
   {% include "agmm-before-christmas-sort.yaml" %}
 
-  “Three piles,” Sandabütz says. “Good. The middle one is the only pile I care about this month.”
+  “The *December* pile is the only one we care about this month,” Sandabütz says.
 
-  Then you read out the lines the elves marked *December* with a question mark, waiting after each for someone to say yes or no.
+  The elves put more in the *December* pile than belongs there. Some of it is already covered by the policy they wrote this week, and some of it can wait until after Christmas. You read out another handful and ask which ones still need doing.
+
+  {% include "december-pile-multiple-select.yaml" %}
+
+  Then come the lines the elves marked *December* with a question mark. You read them out one at a time, waiting after each for someone to say yes or no.
 
   {% include "five-elves-multiple-select.yaml" %}
 
-  With the question marks settled, the elves count again. Twelve lines are already true, and fourteen more can be true by Christmas Eve. That’s twenty-six of sixty-five.
-
-  {% include "agmm-grade-multiple-choice.yaml" %}
-
-  Sandabütz scrolls back to one line nobody marked. *Enforcement responses are differentiated based on the type and severity of a violation.*
+  Sandabütz asks Amka to scroll back to the line everyone just said no to. *Enforcement responses depend on the type and severity of a violation.*
 
   “Our policy says patch *every* vulnerability,” he says. “Every one. Five elves. Is that what the law asks for?”
 
@@ -35,4 +35,10 @@ story: |
 
   {% include "exploitable-fill-in-the-blank.yaml" %}
 
-  Sandabütz reads the new line twice, then caps his marker. “That one line just gave us back a week.”
+  Sandabütz reads the new wording twice, then sets down his tea. “That one line just gave us back a week. Now, on Christmas Eve, Santa asks whether we did all this. What do I show him?”
+
+  You tell him the policy says what gets checked, and the logs show it was done.
+
+  {% include "audit-proof-match-pairs.yaml" %}
+
+  He looks at the five elves. “Well, then that settles it. The first log starts tomorrow.”

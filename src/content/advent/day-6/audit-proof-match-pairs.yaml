@@ -1,0 +1,13 @@
+# Each AGMM line the elves marked December, paired with the Gemara document that proves it at the final audit,
+# by field on Gemara main (69e5ebc): Policy contacts and stakeholders; Evaluation Log assessment-logs with
+# start and end; Enforcement Log disposition (Enforced or Tolerated); Audit Log owner and stakeholders.
+type: match-pairs
+prompt: On Christmas Eve, every line the elves marked *December* needs a document that proves it. Match each line to the Gemara document that will show the auditor it’s true.
+pairs:
+  - [Policy, Every role can quickly find its responsibilities under the policy]
+  - [Evaluation Log, Evaluation results are versioned and accessible]
+  - [Evaluation Log, Evaluations happen within their set deadline]
+  - [Enforcement Log, Enforcement responses depend on the type and severity of a violation]
+  - [Audit Log, Audit participants understand their role in the audit]
+correct: The policy names who does what. Every scan becomes an Evaluation Log entry with its start and end times, and every hold or pass becomes an Enforcement Log entry. A known exploitable vulnerability is enforced, and the rest is tolerated until Christmas. The Audit Log names who takes part in the audit itself.
+hint: Not a pair. A policy says who answers for the work, the logs record the work as it happens, and the Audit Log records the audit.

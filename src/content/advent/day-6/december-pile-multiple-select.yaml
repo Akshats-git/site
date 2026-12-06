@@ -1,0 +1,24 @@
+# Lines paraphrased from the CNCF Automated Governance Maturity Model (CC BY 4.0), none of them used in the sort
+# or the other multiple-select (one is reused in the match-pairs): three already true, three for December, three for after Christmas.
+type: multiple-select
+question: Which of these aren’t done yet, and have to be done before Christmas? Mark all that apply.
+options:
+  - text: Evaluations happen within their set deadline
+    answer: true
+  - text: Artifacts can easily be identified as in or out of scope for an audit
+    answer: true
+  - text: Preparation for audits is continuous
+    answer: true
+  - text: Policies are based on the risks the business unit has defined
+    hint: That’s already done. The policy points at the North Pole Risk Catalog the elves wrote on Thursday.
+  - text: Policies can be reused for work with similar technology and risks
+    hint: That’s already done. The policy for after Christmas started as a copy of this one.
+  - text: Risk decisions are explicitly connected to business decisions
+    hint: That’s already done. Every risk that waits until January waits because the sleigh leaves on Christmas Eve.
+  - text: Policies can be ingested automatically by evaluation tooling
+    hint: That needs policy-as-code wired into the scanners, which is new tooling. It waits until after Christmas.
+  - text: Audit artifacts are gathered automatically during CI/CD
+    hint: The toys don’t go through CI/CD this month. Building those gates is on the after-Christmas list.
+  - text: Enforcement fixes problems automatically, or deploys compensating controls
+    hint: Self-healing toys would take far longer to build than five elves patching by hand.
+correct: “Before the toy enters Distribution” is the deadline every scan has to meet. The inventory says which toys are in scope, and writing each scan down as it happens means the audit is being prepared every day, not the week before.
