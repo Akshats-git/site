@@ -1,5 +1,5 @@
 title: "December 6: Marking the Model"
-description: "Around the fire, the SD team reads the maturity model line by line and keeps only what five elves can do by Christmas Eve."
+description: "On Sunday morning you check the marks the SD team made in the maturity model, and find one line that gives them back a week."
 date: 2026-12-06
 draft: true
 authors: [revanite]
@@ -7,21 +7,23 @@ tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  Nobody leaves the fire. Someone fetches more tea, and you put the maturity model up on your tablet and pass it around.
+  Sunday morning, breakfast is back outside your door, and so is your tablet. Somebody borrowed it last night.
 
-  It’s a checklist of sixty-five lines in four sections: Policy, Evaluation, Enforcement and Audit. Each line describes something a mature governance program does. Tick the ones you do, and your share of the list is your grade.
+  The elves stayed at the fire long after you went to bed. The maturity model is still open on the screen, all sixty-five lines in four sections: Policy, Evaluation, Enforcement and Audit. Every line now has a mark beside it: done, December, or later. A note in the margin says *please check our work* in five different handwritings.
 
-  Sandabütz reads the first page and hands the tablet to the nearest elf. “Some of this we already do. Some of it we never will this year. Sort it.”
+  You find Sandabütz and the SD team back in their meeting room, the whiteboard still in the middle of it. “We marked every line,” Sandabütz says. “Before I put my name to it, tell me where we got it wrong.”
+
+  You start with a handful of lines and ask the elves to sort them again, this time out loud.
 
   {% include "agmm-before-christmas-sort.yaml" %}
 
   “Three piles,” Sandabütz says. “Good. The middle one is the only pile I care about this month.”
 
-  He takes the tablet back and reads a few more lines aloud, one at a time, waiting after each for an elf to say yes or no.
+  Then you read out the lines the elves marked *December* with a question mark, waiting after each for someone to say yes or no.
 
   {% include "five-elves-multiple-select.yaml" %}
 
-  The elves count the marks. Twelve lines are already true, and fourteen more can be true by Christmas Eve. That’s twenty-six of sixty-five.
+  With the question marks settled, the elves count again. Twelve lines are already true, and fourteen more can be true by Christmas Eve. That’s twenty-six of sixty-five.
 
   {% include "agmm-grade-multiple-choice.yaml" %}
 
@@ -33,4 +35,4 @@ story: |
 
   {% include "exploitable-fill-in-the-blank.yaml" %}
 
-  Sandabütz reads the new line twice, then sets the tablet face down on the table. “That one line just gave us back a week.”
+  Sandabütz reads the new line twice, then caps his marker. “That one line just gave us back a week.”
