@@ -1,22 +1,16 @@
-# Lines paraphrased from the CNCF Automated Governance Maturity Model (CC BY 4.0). The severity line is
-# deliberately wrong here: the policy can't meet it until the next challenge changes it.
+# AGMM Enforcement lines (CC BY 4.0, paraphrased), judged against the policy's one enforcement method:
+# patch-before-distribution, type Gate, mode Manual. The severity line is a no until the next challenge.
 type: multiple-select
-question: Which of these can five elves make true by Christmas Eve? Mark all that apply.
+question: The question marks are all on Enforcement lines. Which of these does the policy’s enforcement method already cover? Mark all that apply.
 options:
-  - text: Decisions are made in feedback loops shorter than two business days
+  - text: Enforcement points are placed where they fit the work
     answer: true
-  - text: Every role can quickly find its responsibilities under the policy
+  - text: Administrative and technical controls work together
     answer: true
-  - text: It’s always possible to tell whether an evaluation was manual or automated
-    answer: true
-  - text: Evidence is usable by people who aren’t technical
-    answer: true
-  - text: Non-compliant systems are taken out of service automatically
-    hint: The elves hold toys back by hand. Building a system to do it for them is exactly the slow compliance the Risk Catalog warns about.
-  - text: Evaluation tooling integrates with IDEs
-    hint: Nobody is writing new toy software this month, only patches. An IDE plugin would take longer to set up than it would save.
-  - text: Policy exceptions are tracked and risk-assessed on a schedule
-    hint: The policy has no exceptions to track. A toy that can’t be fixed simply stays off the sleigh.
+  - text: Enforcement points fix problems automatically
+    hint: The method’s `mode` is `Manual`. An elf does the patching, not a machine.
+  - text: Enforcement metrics are gathered for trending and analysis
+    hint: The policy can’t gather anything. Metrics would come from records of each enforcement action, which don’t exist yet.
   - text: Enforcement responses depend on the type and severity of a violation
-    hint: Not the way the policy reads today. It says to patch every vulnerability, whatever its severity.
-correct: The elves already meet around the fire every day, and each of the four jobs can have a named elf. One more field on the scan record says whether a person or a tool did the check, and Santa can read the record without help from anyone.
+    hint: Not as the policy reads today. Its description says to patch every vulnerability, whatever its severity.
+correct: The gate sits at the Distribution desk, the one place every toy passes through. An automated scan (the evaluation method) feeds a manual gate (the enforcement method), so the elves’ judgement and the scanner’s work fit together.

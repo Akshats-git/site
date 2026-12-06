@@ -1,19 +1,20 @@
-# Lines paraphrased from the CNCF Automated Governance Maturity Model (CC BY 4.0). The bins follow the first-pass
-# sort of all 65 lines against the Christmas policy: 12 already true, 14 by Christmas Eve, the rest after Christmas.
+# AGMM lines (CC BY 4.0, paraphrased) the elves marked done, each sorted to the section of the Christmas policy
+# that makes it true. Field names follow Gemara main's #Policy (checked 2026-12-06, at 69e5ebc).
 type: sort
-prompt: Sandabütz wants every line in one of three piles. Which are already true of the SD team, which can five elves make true by Christmas Eve, and which wait until after Christmas?
+prompt: The elves marked these lines *done*. Show Sandabütz where the policy says so. Which policy section makes each one true?
 bins:
-  Already true:
+  contacts:
     - Each policy has exactly one owner
+    - Every role can quickly find its responsibilities under the policy
+  imports:
     - Policies are based on the regulations that apply to the business unit
-    - Policies are understandable, with nothing superfluous
-  By Christmas Eve:
-    - Evaluation results are versioned and accessible
-    - Services are evaluated before they are approved for deployment
-    - Evidence can be queried and accessed quickly
-  After Christmas:
-    - Running services are evaluated at least daily
-    - Evaluation tooling integrates with pipelines
-    - Policies are updated as the threat landscape changes
-correct: The policy already has one owner, already follows the CRA, and lost everything superfluous yesterday. The scan before Distribution and the scan record take care of the middle pile. Anything that watches toys after they leave, or needs new tooling, waits for the policy that starts on Christmas.
-hint: Some lines are in the wrong pile. Already true means the policy says so today. By Christmas Eve means one of the four jobs makes it true. Anything about delivered toys or new tooling waits.
+  risks:
+    - Policies are based on the risks the business unit has defined
+    - Risk decisions are explicitly connected to business decisions
+  implementation-plan:
+    - Policy changes are released to the people who follow them
+  adherence:
+    - It’s always possible to tell whether an evaluation is expected to be manual or automated
+    - Systems that aren’t compliant are taken out of service
+correct: Every *done* line points at something the elves already wrote. `contacts` names one accountable owner and a responsible role, `imports` brings in the CRA, and `risks` ties the policy to the North Pole’s own risks, like Santa cancelling. The `implementation-plan` says how the policy reaches the team, and `adherence` says each method’s mode and holds back any toy that fails the gate.
+hint: Some lines are in the wrong policy section. Who answers for the work is in `contacts`, outside rules come in through `imports`, the North Pole’s own risks are in `risks`, how the policy rolls out is in `implementation-plan`, and how it’s checked and enforced is in `adherence`.

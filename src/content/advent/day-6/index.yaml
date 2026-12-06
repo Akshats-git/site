@@ -1,5 +1,5 @@
-title: "December 6: Marking the Model"
-description: "On Sunday morning you check the marks the SD team made in the maturity model, and find one line that gives them back a week."
+title: "December 6: Promises and Proof"
+description: "On Sunday morning you check the SD team’s marks against their policy, and learn which records will prove the rest by Christmas Eve."
 date: 2026-12-06
 draft: true
 authors: [revanite]
@@ -11,33 +11,33 @@ story: |
   
   As you sit down with a plate in your lap, Amka wheels a TV in from an adjacent hall. You eat as you watch her plug it into her laptop. A moment later, the maturity model fills the screen: all sixty-five lines crammed into a spreadsheet with four sections, Policy, Evaluation, Enforcement and Audit. Every line has a mark beside it: done, December, or later. A few of the *December* marks have a question mark after them.
 
-  Sandabütz looks at you over his spiced tea. “Before I put my name to it, tell me what we got wrong.”
+  Sandabütz looks at you over his spiced tea. “Before I put my name to it, tell me which of these marks are real.”
 
-  You read out a handful of lines and ask the team where they belong.
+  You start with the lines marked *done*, and ask the team where the policy says so.
 
   {% include "agmm-before-christmas-sort.yaml" %}
 
-  “The *December* pile is the only one we care about this month,” Sandabütz says.
+  “So *done* means it’s written down,” Sandabütz says. “Then what about the *December* pile?”
 
-  The elves put more in the *December* pile than belongs there. Some of it is already covered by the policy they wrote this week, and some of it can wait until after Christmas. You read out another handful and ask which ones still need doing.
+  You tell him some of that pile is already covered by the policy they wrote this week. The rest can’t be, because a policy only says what will happen. You read out another handful and ask which ones need more than the policy to prove.
 
   {% include "december-pile-multiple-select.yaml" %}
 
-  Then come the lines the elves marked *December* with a question mark. You read them out one at a time, waiting after each for someone to say yes or no.
+  Then come the lines the elves marked *December* with a question mark, all of them from the Enforcement section. You read them out one at a time, and for each one ask whether the policy’s enforcement method already covers it.
 
   {% include "five-elves-multiple-select.yaml" %}
 
-  Sandabütz asks Amka to scroll back to the line everyone just said no to. *Enforcement responses depend on the type and severity of a violation.*
+  Sandabütz asks Amka to scroll back to the severity line. *Enforcement responses depend on the type and severity of a violation.*
 
   “Our policy says patch *every* vulnerability,” he says. “Every one. Five elves. Is that what the law asks for?”
 
-  You tell him the CRA asks for something narrower: toys must go to market without *known exploitable* vulnerabilities. Everything else still gets recorded, and it gets fixed under the policy that starts on Christmas.
+  You tell him the CRA asks for something narrower: toys must go to market without vulnerabilities attackers are known to use. Everything else still gets recorded, and it gets fixed under the policy that starts on Christmas.
 
   {% include "exploitable-fill-in-the-blank.yaml" %}
 
-  Sandabütz reads the new wording twice, then sets down his tea. “That one line just gave us back a week. Now, on Christmas Eve, Santa asks whether we did all this. What do I show him?”
+  Sandabütz reads the new wording twice, then sets down his tea. “That change just gave us back a week. Now, on Christmas Eve, Santa asks whether we did all this. Which records do I show him?”
 
-  You tell him the policy says what gets checked, and the logs show it was done.
+  You tell him there are three: an Evaluation Log for every scan, an Enforcement Log for every toy held back or let through, and an Audit Log for the audit itself.
 
   {% include "audit-proof-match-pairs.yaml" %}
 
