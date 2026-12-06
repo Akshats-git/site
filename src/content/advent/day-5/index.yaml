@@ -20,21 +20,31 @@ story: |
 
   {% include "week-one-progress-multiple-choice.yaml" %}
 
+  You tell him the short list is deliberate. Slow compliance is one of yesterday’s critical risks, so most of the work is going to wait until after Christmas.
+
   Sandabütz stops chewing. “Santa won’t take ‘later’ for an answer. What exactly are we doing before that sleigh leaves?”
 
   {% include "before-the-sleigh-sort.yaml" %}
 
   “Four jobs, and the rest waits.” Sandabütz taps the table. “Then the policy should say so. When do those four start, and when do they stop?”
 
+  You tell him a Gemara policy has a section for exactly that, the `implementation-plan`. It says how the policy reaches the team, and gives evaluation and enforcement a timeline each.
+
   {% include "policy-dates-fill-in-the-blank.yaml" %}
 
   Sandabütz reads the dates twice, and his jaw sets. “Most of this is done by hand. That’s five elves… for effectively every toy on the planet.”
 
-  You tell him there’s guidance written for teams in exactly this spot. Sandabütz snorts. “Guidance. I already have a law telling me what to do… why would I want more opinions?”
+  You tell him there’s something written for teams in exactly this spot, and that Gemara has a word for it.
 
   {% include "guidance-word-scramble.yaml" %}
 
-  “So the law is guidance. Then what isn’t?”
+  Sandabütz snorts. “Guidance. I already have a law telling me what to do… why would I want more opinions?”
+
+  You tell him the law is guidance too. The CRA says what must be true of a toy, and leaves it to the North Pole to work out how to check. That’s the test: guidance says what good looks like, and it sits at Layer 1. A control says what to check, and it sits at Layer 2. The OSPS Baseline from your notes is a catalog of controls.
+
+  The guidance you have in mind is the CNCF’s Automated Governance Maturity Model. It isn’t part of Gemara. It’s a CNCF document that describes how governance work moves from manual to automated.
+
+  “So the law is guidance, and so is this model of yours. Then what isn’t?”
 
   {% include "what-counts-as-guidance-multiple-select.yaml" %}
 
@@ -44,6 +54,8 @@ story: |
 
   “So we start by hand and automate as we go. Fine,” Sandabütz says. “This plan ends in twenty days and says another policy takes over… so show me the other policy.”
 
+  You tell him it’s only a copy of today’s policy so far, so its metadata says `draft: true`. That marks a pre-release version, still open to change.
+
   {% include "policy-after-christmas-fill-in-the-blank.yaml" %}
 
-  Sandabütz pushes his plate aside. “That covers after Christmas. And before we get on with your weekend morning… nobody leaves this fire until we’ve read that maturity model and marked every line that five elves can actually do by Christmas Eve.”
+  Sandabütz pushes his plate aside. “That covers after Christmas.” He picks his tea back up. “So that’s what we promise. Tomorrow, show me how I’d prove any of it.”

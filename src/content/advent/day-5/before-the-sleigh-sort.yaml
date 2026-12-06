@@ -11,6 +11,6 @@ bins:
     - Watch delivered toys for newly exploited vulnerabilities
     - Use the Concise Guide to choose open source for next year’s toys
     - Build CI gates for the OSPS Baseline controls
-    - Write down the risks that can wait until January
-correct: Four jobs before Christmas Eve, the same four the elves already wrote into their policy. Everything else belongs to the policy that takes over after Christmas.
+    - Report exploited vulnerabilities in delivered toys to ENISA within 24 hours
+correct: Four jobs before Christmas Eve, the same four the elves already wrote into their policy. Watching and reporting on delivered toys waits because no toy has been delivered yet. That work belongs to the policy that takes over after Christmas, along with everything else.
 hint: Keep only what has to be true when the toys leave. Anything about toys already delivered, next year’s toys, or new tooling can wait.

@@ -1,12 +1,13 @@
+# A recap of Day 3's definition vs. measurement, setting up Day 6: two definition artifacts, nothing measured.
 type: multiple-choice
-question: What’s the most important thing to come out of the first week?
+question: What does the North Pole have after week one?
 options:
-  - text: A policy the SD team can follow forever
-    hint: The policy matters, but nothing in it has to last forever. Most of it only has to hold until the sleigh leaves.
-  - text: A list of every vulnerability in every toy
-    hint: The Risk Catalog lists what could hurt the North Pole, not the flaws in each toy.
-  - text: A decision that most of this work can wait until after Christmas
+  - text: A Policy and a Risk Catalog, and no logs yet
     answer: true
-  - text: CI gates for every control
-    hint: Gates for every control would take days to build. That is the slow compliance risk from yesterday’s Risk Catalog.
-correct: Slow compliance is one of the three critical risks, so the work itself has to stay small. Only what must be true before the sleigh leaves happens now, and the rest waits until after Christmas.
+  - text: A Policy, a Risk Catalog and a Control Catalog
+    hint: Nobody has written or imported a Control Catalog. For now, the only controls are the ones built into the scanners.
+  - text: A Policy and the first Evaluation Log
+    hint: An Evaluation Log records an evaluation that has happened. Nothing has been evaluated under the policy yet.
+  - text: An Audit Log, ready for Santa
+    hint: The audit comes last. It needs evaluations and enforcement to look back on, and none have happened yet.
+correct: Two artifacts, and both are definitions. The Policy says what should happen, and the Risk Catalog says what the North Pole can’t afford to get wrong. Nothing has been measured yet, so there are no logs.

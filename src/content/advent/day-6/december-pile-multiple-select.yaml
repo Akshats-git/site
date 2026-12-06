@@ -1,18 +1,18 @@
-# AGMM lines (CC BY 4.0, paraphrased) from the December pile. The right ones can only be proven by records
-# the elves haven't written yet (Layers 5–7 logs); the wrong ones are already proven by the Layer 3 policy.
+# A callback to Day 3's definition vs. measurement: the right ones are things that happened, so only a log can
+# show them; the wrong ones are rules, read straight from the policy (as it stands after the fill-in above).
 type: multiple-select
-question: Which of these can’t be proven by the policy alone, because they need records of the work as it happens? Mark all that apply.
+question: On Christmas Eve, Santa wants to check these. Which ones can he only check in a log?
 options:
-  - text: Preparation for audits is continuous
+  - text: Every toy was scanned before it entered Distribution
     answer: true
-  - text: Evidence can be queried and accessed quickly
+  - text: The fire truck was held back until its patch was in
     answer: true
-  - text: Audit artifacts can be enriched with supporting information as it becomes available
+  - text: The talking bear was scanned on December 9, and the scan found nothing
     answer: true
-  - text: Policies have scopes that are clearly defined
-    hint: The policy proves that one itself. Its `scope` covers toys with digital elements.
-  - text: Governance changes can be traced to their author
-    hint: The policy proves that one itself. Its `metadata` names the SD team as the author.
-  - text: Decisions are well documented and easy to understand
-    hint: The policy is that document. Every decision the elves made this week is written in it.
-correct: A policy says what will happen. Only a record of what did happen can be evidence, and in Gemara those records are logs, written as the work goes. A log written every day is an audit prepared every day.
+  - text: The policy covers toys with digital elements
+    hint: Santa can read that in the policy. It’s the `scope`.
+  - text: The SD team wrote the policy
+    hint: Santa can read that in the policy. The `metadata` names its author.
+  - text: The policy says a toy with a known exploitable vulnerability stays off the sleigh
+    hint: Santa can read that in the policy. It’s the gate in `adherence`.
+correct: It’s Day 3 again. The policy is the definition, saying what should happen. A log is the measurement, recording what did.

@@ -13,19 +13,20 @@ text: |
   # contacts, stakeholders, scope, adherence and risks start as a copy too, to be rewritten before Christmas Eve
   imports:
     guidance:
-      - reference-id: eu-cra
-      - reference-id: {openssf-concise-guide}
-      - reference-id: cncf-agmm
+      - reference-id: {eu-cra}
+      - reference-id: {cncf-agmm}
   implementation-plan:
     evaluation-timeline:
       {start}: {2026-12-25T00:00:00Z}
       notes: Monitor delivered toys for newly exploited vulnerabilities, from the moment the Christmas policy ends.
-    enforcement-timeline:
+    {enforcement-timeline}:
       start: 2026-12-25T00:00:00Z
       notes: Report exploited vulnerabilities in delivered toys to ENISA within 24 hours. The details are written before the sleigh leaves.
 decoys:
-  status: Gemara doesn’t have a status field. A pre-release document says so with one true or false field.
   end: This policy takes over when the Christmas policy ends. It doesn’t need an end date yet.
-  "2026-12-24T00:00:00Z": That’s the start of Christmas Eve, and the Christmas policy still runs all that day.
+  active: Gemara doesn't have an 'active' field, but this is close. Try putting the anyonym in the correct space.
+  status: Gemara doesn’t have a status field. A pre-release document says so with one true or false field.
+  osps-baseline: The OSPS Baseline is a control catalog (Layer 2), specific to OSS project security practices.
+  "2026-12-5T00:00:00Z": December 5th is the start of our other policy, this one picks up where that one finishes.
 correct: The second policy is saved as a draft. It takes over the moment the first one ends, and it brings the Concise Guide back for next year’s toys.
 hint: Some words are in the wrong blanks. A draft is marked in the metadata, and the timeline starts the moment Christmas Eve is over.

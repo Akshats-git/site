@@ -1,41 +1,30 @@
 title: "December 6: Promises and Proof"
-description: "On Sunday morning you check the SD team’s marks against their policy, and learn which records will prove the rest by Christmas Eve."
+description: "On Sunday morning you narrow the policy to what the law asks for, and learn which records will prove it by Christmas Eve."
 date: 2026-12-06
-draft: true
 authors: [revanite]
 tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
   Sunday morning, you join the group for breakfast around the fire once again.
-  
-  As you sit down with a plate in your lap, Amka wheels a TV in from an adjacent hall. You eat as you watch her plug it into her laptop. A moment later, the maturity model fills the screen: all sixty-five lines crammed into a spreadsheet with four sections, Policy, Evaluation, Enforcement and Audit. Every line has a mark beside it: done, December, or later. A few of the *December* marks have a question mark after them.
 
-  Sandabütz looks at you over his spiced tea. “Before I put my name to it, tell me which of these marks are real.”
+  As you sit down with a plate in your lap, Amka wheels a TV in from an adjacent hall and plugs it into her laptop. The team spent the evening reading the CNCF maturity model, she says, and one line stuck with them: the response to a violation should depend on how severe it is. She puts the policy on the screen instead.
 
-  You start with the lines marked *done*, and ask the team where the policy says so.
+  Sandabütz looks at you over his spiced tea. “Our policy says patch *every* vulnerability. Every one. Five elves. Is that what the law asks for?”
 
-  {% include "agmm-before-christmas-sort.yaml" %}
+  You tell him the CRA asks for something narrower. Annex I, Part I(2)(a) says a product must be made available on the market “without known exploitable vulnerabilities.” The law still expects the rest to be handled, so every other finding gets recorded, and gets fixed under the policy that starts on Christmas.
 
-  “So *done* means it’s written down,” Sandabütz says. “Then what about the *December* pile?”
-
-  You tell him some of that pile is already covered by the policy they wrote this week. The rest can’t be, because a policy only says what will happen. You read out another handful and ask which ones need more than the policy to prove.
-
-  {% include "december-pile-multiple-select.yaml" %}
-
-  Then come the lines the elves marked *December* with a question mark, all of them from the Enforcement section. You read them out one at a time, and for each one ask whether the policy’s enforcement method already covers it.
-
-  {% include "five-elves-multiple-select.yaml" %}
-
-  Sandabütz asks Amka to scroll back to the severity line. *Enforcement responses depend on the type and severity of a violation.*
-
-  “Our policy says patch *every* vulnerability,” he says. “Every one. Five elves. Is that what the law asks for?”
-
-  You tell him the CRA asks for something narrower: toys must go to market without vulnerabilities attackers are known to use. Everything else still gets recorded, and it gets fixed under the policy that starts on Christmas.
+  The change goes in the policy’s enforcement method. Its `type` is one of two values: a `Gate` holds something back, and a `Remediation` fixes it afterwards.
 
   {% include "exploitable-fill-in-the-blank.yaml" %}
 
-  Sandabütz reads the new wording twice, then sets down his tea. “That change just gave us back a week. Now, on Christmas Eve, Santa asks whether we did all this. Which records do I show him?”
+  Sandabütz reads the new wording twice, then sets down his tea. “That change just gave us back a week. And it’s still only a promise. On Christmas Eve, Santa asks whether we kept it. Can I show him the policy?”
+
+  You tell him the policy can answer some of Santa’s questions, but not all of them.
+
+  {% include "december-pile-multiple-select.yaml" %}
+
+  “Then which logs do I show him?”
 
   You tell him there are three: an Evaluation Log for every scan, an Enforcement Log for every toy held back or let through, and an Audit Log for the audit itself.
 

@@ -1,12 +1,13 @@
-# AGMM lines (CC BY 4.0, paraphrased), each paired with the Gemara log that proves it at the final audit, by
-# field on Gemara main (69e5ebc): Evaluation Log assessment-logs with start and end; Enforcement Log
-# disposition (Enforced or Tolerated); Audit Log owner and stakeholders.
+# North Pole claims, each paired with the Gemara log that proves it at the final audit, by field on Gemara main
+# (e236ee9): Evaluation Log assessment-logs with result, start and end; Enforcement Log disposition (Enforced
+# or Tolerated); Audit Log summary and results.
 type: match-pairs
-prompt: On Christmas Eve, the auditor will ask for proof. Match each line to the Gemara log that will show it’s true.
+prompt: On Christmas Eve, Santa will ask for proof. Match each claim to the Gemara log that will show it’s true. A log can take more than one claim.
 pairs:
-  - [Evaluation Log, Evaluation results are versioned and accessible]
-  - [Evaluation Log, Evaluations happen within their set deadline]
-  - [Enforcement Log, Enforcement responses depend on the type and severity of a violation]
-  - [Audit Log, Audit participants understand their role in the audit]
-correct: Every scan becomes an Evaluation Log entry with its start and end times. Every hold or pass becomes an Enforcement Log entry, where a known exploitable vulnerability is enforced and the rest is tolerated until Christmas. The Audit Log names who takes part in the audit itself.
+  - [Evaluation Log, The talking bear’s scan started and finished on December 9]
+  - [Evaluation Log, The scan of the fire truck found a known exploitable vulnerability]
+  - [Enforcement Log, The fire truck was held at the Distribution desk until it was patched]
+  - [Enforcement Log, "A toy with a lesser finding was let through, to be fixed after Christmas"]
+  - [Audit Log, The Christmas Eve audit concluded that the policy was followed]
+correct: Every scan becomes an Evaluation Log entry with its result and its start and end times. Every hold or pass becomes an Enforcement Log entry, where a known exploitable vulnerability is enforced and the rest is tolerated until Christmas. The Audit Log holds the audit’s own conclusion.
 hint: Not a pair. The scans go in one log, what the elves do about them goes in another, and the audit gets its own.
