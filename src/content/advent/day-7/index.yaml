@@ -74,6 +74,14 @@ story: |
 
   {% include "what-oda-lost-multiple-choice.yaml" %}
 
+  Oda folds her arms, then pulls her script back up. “Fine. Then what should mine have said?”
+
+  You sit down next to her and rewrite the assessment together. There’s one more field she hasn’t used yet, for suggesting what to do next.
+
+  {% include "fix-odas-log-fill-in-the-blank.yaml" %}
+
+  Oda saves it, but she isn’t convinced. “Now every toy in the workshop fails, and the gate drowns in VEX statements.”
+
   By the time the argument reaches the rest of the team, every elf has an opinion. Some want the scanner to filter out the noise, some want every finding on paper, and nobody can point at the line that settles it. Amka holds up both printouts. “So which one do I show Santa?”
 
   {% include "what-settles-it-multiple-select.yaml" %}
