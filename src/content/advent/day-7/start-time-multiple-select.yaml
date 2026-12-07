@@ -2,14 +2,14 @@
 type: multiple-select
 question: Gemara has six results for an assessment, and it requires a start time on the ones that actually ran. Which results need a start time?
 options:
+  - text: Not Run
+    hint: A scan that never ran has no start time to record.
   - text: Passed
     answer: true
   - text: Failed
     answer: true
   - text: Needs Review
     answer: true
-  - text: Not Run
-    hint: A scan that never ran has no start time to record.
   - text: Not Applicable
     hint: Not Applicable means the check didn’t apply to this toy, so nothing ran.
   - text: Unknown
