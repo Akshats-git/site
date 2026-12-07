@@ -9,22 +9,23 @@ text: |
     id: sd-toy-monitoring-policy
     {draft}: true
     # type, gemara-version, description, author and mapping-references start as a copy of today’s policy,
-    # plus the Concise Guide
+    # plus the Concise Guide (openssf-concise-guide)
   # contacts, stakeholders, scope, adherence and risks start as a copy too, to be rewritten before Christmas Eve
   imports:
     guidance:
       - reference-id: {eu-cra}
       - reference-id: {cncf-agmm}
+      - reference-id: openssf-concise-guide
   implementation-plan:
     evaluation-timeline:
       {start}: {2026-12-25T00:00:00Z}
-      notes: Monitor delivered toys for newly exploited vulnerabilities, from the moment the Christmas policy ends.
+      notes: Monitor delivered toys for newly exploited vulnerabilities, taking over from the second shift the moment the Christmas policy ends.
     {enforcement-timeline}:
       start: 2026-12-25T00:00:00Z
-      notes: Report exploited vulnerabilities in delivered toys to ENISA within 24 hours. The details are written before the sleigh leaves.
+      notes: Report actively exploited vulnerabilities in delivered toys to ENISA within 24 hours of learning of them, as the second shift has done since September.
 decoys:
   end: This policy takes over when the Christmas policy ends. It doesn’t need an end date yet.
-  active: Gemara doesn't have an 'active' field, but this is close. Try putting the anyonym in the correct space.
+  active: Gemara doesn’t have an active field. A document that isn’t ready yet is marked the other way round.
   status: Gemara doesn’t have a status field. A pre-release document says so with one true or false field.
   osps-baseline: The OSPS Baseline is a control catalog (Layer 2), specific to OSS project security practices.
   "2026-12-5T00:00:00Z": December 5th is the start of our other policy, this one picks up where that one finishes.

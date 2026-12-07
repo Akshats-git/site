@@ -9,7 +9,7 @@ image: /images/advent-of-gemara-og-v2.png
 story: |
   Tuesday morning, Pell and Oda are both at the Distribution desk before you, each with a printout of yesterday’s logs and neither ready to give an inch.
 
-  You take the bear’s two logs and set them side by side. Both name the policy’s `vulnerability-scan` as their control. That’s the trouble. The policy says *to* scan; it never says what a scan checks. The CRA can’t settle it either: it’s guidance, written for anyone, in words a lawyer reads. In between sits Layer 2, where someone writes down exactly what to check, and the elves skipped it.
+  You take the bear’s two logs and set them side by side. Both name the policy’s `vulnerability-scan` as their control. That’s the trouble. The policy says *to* scan, and it has a gate, but it never says what a scan must record, or where the scan ends and the gate begins. The CRA can’t settle it either: it’s guidance, written for anyone, in words a lawyer reads. In between sits Layer 2, where someone writes down exactly what to check, and the elves skipped it.
 
   One of the quiet elves whispers to Amka, who passes it on. “Can’t we borrow someone else’s?”
 
@@ -35,12 +35,12 @@ story: |
 
   {% include "control-catalog-fill-in-the-blank.yaml" %}
 
-  Then you wire the catalog into the policy, next to the risks, and add an assessment plan for the lookup, NP-VULN-01.01. (The KEV check gets its own plan once Oda’s script is pointed at it.)
+  Then you wire the catalog into the policy, next to the risks, and add an assessment plan for the lookup, NP-VULN-01.01. The gate’s requirement, NP-VULN-01.02, is checked at the Distribution desk, by the enforcement method that’s already there.
 
   {% include "policy-imports-controls-fill-in-the-blank.yaml" %}
 
-  Pell reads the two requirements under NP-VULN-01 and laughs. His script checks the first one, and Oda’s checks the second. They were both right, about different requirements.
+  Pell reads the two requirements under NP-VULN-01 and grins: his script checks the first one. Oda reads the second twice. Her KEV filter was doing the gate’s job, with a narrower list than the law’s. Under NP-VULN-01.02, the bear stays back until someone patches the font library, or writes a VEX statement showing the bear’s screen never uses the broken code.
 
-  Oda isn’t quite done. The CRA says known *exploitable*, and the CISA list only holds vulnerabilities already *exploited*. You agree it’s narrower than the law. It’s the test the elves can run by Christmas, and the catalog says so in plain words, where anyone checking their work can see it.
+  She’s already opening the font library’s source.
 
-  Tomorrow, each script points its log at the requirement it actually checks, and the bear gets one answer per requirement instead of two answers to the same question.
+  Tomorrow, Pell’s script points its log at NP-VULN-01.01, and the bear’s font library gets its answer.

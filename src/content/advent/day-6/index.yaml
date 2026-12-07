@@ -12,9 +12,11 @@ story: |
 
   Sandabütz looks at you over his spiced tea. “Our policy says patch *every* vulnerability. Every one. Five elves. Is that what the law asks for?”
 
-  You tell him the CRA asks for something narrower. Annex I, Part I(2)(a) says a product must be made available on the market “without known exploitable vulnerabilities.” The law still expects the rest to be handled, so every other finding gets recorded, and gets fixed under the policy that starts on Christmas.
+  You tell him the CRA asks for something narrower. Annex I, Part I(2)(a) says that, on the basis of the cybersecurity risk assessment, a product must be made available on the market “without known exploitable vulnerabilities.” Exploitable means it can be used against *this* toy: the broken code is in the toy and something can reach it. A vulnerability in code the toy never runs can’t be exploited there, and the way to say so is a VEX statement, a short signed note that this product is not affected by that vulnerability.
 
-  The change goes in the policy’s enforcement method. Its `type` is one of two values: a `Gate` holds something back, and a `Remediation` fixes it afterwards.
+  So the gate gets narrower, not weaker. Every finding is still recorded. A toy with a known vulnerability stays back until it’s patched, or until a VEX statement shows it isn’t affected.
+
+  The change goes in the gate the elves wrote on Thursday. Gemara has two types of enforcement method: a `Gate` holds something back, and a `Remediation` fixes it afterwards. While you’re in there, Gemara also has a field for saying plainly what happens to a toy that fails.
 
   {% include "exploitable-fill-in-the-blank.yaml" %}
 

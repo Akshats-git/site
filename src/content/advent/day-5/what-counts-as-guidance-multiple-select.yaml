@@ -13,4 +13,4 @@ options:
     answer: true
   - text: The checks built into the scanners
     answer: true
-correct: The OSPS Basline may seem high level from a software perspective, but it is very specific about security hygiene measurements. Risks and evaluation checks are both explicitly covered by higher layers.
+correct: The OSPS Baseline may seem high level from a software perspective, but it is very specific about security hygiene measurements, so it’s a Layer 2 control catalog. Risks belong in a Risk Catalog, at Layer 3, and the scanners’ checks are evaluation, at Layer 5.

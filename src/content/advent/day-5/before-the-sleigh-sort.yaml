@@ -1,4 +1,6 @@
 # The four jobs are the Day 3 policy's rules; everything else waits for the policy that starts on Christmas.
+# ENISA reporting is not in either pile: CRA Art. 14 has applied since 2026-09-11 to toys already on the market,
+# and the second shift has run it since then (the solved message says so).
 type: sort
 prompt: Sandabütz wants to know exactly what the SD team does before the sleigh leaves. Which jobs happen now, and which wait until after Christmas?
 bins:
@@ -8,9 +10,9 @@ bins:
     - Record every scan, with the toy, software, date, tool and findings
     - Track every toy and its software on the central inventory
   After Christmas:
-    - Watch delivered toys for newly exploited vulnerabilities
+    - Take over watching delivered toys from the second shift
     - Use the Concise Guide to choose open source for next year’s toys
     - Build CI gates for the OSPS Baseline controls
-    - Report exploited vulnerabilities in delivered toys to ENISA within 24 hours
-correct: Four jobs before Christmas Eve, the same four the elves already wrote into their policy. Watching and reporting on delivered toys waits because no toy has been delivered yet. That work belongs to the policy that takes over after Christmas, along with everything else.
-hint: Keep only what has to be true when the toys leave. Anything about toys already delivered, next year’s toys, or new tooling can wait.
+    - Review what this policy caught, once the sleigh is home
+correct: Four jobs before Christmas Eve, the same four the elves already wrote into their policy. Delivered toys aren’t waiting, though. The CRA’s reporting duty has applied since September, and the second shift has been watching last year’s toys and reporting to ENISA all along. After Christmas, this year’s toys join them, under the policy that takes over.
+hint: Keep only what has to be true when the toys leave. Taking over delivered toys, next year’s toys and new tooling can all wait.

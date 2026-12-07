@@ -32,4 +32,4 @@ decoys:
   openssf-concise-guide: The Concise Guide is moving to the policy that starts on Christmas. This policy no longer references it at all.
   controls: The maturity model describes how governance work matures, from manual to automated. It’s guidance, not a catalog of controls.
 correct: The policy now follows two pieces of guidance. The CRA says what the toys must meet, and the maturity model says how the elves can meet it without slowing down.
-hint: Some words are in the wrong blanks. Imports can only use ids from the mapping references above, and the Risk Catalog has its own place in the policy.
+hint: Some words are in the wrong blanks. Imports can only use ids from the mapping references above, and the Risk Catalog is a catalog, not guidance.

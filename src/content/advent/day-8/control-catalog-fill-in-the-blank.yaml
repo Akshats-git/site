@@ -29,15 +29,15 @@ text: |
   controls:
     - id: NP-VULN-01
       title: No known exploitable vulnerabilities at Distribution
-      {objective}: No toy leaves the workshop carrying a vulnerability that attackers are known to use.
+      {objective}: No toy leaves the workshop carrying a known vulnerability that can be exploited in it.
       group: toy-software
       {assessment-requirements}:
         - id: NP-VULN-01.01
-          text: Every component of the toy’s software MUST be looked up in a public vulnerability database before the toy enters Distribution.
+          text: Every component of the toy’s software MUST be looked up in a public vulnerability database before the toy enters Distribution, and every vulnerability found MUST be recorded.
           applicability:
             - {digital-toys}
         - id: NP-VULN-01.02
-          text: The toy MUST NOT enter Distribution with a vulnerability listed in CISA’s Known Exploited Vulnerabilities catalog.
+          text: The toy MUST NOT enter Distribution with a known vulnerability, unless a VEX statement shows the toy is not affected by it.
           applicability:
             - digital-toys
       {guidelines}:

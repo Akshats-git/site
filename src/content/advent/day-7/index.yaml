@@ -66,17 +66,19 @@ story: |
 
   Pell reads it twice. “Passed? It has a vulnerability. I found it.”
 
-  “It has a vulnerability nobody is using,” Oda says. “We narrowed the gate yesterday. Known exploitable, that’s what the law asks for.”
+  “It has a vulnerability nobody is using,” Oda says. “It isn’t on CISA’s list of known exploited vulnerabilities. Why hold a bear back for a bug nobody’s exploiting?”
 
-  “The *gate*,” Pell says. “The policy still says to scan for known vulnerabilities. All of them.”
+  “Exploited isn’t exploitable,” Pell says. “That list is American, and it only has what’s already been used somewhere. And it’s not your scan’s call anyway. Yesterday we said every finding gets recorded, and the gate decides. If the bear’s screen never touches that code, write a VEX statement and the gate lets it through.”
 
-  {% include "two-logs-multiple-choice.yaml" %}
+  “Then your script fails every toy in the workshop,” Oda says, “and we spend December writing VEX statements.”
 
-  By the time the argument reaches the rest of the team, every elf has an opinion, and no two are the same. Amka holds up both printouts. “So which one do I show Santa?”
+  {% include "what-oda-lost-multiple-choice.yaml" %}
+
+  By the time the argument reaches the rest of the team, every elf has an opinion. Some want the scanner to filter out the noise, some want every finding on paper, and nobody can point at the line that settles it. Amka holds up both printouts. “So which one do I show Santa?”
 
   {% include "what-settles-it-multiple-select.yaml" %}
 
-  Neither, yet. The policy says to scan, and each of them wrote down what they think a scan means. The elves went from the CRA straight to a policy and skipped the layer in between, where someone writes down, once, exactly what gets checked.
+  Pell’s, for this bear: it’s the one that still shows the finding. But that only settles today. The policy says to scan, and each of them wrote down what they think a scan is for. The elves went from the CRA straight to a policy and skipped the layer in between, where someone writes down, once, exactly what gets checked.
 
   You suggest that tomorrow, before another script is written, the team sits down and writes their first Control Catalog.
 

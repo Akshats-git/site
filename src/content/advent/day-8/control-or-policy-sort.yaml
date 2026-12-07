@@ -4,7 +4,7 @@ type: sort
 prompt: The elves read out lines from their notes. Which belong in the Control Catalog, and which stay in the policy?
 bins:
   Control Catalog (Layer 2):
-    - No toy leaves carrying a vulnerability attackers are known to use
+    - No toy leaves carrying a known vulnerability that can be exploited in it
     - Every component of the toy’s software must be looked up in a public vulnerability database
     - A software bill of materials must be recorded for every toy
   Policy (Layer 3):

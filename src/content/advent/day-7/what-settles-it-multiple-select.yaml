@@ -3,12 +3,12 @@ question: What would stop the next two scripts from disagreeing about the same t
 options:
   - text: A stricter Gemara schema
     hint: The schema checks the shape of a log. It can’t know what the North Pole means by a scan.
-  - text: Controls whose assessment requirements say exactly what to check
+  - text: A requirement saying exactly what every scan must record
     answer: true
   - text: Running both scripts again
-    hint: Same steps, same bear, same answers. The disagreement is in what they check.
-  - text: Each log pointing at the requirement its script checks, not at the policy’s scan method
+    hint: Same steps, same bear, same answers. The disagreement is in what each script thinks a scan is for.
+  - text: A separate requirement for the gate, saying when a finding holds a toy back
     answer: true
   - text: Letting Sandabütz pick whichever script he likes
     hint: That settles today. The next elf who writes a script still has to guess what a scan means.
-correct: The policy says to scan; a control says what the scan checks, in requirements any script can be pointed at. That’s Layer 2, the layer the elves skipped on the way from the CRA to their policy.
+correct: The policy says to scan, and it has a gate, but it never says where one ends and the other begins. A control does, with one requirement for what every scan records, another for what holds a toy back, each with an id any script’s log can point at. That’s Layer 2, the layer the elves skipped on the way from the CRA to their policy.

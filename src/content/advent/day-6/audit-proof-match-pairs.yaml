@@ -4,10 +4,10 @@
 type: match-pairs
 prompt: On Christmas Eve, Santa will ask for proof. Match each claim to the Gemara log that will show it’s true. A log can take more than one claim.
 pairs:
-  - [Evaluation Log, The talking bear’s scan started and finished on December 9]
+  - [Evaluation Log, The talking bear’s scan started and finished on December 7]
   - [Evaluation Log, The scan of the fire truck found a known exploitable vulnerability]
   - [Enforcement Log, The fire truck was held at the Distribution desk until it was patched]
-  - [Enforcement Log, "A toy with a lesser finding was let through, to be fixed after Christmas"]
+  - [Enforcement Log, "A toy was let through, because a VEX statement showed its only vulnerability couldn’t affect it"]
   - [Audit Log, The Christmas Eve audit concluded that the policy was followed]
-correct: Every scan becomes an Evaluation Log entry with its result and its start and end times. Every hold or pass becomes an Enforcement Log entry, where a known exploitable vulnerability is enforced and the rest is tolerated until Christmas. The Audit Log holds the audit’s own conclusion.
+correct: Every scan becomes an Evaluation Log entry with its result and its start and end times. Every hold or pass becomes an Enforcement Log entry, where a toy with an exploitable vulnerability is held back, and one cleared by a VEX statement is let through. The Audit Log holds the audit’s own conclusion.
 hint: Not a pair. The scans go in one log, what the elves do about them goes in another, and the audit gets its own.

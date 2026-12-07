@@ -2,16 +2,16 @@
 type: multiple-select
 question: Gemara has six results for an assessment, and it requires a start time on the ones that actually ran. Which results need a start time?
 options:
-  - text: Not Run
+  - text: Not Run (the check was skipped)
     hint: A scan that never ran has no start time to record.
-  - text: Passed
+  - text: Passed (it ran, and the toy met the requirement)
     answer: true
-  - text: Failed
+  - text: Failed (it ran, and the toy didn’t)
     answer: true
-  - text: Needs Review
+  - text: Needs Review (it ran, and a person has to decide)
     answer: true
-  - text: Not Applicable
+  - text: Not Applicable (the check doesn’t apply to this toy)
     hint: Not Applicable means the check didn’t apply to this toy, so nothing ran.
-  - text: Unknown
-    hint: Unknown means nobody can say what happened, including when it started. Gemara doesn’t ask for a time it can’t have.
+  - text: Unknown (nobody can tell what happened)
+    hint: If nobody can tell whether the check ran, nobody can say when it started either. Gemara doesn’t ask for a time it can’t have, even if the script did start.
 correct: Passed, Failed and Needs Review all mean the check ran and formed an opinion, so Gemara wants to know when. On Christmas Eve, “when” is the first thing Santa asks.

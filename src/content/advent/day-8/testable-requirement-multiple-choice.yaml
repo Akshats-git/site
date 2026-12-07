@@ -7,6 +7,6 @@ options:
     hint: That’s about the elves, not the toy, and nobody can confirm it by looking at anything.
   - text: Use the best scanner available.
     hint: Best by whose measure? An evaluator couldn’t say whether a toy passed.
-  - text: Every component of the toy’s software MUST be looked up in a public vulnerability database before the toy enters Distribution.
+  - text: Every component of the toy’s software MUST be looked up in a public vulnerability database before the toy enters Distribution, and every vulnerability found MUST be recorded.
     answer: true
-correct: The Lexicon calls an assessment requirement “a tightly scoped, verifiable condition.” This one names what to check, where to look it up, and when, so Pell’s script and Oda’s would get the same answer.
+correct: The Lexicon calls an assessment requirement “a tightly scoped, verifiable condition.” This one names what to check, where to look, what to record, and when, so Pell’s script and Oda’s would have to log the same findings.

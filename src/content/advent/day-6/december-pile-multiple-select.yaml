@@ -7,7 +7,7 @@ options:
     answer: true
   - text: The fire truck was held back until its patch was in
     answer: true
-  - text: The talking bear was scanned on December 9, and the scan found nothing
+  - text: The talking bear’s scan on December 7 found one vulnerability
     answer: true
   - text: The policy covers toys with digital elements
     hint: Santa can read that in the policy. It’s the `scope`.
