@@ -1,5 +1,5 @@
-title: "December 7: What Good Looks Like"
-description: "Before the first scan can be logged, the elves write down what the scan is checking, as the North Pole’s first Control Catalog."
+title: "December 7: Two Scans, One Bear"
+description: "Two elves write scripts that log the same scan of the same toy, and get opposite answers."
 date: 2026-12-07
 draft: true
 authors: [revanite]
@@ -7,44 +7,77 @@ tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  Monday morning, the SD building already smells of solder. The scanner by the Distribution desk has been running since dawn, and a stack of printouts sits beside it.
+  Monday morning, the SD building already smells of solder. The scanner by the Distribution desk has been running since dawn, and two elves you haven’t met yet are hunched over one laptop.
 
-  Amka drops the first one on the desk in front of you. A talking bear, scanned at 6:12, nothing found. “Here’s your first log. Where does it go?”
+  Amka introduces them: Pell and Oda, the team’s two fastest scripters. Since the first log starts today, she split the job. Each wrote a small script that scans a toy and writes the result as a Gemara Evaluation Log, so the elves can keep building while the scans run.
 
-  You open a blank Evaluation Log on your tablet. The first thing it asks for is the control the scan was checking, and the requirement inside it.
+  Pell’s finished first. His script ran on the talking bear at 6:12.
 
-  Amka looks at the policy, then back at you. “The policy says to scan. Isn’t that the control?”
+  {% include "first-log-fill-in-the-blank.yaml" %}
 
-  It isn’t, and it’s the same mix-up the elves untangled on Saturday. The CRA is guidance: it says what a safe product looks like, for anyone, in words a lawyer reads. The policy says how the North Pole applies it, this December, with these elves. In between sits Layer 2, where someone writes down exactly what to check. The elves skipped that layer, so their log has nothing to point at.
+  Pell taps the `start` and `end` lines proudly. “Forty seconds. Santa can see exactly when every toy was checked.”
 
-  One of the quiet elves whispers to Amka, who passes it on. “Can’t we borrow someone else’s?”
+  You tell him that’s more than a nice touch. Gemara insists on it.
 
-  You could. The OSPS Baseline is a control catalog, but it checks open source projects, not toys that leave a workshop on a sleigh. The elves know what they check better than anyone else does. It will be faster to write it down.
+  {% include "start-time-multiple-select.yaml" %}
 
-  You start with what a control is.
+  Oda’s script ran on the same bear nine minutes later. She turns the laptop around.
 
-  {% include "objective-word-scramble.yaml" %}
+  ```yaml vet=#EvaluationLog
+  metadata:
+    id: oda-scan-talking-bear-2026-12-07
+    type: EvaluationLog
+    gemara-version: 1.0.0
+    description: Vulnerability scan of the talking bear before Distribution.
+    author:
+      id: oda-scan
+      name: Oda’s scan script
+      type: Software
+  target:
+    id: talking-bear
+    name: Talking Bear
+    type: Software
+    version: 3.2.0
+  result: Passed
+  evaluations:
+    - name: Vulnerability scan
+      result: Passed
+      message: No component has a known exploited vulnerability.
+      control:
+        reference-id: sd-toy-software-policy
+        entry-id: vulnerability-scan
+      assessment-logs:
+        - requirement:
+            reference-id: sd-toy-software-policy
+            entry-id: vulnerability-scan
+          description: Check the bear’s software for vulnerabilities that attackers are known to use.
+          result: Passed
+          message: None of the bear’s vulnerabilities are on the CISA Known Exploited Vulnerabilities list.
+          applicability:
+            - toys with digital elements
+          steps:
+            - Read the bear’s software bill of materials
+            - Look up every component in the OSV vulnerability database
+            - Keep only the vulnerabilities on the CISA Known Exploited Vulnerabilities list
+            - Fail if any are left
+          start: 2026-12-07T06:21:00Z
+          end: 2026-12-07T06:21:55Z
+  ```
 
-  Amka reads her notes from the last week aloud, and the elves argue over each line. Some lines describe a safe toy no matter who builds it. Others only make sense at the North Pole this December.
+  Pell reads it twice. “Passed? It has a vulnerability. I found it.”
 
-  {% include "control-or-policy-sort.yaml" %}
+  “It has a vulnerability nobody is using,” Oda says. “We narrowed the gate yesterday. Known exploitable, that’s what the law asks for.”
 
-  “So a control is just the policy without the dates?”
+  “The *gate*,” Pell says. “The policy still says to scan for known vulnerabilities. All of them.”
 
-  Not quite. A control also has to say how anyone would know it’s met, which the policy never did. Each control carries assessment requirements: conditions an evaluator can check and get the same answer as anyone else.
+  {% include "two-logs-multiple-choice.yaml" %}
 
-  {% include "testable-requirement-multiple-choice.yaml" %}
+  By the time the argument reaches the rest of the team, every elf has an opinion, and no two are the same. Amka holds up both printouts. “So which one do I show Santa?”
 
-  By mid-morning the printouts have reached the edge of the desk. You fill in the catalog with the elves leaning over your shoulder: one control for the scan and the gate, one for the inventory that Friday’s risk catalog said could never be rebuilt later. Each control points back at the CRA clause it answers.
+  {% include "what-settles-it-multiple-select.yaml" %}
 
-  The catalog also gets its own list of applicability groups. A requirement only names the situations where it applies, and those names have to be defined here.
+  Neither, yet. The policy says to scan, and each of them wrote down what they think a scan means. The elves went from the CRA straight to a policy and skipped the layer in between, where someone writes down, once, exactly what gets checked.
 
-  {% include "control-catalog-fill-in-the-blank.yaml" %}
+  You suggest that tomorrow, before another script is written, the team sits down and writes their first Control Catalog.
 
-  Then you wire the catalog into the policy, next to the risks, and add an assessment plan that names the one requirement the scanner checks.
-
-  {% include "policy-imports-controls-fill-in-the-blank.yaml" %}
-
-  Amka picks the bear’s printout back up. “Now does it go in the log?”
-
-  Now it has somewhere to go. Tomorrow morning, the bear’s scan becomes the first line of the North Pole’s Evaluation Log, checked against NP-VULN-01.01.
+  Oda and Pell look at each other. For the first time this morning, they agree.

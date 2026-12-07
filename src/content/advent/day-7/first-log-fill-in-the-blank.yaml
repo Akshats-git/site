@@ -1,0 +1,50 @@
+# Pell's log. Filled in, it passes `cue vet -d '#EvaluationLog'` against Gemara main (checked 2026-12-06, at
+# 69e5ebc) and the published v1.6.0. With no control catalog yet, control and requirement point at the policy's
+# evaluation method: Gemara only checks they are strings, which is the day's point.
+type: fill-in-the-blank
+layout: code
+text: |
+  metadata:
+    id: pell-scan-talking-bear-2026-12-07
+    type: {EvaluationLog}
+    gemara-version: 1.0.0
+    description: Vulnerability scan of the talking bear before Distribution.
+    author:
+      id: pell-scan
+      name: Pell’s scan script
+      type: {Software}
+  target:
+    id: talking-bear
+    name: Talking Bear
+    type: Software
+    version: 3.2.0
+  result: {Failed}
+  evaluations:
+    - name: Vulnerability scan
+      result: Failed
+      message: One component has a known vulnerability.
+      control:
+        reference-id: sd-toy-software-policy
+        entry-id: {vulnerability-scan}
+      {assessment-logs}:
+        - requirement:
+            reference-id: sd-toy-software-policy
+            entry-id: vulnerability-scan
+          description: Look up every component of the bear’s software in a vulnerability database.
+          result: Failed
+          message: The font library in the bear’s screen has a low-severity vulnerability.
+          applicability:
+            - toys with digital elements
+          steps:
+            - Read the bear’s software bill of materials
+            - Look up every component in the OSV vulnerability database
+            - Fail if any component has a known vulnerability
+          {start}: 2026-12-07T06:12:00Z
+          end: 2026-12-07T06:12:40Z
+decoys:
+  AuditLog: The audit comes on Christmas Eve, and it reads logs like this one. A single scan is an evaluation.
+  Human: Pell wrote the script, but the script wrote this log, and decided what it says. Its author is Software.
+  Passed: One of the bear’s components has a known vulnerability, and Pell’s script fails on any.
+  patch-before-distribution: That’s the policy’s gate, which holds a toy back. The scan is the policy’s evaluation method.
+correct: The North Pole’s first Evaluation Log. One toy, one scan, a result, and the minute it ran. With no controls yet, Pell pointed it at the closest thing he had, the policy’s own scan method.
+hint: Some words are in the wrong blanks. Who wrote this file, what kind of log is it, and what did a scan that found a vulnerability conclude?

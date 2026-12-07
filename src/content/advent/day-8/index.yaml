@@ -1,0 +1,46 @@
+title: "December 8: What Good Looks Like"
+description: "Two scripts disagreed about the same bear, so the elves write down what a scan checks, as the North Pole’s first Control Catalog."
+date: 2026-12-08
+draft: true
+authors: [revanite]
+tags: [gemara]
+image: /images/advent-of-gemara-og-v2.png
+
+story: |
+  Tuesday morning, Pell and Oda are both at the Distribution desk before you, each with a printout of yesterday’s logs and neither ready to give an inch.
+
+  You take the bear’s two logs and set them side by side. Both name the policy’s `vulnerability-scan` as their control. That’s the trouble. The policy says *to* scan; it never says what a scan checks. The CRA can’t settle it either: it’s guidance, written for anyone, in words a lawyer reads. In between sits Layer 2, where someone writes down exactly what to check, and the elves skipped it.
+
+  One of the quiet elves whispers to Amka, who passes it on. “Can’t we borrow someone else’s?”
+
+  You could. The OSPS Baseline is a control catalog, but it checks open source projects, not toys that leave a workshop on a sleigh. The elves know what they check better than anyone else does. It will be faster to write it down.
+
+  You start with what a control is.
+
+  {% include "objective-word-scramble.yaml" %}
+
+  Amka reads her notes from the last week aloud, and the elves argue over each line. Some lines describe a safe toy no matter who builds it. Others only make sense at the North Pole this December.
+
+  {% include "control-or-policy-sort.yaml" %}
+
+  “So a control is just the policy without the dates?”
+
+  Not quite. A control also has to say how anyone would know it’s met, which the policy never did. Each control carries assessment requirements: conditions an evaluator can check and get the same answer as anyone else.
+
+  {% include "testable-requirement-multiple-choice.yaml" %}
+
+  By mid-morning the printouts have reached the edge of the desk. You fill in the catalog with the elves leaning over your shoulder: one control for the scan and the gate, one for the inventory that Friday’s risk catalog said could never be rebuilt later. Each control points back at the CRA clause it answers.
+
+  The catalog also gets its own list of applicability groups. A requirement only names the situations where it applies, and those names have to be defined here.
+
+  {% include "control-catalog-fill-in-the-blank.yaml" %}
+
+  Then you wire the catalog into the policy, next to the risks, and add an assessment plan for the lookup, NP-VULN-01.01. (The KEV check gets its own plan once Oda’s script is pointed at it.)
+
+  {% include "policy-imports-controls-fill-in-the-blank.yaml" %}
+
+  Pell reads the two requirements under NP-VULN-01 and laughs. His script checks the first one, and Oda’s checks the second. They were both right, about different requirements.
+
+  Oda isn’t quite done. The CRA says known *exploitable*, and the CISA list only holds vulnerabilities already *exploited*. You agree it’s narrower than the law. It’s the test the elves can run by Christmas, and the catalog says so in plain words, where anyone checking their work can see it.
+
+  Tomorrow, each script points its log at the requirement it actually checks, and the bear gets one answer per requirement instead of two answers to the same question.

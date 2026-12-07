@@ -1,0 +1,14 @@
+type: multiple-select
+question: What would stop the next two scripts from disagreeing about the same toy?
+options:
+  - text: Controls whose assessment requirements say exactly what to check
+    answer: true
+  - text: Each log pointing at the requirement its script checks, not at the policy’s scan method
+    answer: true
+  - text: A stricter Gemara schema
+    hint: The schema checks the shape of a log. It can’t know what the North Pole means by a scan.
+  - text: Running both scripts again
+    hint: Same steps, same bear, same answers. The disagreement is in what they check.
+  - text: Letting Sandabütz pick whichever script he likes
+    hint: That settles today. The next elf who writes a script still has to guess what a scan means.
+correct: The policy says to scan; a control says what the scan checks, in requirements any script can be pointed at. That’s Layer 2, the layer the elves skipped on the way from the CRA to their policy.
