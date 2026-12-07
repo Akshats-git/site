@@ -13,5 +13,5 @@ options:
   - text: Not Applicable (the check doesn’t apply to this toy)
     hint: Not Applicable means the check didn’t apply to this toy, so nothing ran.
   - text: Unknown (nobody can tell what happened)
-    hint: If nobody can tell whether the check ran, nobody can say when it started either. Gemara doesn’t ask for a time it can’t have, even if the script did start.
+    hint: If nobody can tell whether the check ran, nobody can say when it started either. Gemara doesn’t ask for a time it can’t have, even if someone did start.
 correct: Passed, Failed and Needs Review all mean the check ran and formed an opinion, so Gemara wants to know when. On Christmas Eve, “when” is the first thing Santa asks.

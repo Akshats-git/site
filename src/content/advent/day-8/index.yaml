@@ -1,5 +1,5 @@
 title: "December 8: What Good Looks Like"
-description: "Two scripts disagreed about the same bear, so the elves write down what a scan checks, as the North Pole’s first Control Catalog."
+description: "Two elves disagreed about the same bear, so the team writes down what a scan checks, as the North Pole’s first Control Catalog."
 date: 2026-12-08
 draft: true
 authors: [revanite]
@@ -35,12 +35,12 @@ story: |
 
   {% include "control-catalog-fill-in-the-blank.yaml" %}
 
-  Then you wire the catalog into the policy, next to the risks, and add an assessment plan for the lookup, NP-VULN-01.01. The gate’s requirement, NP-VULN-01.02, is checked at the Distribution desk, by the enforcement method that’s already there.
+  Then you wire the catalog into the policy, next to the risks, and add an assessment plan for the lookup, NP-VULN-01.01. It’s done by hand for now, so the plan says so, and changes the day it’s automated. The gate’s requirement, NP-VULN-01.02, is checked at the Distribution desk, by the enforcement method that’s already there.
 
   {% include "policy-imports-controls-fill-in-the-blank.yaml" %}
 
-  Pell reads the two requirements under NP-VULN-01 and grins: his script checks the first one. Oda reads the second twice. Her KEV filter was doing the gate’s job, with a narrower list than the law’s. Under NP-VULN-01.02, the bear stays back until someone patches the font library, or writes a VEX statement showing the bear’s screen never uses the broken code.
+  Pell reads the two requirements under NP-VULN-01 and grins: his log checked the first one. Oda reads the second twice. Her KEV list was doing the gate’s job, with a narrower list than the law’s. Under NP-VULN-01.02, the bear stays back until someone patches the font library, or writes a VEX statement showing the bear’s screen never uses the broken code.
 
   She’s already opening the font library’s source.
 
-  Tomorrow, Pell’s script points its log at NP-VULN-01.01, and the bear’s font library gets its answer.
+  Tomorrow, Pell’s next log points at NP-VULN-01.01, and the bear’s font library gets its answer.

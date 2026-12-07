@@ -24,15 +24,15 @@ text: |
             - toys with digital elements
           steps:
             - Read the bear’s software bill of materials
-            - Look up every component in the OSV vulnerability database
-            - {Fail if any component has a known vulnerability}
+            - Look up every component on osv.dev
+            - {Mark the scan failed if any component has a known vulnerability}
           {recommendation}: Patch the font library, or write a {VEX} statement if the bear’s screen never uses the broken code.
-          start: 2026-12-07T06:21:00Z
-          end: 2026-12-07T06:21:55Z
+          start: 2026-12-07T07:05:00Z
+          end: 2026-12-07T07:31:00Z
 decoys:
   Passed: The bear has a known vulnerability, and this scan’s job is to say so. Whether that keeps the bear off the sleigh is the gate’s call.
   Needs Review: The scan did form an opinion, since a known vulnerability is there. The person deciding what to do about it works at the gate, not in this log.
-  Keep only the vulnerabilities on the CISA Known Exploited Vulnerabilities list: That step is what hid the finding. Deciding which findings matter is the gate’s job.
+  Cross off any vulnerability that isn’t on CISA’s Known Exploited Vulnerabilities list: That step is what hid the finding. Deciding which findings matter is the gate’s job.
   non-compliance: That field belongs to the policy, saying what happens to a toy that fails. A log suggests a next step in its own field.
 correct: Now Oda’s log says what Pell’s says, plus what to do about it. The scan records every finding, and the gate decides, either holding the bear until the font library is patched or letting it through on a VEX statement.
 hint: Some words are in the wrong blanks. The scan found a known vulnerability, so it didn’t pass, and the next step is a suggestion, not a rule from the policy.

@@ -10,7 +10,7 @@ bins:
   Policy (Layer 3):
     - Scanning starts on December 5 and ends on Christmas Eve
     - The SD team is responsible, and Sandabütz is accountable
-    - The scan is automated
+    - The scan is done by hand until it’s automated
     - A toy that fails stays off the sleigh until it’s patched
 correct: The catalog says what a safe toy looks like and how anyone could check it. The policy says how the North Pole applies that this December, who does the work, when, and what happens to a toy that fails.
 hint: The ones that went back were in the wrong pile. Would another workshop, with other elves and other dates, still need the line? Then it’s a control.

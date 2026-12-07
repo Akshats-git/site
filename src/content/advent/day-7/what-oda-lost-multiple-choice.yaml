@@ -1,14 +1,14 @@
-# Day 6 rule: every finding is recorded; the gate (with VEX) decides what to do about it. Oda's script made the
+# Day 6 rule: every finding is recorded; the gate (with VEX) decides what to do about it. Oda made the
 # gate's call inside the evaluation, so her log hides the finding.
 type: multiple-choice
 question: Oda’s log says Passed. What can nobody learn from it any more?
 options:
   - text: When the bear was scanned
-    hint: Her log has a start and an end, nine minutes after Pell’s.
+    hint: Her log has a start and an end, 7:05 to 7:31.
   - text: Which control the scan was checking
     hint: Both logs name the same one, the policy’s `vulnerability-scan`.
   - text: That the bear has a known vulnerability in its font library
     answer: true
-  - text: Which steps her script ran
-    hint: Her steps are all there. That’s how Pell spotted the KEV filter.
-correct: Her script decided the vulnerability didn’t matter, so it never reached the log. That was the gate’s call to make, with a VEX statement anyone can read later. An evaluation records everything it finds; enforcement decides what to do about it.
+  - text: Which steps she followed
+    hint: Her steps are all there. That’s how Pell spotted the KEV list.
+correct: She decided the vulnerability didn’t matter, so it never reached the log. That was the gate’s call to make, with a VEX statement anyone can read later. An evaluation records everything it finds; enforcement decides what to do about it.

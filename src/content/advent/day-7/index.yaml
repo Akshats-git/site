@@ -1,5 +1,5 @@
 title: "December 7: Two Scans, One Bear"
-description: "Two elves write scripts that log the same scan of the same toy, and get opposite answers."
+description: "Two elves check the same toy by hand, log it in Gemara, and get opposite answers."
 date: 2026-12-07
 draft: true
 authors: [revanite]
@@ -7,32 +7,34 @@ tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  Monday morning, the SD building already smells of solder. The scanner by the Distribution desk has been running since dawn, and two elves you haven’t met yet are hunched over one laptop.
+  Monday morning, the SD building is already busy. Two elves you haven’t met yet are hunched over one laptop at the Distribution desk, with a talking bear sitting between them.
 
-  Amka introduces them: Pell and Oda, the team’s two fastest scripters. Since the first log starts today, she split the job. Each wrote a small script that scans a toy and writes the result as a Gemara Evaluation Log, so the elves can keep building while the scans run.
+  Amka introduces them: Pell and Oda, who are running the first scans. Nothing is automated yet, on purpose. The elves want to do every check by hand and understand it before anyone automates it, which is the deal they made with Sandabütz on Saturday: start by hand, automate as you go. Each of them checks a toy and fills in a Gemara Evaluation Log, line by line.
 
-  Pell’s finished first. His script ran on the talking bear at 6:12.
+  The policy still says the scan is automated. Amka waves that off. “It will be. Nobody automates a check they’ve never done by hand.”
+
+  Pell finishes first. He started on the talking bear at 6:12, with its software bill of materials in one hand and a vulnerability database open on the laptop, and he fills in his log on your tablet as he goes.
 
   {% include "first-log-fill-in-the-blank.yaml" %}
 
-  Pell taps the `start` and `end` lines proudly. “Forty seconds. Santa can see exactly when every toy was checked.”
+  Pell taps the `start` and `end` lines proudly. “Twenty-eight minutes, one bear. Santa can see exactly when every toy was checked.”
 
   You tell him that’s more than a nice touch. Gemara insists on it.
 
   {% include "start-time-multiple-select.yaml" %}
 
-  Oda’s script ran on the same bear nine minutes later. She turns the laptop around.
+  Oda started on the same bear at 7:05, from scratch, without looking at Pell’s log. She turns the laptop around.
 
   ```yaml vet=#EvaluationLog
   metadata:
-    id: oda-scan-talking-bear-2026-12-07
+    id: oda-talking-bear-2026-12-07
     type: EvaluationLog
     gemara-version: 1.0.0
     description: Vulnerability scan of the talking bear before Distribution.
     author:
-      id: oda-scan
-      name: Oda’s scan script
-      type: Software
+      id: oda
+      name: Oda
+      type: Human
   target:
     id: talking-bear
     name: Talking Bear
@@ -60,8 +62,8 @@ story: |
             - Look up every component in the OSV vulnerability database
             - Keep only the vulnerabilities on the CISA Known Exploited Vulnerabilities list
             - Fail if any are left
-          start: 2026-12-07T06:21:00Z
-          end: 2026-12-07T06:21:55Z
+          start: 2026-12-07T07:05:00Z
+          end: 2026-12-07T07:31:00Z
   ```
 
   Pell reads it twice. “Passed? It has a vulnerability. I found it.”
@@ -70,11 +72,11 @@ story: |
 
   “Exploited isn’t exploitable,” Pell says. “That list is American, and it only has what’s already been used somewhere. And it’s not your scan’s call anyway. Yesterday we said every finding gets recorded, and the gate decides. If the bear’s screen never touches that code, write a VEX statement and the gate lets it through.”
 
-  “Then your script fails every toy in the workshop,” Oda says, “and we spend December writing VEX statements.”
+  “Then your way fails every toy in the workshop,” Oda says, “and we spend December writing VEX statements.”
 
   {% include "what-oda-lost-multiple-choice.yaml" %}
 
-  Oda folds her arms, then pulls her script back up. “Fine. Then what should mine have said?”
+  Oda folds her arms, then pulls her log back up. “Fine. Then what should mine have said?”
 
   You sit down next to her and rewrite the assessment together. There’s one more field she hasn’t used yet, for suggesting what to do next.
 
@@ -88,6 +90,6 @@ story: |
 
   Pell’s, for this bear: it’s the one that still shows the finding. But that only settles today. The policy says to scan, and each of them wrote down what they think a scan is for. The elves went from the CRA straight to a policy and skipped the layer in between, where someone writes down, once, exactly what gets checked.
 
-  You suggest that tomorrow, before another script is written, the team sits down and writes their first Control Catalog.
+  You suggest that tomorrow, before anyone scans another toy, the team sits down and writes their first Control Catalog.
 
   Oda and Pell look at each other. For the first time this morning, they agree.

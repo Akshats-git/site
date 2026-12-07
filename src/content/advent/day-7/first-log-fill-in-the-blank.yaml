@@ -5,14 +5,14 @@ type: fill-in-the-blank
 layout: code
 text: |
   metadata:
-    id: pell-scan-talking-bear-2026-12-07
+    id: pell-talking-bear-2026-12-07
     type: {EvaluationLog}
     gemara-version: 1.0.0
     description: Vulnerability scan of the talking bear before Distribution.
     author:
-      id: pell-scan
-      name: Pell’s scan script
-      type: {Software}
+      id: pell
+      name: Pell
+      type: {Human}
   target:
     id: talking-bear
     name: Talking Bear
@@ -37,14 +37,14 @@ text: |
             - toys with digital elements
           steps:
             - Read the bear’s software bill of materials
-            - Look up every component in the OSV vulnerability database
-            - Fail if any component has a known vulnerability
+            - Look up every component on osv.dev
+            - Mark the scan failed if any component has a known vulnerability
           {start}: 2026-12-07T06:12:00Z
-          end: 2026-12-07T06:12:40Z
+          end: 2026-12-07T06:40:00Z
 decoys:
   AuditLog: The audit comes on Christmas Eve, and it reads logs like this one. A single scan is an evaluation.
-  Human: Pell wrote the script, but the script wrote this log, and decided what it says. Its author is Software.
-  Passed: One of the bear’s components has a known vulnerability, and Pell’s script fails on any.
+  Software: Nothing is automated yet. Pell did the scan and wrote this log himself.
+  Passed: One of the bear’s components has a known vulnerability, and Pell fails the scan on any.
   patch-before-distribution: That’s the policy’s gate, which holds a toy back. The scan is the policy’s evaluation method.
-correct: The North Pole’s first Evaluation Log. One toy, one scan, a result, and the minute it ran. With no controls yet, Pell pointed it at the closest thing he had, the policy’s own scan method.
+correct: The North Pole’s first Evaluation Log. One toy, one scan, a result, and the minute it ran. Pell wrote every line himself. With no controls yet, he pointed it at the closest thing he had, the policy’s own scan method.
 hint: Some words are in the wrong blanks. Who wrote this file, what kind of log is it, and what did a scan that found a vulnerability conclude?

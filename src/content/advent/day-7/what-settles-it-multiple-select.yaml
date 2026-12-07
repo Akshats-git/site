@@ -1,14 +1,14 @@
 type: multiple-select
-question: What would stop the next two scripts from disagreeing about the same toy?
+question: What would stop the next two elves from disagreeing about the same toy?
 options:
   - text: A stricter Gemara schema
     hint: The schema checks the shape of a log. It can’t know what the North Pole means by a scan.
   - text: A requirement saying exactly what every scan must record
     answer: true
-  - text: Running both scripts again
-    hint: Same steps, same bear, same answers. The disagreement is in what each script thinks a scan is for.
+  - text: Doing both scans again
+    hint: Same steps, same bear, same answers. The disagreement is in what each elf thinks a scan is for.
   - text: A separate requirement for the gate, saying when a finding holds a toy back
     answer: true
-  - text: Letting Sandabütz pick whichever script he likes
-    hint: That settles today. The next elf who writes a script still has to guess what a scan means.
-correct: The policy says to scan, and it has a gate, but it never says where one ends and the other begins. A control does, with one requirement for what every scan records, another for what holds a toy back, each with an id any script’s log can point at. That’s Layer 2, the layer the elves skipped on the way from the CRA to their policy.
+  - text: Letting Sandabütz pick whichever log he likes
+    hint: That settles today. The next elf who does a scan still has to guess what a scan means.
+correct: The policy says to scan, and it has a gate, but it never says where one ends and the other begins. A control does, with one requirement for what every scan records, another for what holds a toy back, each with an id any elf’s log can point at, and any script’s, once the scans are automated. That’s Layer 2, the layer the elves skipped on the way from the CRA to their policy.

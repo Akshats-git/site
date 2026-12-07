@@ -29,12 +29,14 @@ text: |
         requirement-id: {NP-VULN-01.01}
         frequency: Every toy, before it enters Distribution
         evaluation-methods:
-          - id: vulnerability-scan
+          - id: manual-lookup
             type: Intent
-            mode: Automated
+            mode: {Manual}
             required: true
+            description: By hand, until the elves automate it.
     # ... the gate and non-compliance are unchanged ...
 decoys:
+  Automated: Not yet. The elves do the lookup by hand until they understand it, and the plan says how it’s really done today.
   guidance: The CRA and the maturity model are guidance. The elves’ controls are a catalog, like their risks.
   NP-VULN-01: That’s the whole control. An assessment plan says how one requirement gets checked, so it names the requirement.
 correct: The policy now pulls in the elves’ own controls, and says how the scan requirement gets checked. When a scan is logged, it will name NP-VULN-01.01, and anyone can trace it back to the control and to the CRA.
