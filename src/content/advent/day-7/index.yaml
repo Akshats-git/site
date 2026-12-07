@@ -1,0 +1,50 @@
+title: "December 7: What Good Looks Like"
+description: "Before the first scan can be logged, the elves write down what the scan is checking, as the North Pole’s first Control Catalog."
+date: 2026-12-07
+draft: true
+authors: [revanite]
+tags: [gemara]
+image: /images/advent-of-gemara-og-v2.png
+
+story: |
+  Monday morning, the SD building already smells of solder. The scanner by the Distribution desk has been running since dawn, and a stack of printouts sits beside it.
+
+  Amka drops the first one on the desk in front of you. A talking bear, scanned at 6:12, nothing found. “Here’s your first log. Where does it go?”
+
+  You open a blank Evaluation Log on your tablet. The first thing it asks for is the control the scan was checking, and the requirement inside it.
+
+  Amka looks at the policy, then back at you. “The policy says to scan. Isn’t that the control?”
+
+  It isn’t, and it’s the same mix-up the elves untangled on Saturday. The CRA is guidance: it says what a safe product looks like, for anyone, in words a lawyer reads. The policy says how the North Pole applies it, this December, with these elves. In between sits Layer 2, where someone writes down exactly what to check. The elves skipped that layer, so their log has nothing to point at.
+
+  One of the quiet elves whispers to Amka, who passes it on. “Can’t we borrow someone else’s?”
+
+  You could. The OSPS Baseline is a control catalog, but it checks open source projects, not toys that leave a workshop on a sleigh. The elves know what they check better than anyone else does. It will be faster to write it down.
+
+  You start with what a control is.
+
+  {% include "objective-word-scramble.yaml" %}
+
+  Amka reads her notes from the last week aloud, and the elves argue over each line. Some lines describe a safe toy no matter who builds it. Others only make sense at the North Pole this December.
+
+  {% include "control-or-policy-sort.yaml" %}
+
+  “So a control is just the policy without the dates?”
+
+  Not quite. A control also has to say how anyone would know it’s met, which the policy never did. Each control carries assessment requirements: conditions an evaluator can check and get the same answer as anyone else.
+
+  {% include "testable-requirement-multiple-choice.yaml" %}
+
+  By mid-morning the printouts have reached the edge of the desk. You fill in the catalog with the elves leaning over your shoulder: one control for the scan and the gate, one for the inventory that Friday’s risk catalog said could never be rebuilt later. Each control points back at the CRA clause it answers.
+
+  The catalog also gets its own list of applicability groups. A requirement only names the situations where it applies, and those names have to be defined here.
+
+  {% include "control-catalog-fill-in-the-blank.yaml" %}
+
+  Then you wire the catalog into the policy, next to the risks, and add an assessment plan that names the one requirement the scanner checks.
+
+  {% include "policy-imports-controls-fill-in-the-blank.yaml" %}
+
+  Amka picks the bear’s printout back up. “Now does it go in the log?”
+
+  Now it has somewhere to go. Tomorrow morning, the bear’s scan becomes the first line of the North Pole’s Evaluation Log, checked against NP-VULN-01.01.

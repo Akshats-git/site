@@ -1,0 +1,65 @@
+# Filled in, the YAML passes `cue vet -d '#ControlCatalog'` against Gemara main (checked 2026-12-06, at 69e5ebc)
+# and against the published v1.6.0. CRA citations: Annex I, Part I(2)(a) (no known exploitable vulnerabilities)
+# and Part II(1) (identify and document components, including a software bill of materials).
+type: fill-in-the-blank
+layout: code
+text: |
+  title: North Pole Control Catalog
+  metadata:
+    id: north-pole-controls
+    type: {ControlCatalog}
+    gemara-version: 1.0.0
+    description: What the SD team checks in every toy’s software, and how an evaluator can tell.
+    author:
+      id: sd-team
+      name: SD Team
+      type: Human
+    mapping-references:
+      - id: eu-cra
+        title: Cyber Resilience Act
+        version: Regulation (EU) 2024/2847
+    applicability-groups:
+      - id: digital-toys
+        title: Toys with Digital Elements
+        description: Any toy that carries software built or assembled at the North Pole.
+  groups:
+    - id: toy-software
+      title: Toy Software
+      description: Controls on the software inside a toy, checked before the toy leaves the workshop.
+  controls:
+    - id: NP-VULN-01
+      title: No known exploitable vulnerabilities at Distribution
+      {objective}: No toy leaves the workshop carrying a vulnerability that attackers are known to use.
+      group: toy-software
+      {assessment-requirements}:
+        - id: NP-VULN-01.01
+          text: The toy’s software MUST be scanned for known vulnerabilities before the toy enters Distribution.
+          applicability:
+            - {digital-toys}
+        - id: NP-VULN-01.02
+          text: The toy’s latest scan MUST show no known exploitable vulnerabilities when the toy enters Distribution.
+          applicability:
+            - digital-toys
+      {guidelines}:
+        - reference-id: eu-cra
+          entries:
+            - reference-id: Annex I, Part I(2)(a)
+    - id: NP-INV-01
+      title: Every toy’s software is recorded
+      objective: The North Pole can always say which software is inside any toy it delivered.
+      group: {toy-software}
+      assessment-requirements:
+        - id: NP-INV-01.01
+          text: A software bill of materials MUST be recorded for the toy before it enters Distribution.
+          applicability:
+            - digital-toys
+      guidelines:
+        - reference-id: eu-cra
+          entries:
+            - reference-id: Annex I, Part II(1)
+decoys:
+  Policy: A policy says how one organisation applies controls. This document holds the controls themselves, and it’s a different artifact type.
+  threats: The threats field points at a Layer 2 Threat Catalog. The CRA is Layer 1 guidance, so it goes in guidelines.
+  toys with digital elements: That’s the wording in the policy’s scope. Applicability here has to be one of the ids in the catalog’s own applicability groups.
+correct: You save the North Pole’s first Control Catalog. Two controls, each with an objective, requirements an evaluator can check, and the CRA clause it answers.
+hint: Some words are in the wrong blanks. Every group and applicability value has to be an id defined higher up, and the CRA is guidance, not a threat.

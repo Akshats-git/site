@@ -1,0 +1,41 @@
+# An excerpt: the policy imports the new Control Catalog and adds an assessment plan for NP-VULN-01.01, so
+# tomorrow's Evaluation Log has a requirement to point at. Merged into Day 6's full policy, it passes
+# `cue vet -d '#Policy'` against Gemara main (checked 2026-12-06, at 69e5ebc).
+type: fill-in-the-blank
+layout: code
+text: |
+  title: Policy for Toys with Software Built or Assembled at the North Pole
+  metadata:
+    id: sd-toy-software-policy
+    # ... type, gemara-version, description, author and date are unchanged ...
+    mapping-references:
+      # ... eu-cra, north-pole-risks and cncf-agmm are unchanged ...
+      - id: north-pole-controls
+        title: North Pole Control Catalog
+        version: 1.0.0
+  # ... contacts, stakeholders and scope are unchanged ...
+  imports:
+    guidance:
+      - reference-id: eu-cra
+      - reference-id: cncf-agmm
+    {catalogs}:
+      - reference-id: north-pole-risks
+      - reference-id: {north-pole-controls}
+  # ... implementation-plan and risks are unchanged ...
+  adherence:
+    # ... the vulnerability scan is unchanged ...
+    assessment-plans:
+      - id: scan-before-distribution
+        requirement-id: {NP-VULN-01.01}
+        frequency: Every toy, before it enters Distribution
+        evaluation-methods:
+          - id: vulnerability-scan
+            type: Intent
+            mode: Automated
+            required: true
+    # ... the gate and non-compliance are unchanged ...
+decoys:
+  guidance: The CRA and the maturity model are guidance. The elves’ controls are a catalog, like their risks.
+  NP-VULN-01: That’s the whole control. An assessment plan says how one requirement gets checked, so it names the requirement.
+correct: The policy now pulls in the elves’ own controls, and says how the scan requirement gets checked. When a scan is logged, it will name NP-VULN-01.01, and anyone can trace it back to the control and to the CRA.
+hint: Some words are in the wrong blanks. Controls come in a catalog, the id has to match a mapping reference, and a plan checks one requirement.

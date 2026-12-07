@@ -1,0 +1,16 @@
+# Layer 2 vs. Layer 3: the control says what good looks like and how to check it; the policy says who, when and
+# how strictly, for this organisation. Every Policy item below is already in the North Pole policy (Days 3–6).
+type: sort
+prompt: The elves read out lines from their notes. Which belong in the Control Catalog, and which stay in the policy?
+bins:
+  Control Catalog (Layer 2):
+    - No toy leaves carrying a vulnerability attackers are known to use
+    - The toy’s software must be scanned for known vulnerabilities before it enters Distribution
+    - A software bill of materials must be recorded for every toy
+  Policy (Layer 3):
+    - Scanning starts on December 5 and ends on Christmas Eve
+    - The SD team is responsible, and Sandabütz is accountable
+    - The scan is automated
+    - A toy that fails stays off the sleigh until it’s patched
+correct: The catalog says what a safe toy looks like and how anyone could check it. The policy says how the North Pole applies that this December, who does the work, when, and what happens to a toy that fails.
+hint: The ones that went back were in the wrong pile. Would another workshop, with other elves and other dates, still need the line? Then it’s a control.
