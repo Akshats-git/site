@@ -27,8 +27,8 @@ text: |
             - Look up every component on osv.dev
             - {Mark the scan failed if any component has a known vulnerability}
           {recommendation}: Patch the font library, or write a {VEX} statement if the bear’s screen never uses the broken code.
-          start: 2026-12-07T07:05:00Z
-          end: 2026-12-07T07:31:00Z
+          start: 2026-12-07T10:37:00Z
+          end: 2026-12-07T10:48:00Z
 decoys:
   Passed: The bear has a known vulnerability, and this scan’s job is to say so. Whether that keeps the bear off the sleigh is the gate’s call.
   Needs Review: The scan did form an opinion, since a known vulnerability is there. The person deciding what to do about it works at the gate, not in this log.

@@ -39,8 +39,8 @@ text: |
             - Read the bear’s software bill of materials
             - Look up every component on osv.dev
             - Mark the scan failed if any component has a known vulnerability
-          {start}: 2026-12-07T06:12:00Z
-          end: 2026-12-07T06:40:00Z
+          {start}: 2026-12-07T10:34:00Z
+          end: 2026-12-07T10:42:00Z
 decoys:
   AuditLog: The audit comes on Christmas Eve, and it reads logs like this one. A single scan is an evaluation.
   Software: Nothing is automated yet. Pell did the scan and wrote this log himself.

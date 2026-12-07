@@ -4,7 +4,7 @@ type: multiple-choice
 question: Oda’s log says Passed. What can nobody learn from it any more?
 options:
   - text: When the bear was scanned
-    hint: Her log has a start and an end, 7:05 to 7:31.
+    hint: Her log has a start and an end, 10:37 to 10:48.
   - text: Which control the scan was checking
     hint: Both logs name the same one, the policy’s `vulnerability-scan`.
   - text: That the bear has a known vulnerability in its font library

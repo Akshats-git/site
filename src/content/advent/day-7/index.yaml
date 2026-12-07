@@ -1,36 +1,50 @@
 title: "December 7: Two Scans, One Bear"
 description: "Two elves check the same toy by hand, log it in Gemara, and get opposite answers."
 date: 2026-12-07
-draft: true
 authors: [revanite]
 tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  Monday morning, the SD building is already busy. Two elves you haven’t met yet are hunched over one laptop at the Distribution desk, with a talking bear sitting between them.
+  Early on Monday, you take your tablet out to the porch with a mug of cocoa, under the same stars that have been up since you arrived. Yesterday’s promise was a log, so you read up on the one the elves will need first.
 
-  Amka introduces them: Pell and Oda, who are running the first scans. Nothing is automated yet, on purpose. The elves want to do every check by hand and understand it before anyone automates it, which is the deal they made with Sandabütz on Saturday: start by hand, automate as you go. Each of them checks a toy and fills in a Gemara Evaluation Log, line by line.
+  An Evaluation Log records the checks made on one target, like a toy. Each check is an *assessment*: the requirement it checks, the steps the evaluator followed, when it started and ended, and a result. Gemara allows six results:
 
-  The policy still says the scan is automated. Amka waves that off. “It will be. Nobody automates a check they’ve never done by hand.”
+  - `Passed`: the check ran, and the target met the requirement
+  - `Failed`: the check ran, and the target didn’t meet it
+  - `Needs Review`: the check ran, but a person has to decide
+  - `Not Run`: the check was skipped
+  - `Not Applicable`: the check doesn’t apply to this target
+  - `Unknown`: nobody can tell what happened
 
-  Pell finishes first. He started on the talking bear at 6:12, with its software bill of materials in one hand and a vulnerability database open on the laptop, and he fills in his log on your tablet as he goes.
+  Your cocoa goes cold before anyone comes to fetch you.
+
+  The elves are back to their normal routine on Monday. When they finally bring you down to the SD building, two members of the SD team are hunched over one laptop, with a talking bear sitting between them.
+
+  They don't even glance up at you when Amka introduces them: Pell and Oda, responsible for the first scans. 
+  
+  Nothing is automated yet, on purpose. The team wants to do every check by hand to understand it before anyone automates it. That's the deal they made with Sandabütz on Saturday: start by hand, automate later. Each of them checks one of the toy's dependencies for vulnerabilities, then fills in a Gemara Evaluation Log, line by line.
+
+  The policy still says the scan must be automated, but they aren't taking any risks by delegating it to a third party scanner right out of the gate.
+
+  Once the morning’s setup was done, Pell started on the talking bear at 10:34, with its software bill of materials printed out on the table in front of him. On his screen, he clicked through a vulnerability database, filling in his log on a piece of paper with narrow-ruled lines.
+
+  You look over his shoulder as he fills in the last of the blanks.
 
   {% include "first-log-fill-in-the-blank.yaml" %}
 
-  Pell taps the `start` and `end` lines proudly. “Twenty-eight minutes, one bear. Santa can see exactly when every toy was checked.”
-
-  You tell him that’s more than a nice touch. Gemara insists on it.
+  Pell taps the `start` and `end` lines proudly. "That took a long time, but now I know where all the info comes from and how to format it."
 
   {% include "start-time-multiple-select.yaml" %}
 
-  Oda started on the same bear at 7:05, from scratch, without looking at Pell’s log. She turns the laptop around.
+  Oda started on the same bear at 10:37, a few minutes after Pell, working from scratch without looking at Pell’s log. She turns the laptop around.
 
   ```yaml vet=#EvaluationLog
   metadata:
     id: oda-talking-bear-2026-12-07
     type: EvaluationLog
     gemara-version: 1.0.0
-    description: Vulnerability scan of the talking bear before Distribution.
+    description: Vulnerability scan of the talking bear before distribution.
     author:
       id: oda
       name: Oda
@@ -62,8 +76,8 @@ story: |
             - Look up every component in the OSV vulnerability database
             - Keep only the vulnerabilities on the CISA Known Exploited Vulnerabilities list
             - Fail if any are left
-          start: 2026-12-07T07:05:00Z
-          end: 2026-12-07T07:31:00Z
+          start: 2026-12-07T10:37:00Z
+          end: 2026-12-07T10:48:00Z
   ```
 
   Pell reads it twice. “Passed? It has a vulnerability. I found it.”
