@@ -8,7 +8,7 @@ options:
   - text: Use the best scanner available.
     hint: Best by whose measure? An evaluator couldn’t say whether a toy passed.
   - text: Every vulnerability found SHOULD be patched.
-    hint: An idiomatic assessment requirement will be a firm, mandatory requirement.
+    hint: SHOULD leaves room to skip it, so an evaluator can’t fail a toy for it.
   - text: Every vulnerability found MUST be recorded.
     answer: true
-correct: Gemara’s glossary calls an assessment requirement “a tightly scoped, verifiable condition.” This one names what to check, where to look, what to record, and when, so Pell and Oda would have to log the same findings.
+correct: Gemara’s glossary calls an assessment requirement “a tightly scoped, verifiable condition.” MUST makes it mandatory, and anyone can check whether a vulnerability was recorded.
