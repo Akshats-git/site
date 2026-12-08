@@ -57,9 +57,9 @@ story: |
 
   {% include "testable-requirement-multiple-choice.yaml" %}
 
-  By mid-morning you fill in the catalog with the elves leaning over your shoulder: one control for the scan and the gate, one for the inventory that Friday’s risk catalog said could never be rebuilt later. Each control points back at the CRA clause it answers.
+  After a few minutes you've filled in the catalog with the elves leaning over your shoulder: one control for the scan and the gate, one for the inventory that Friday’s risk catalog said could never be rebuilt later. Each control points back at the CRA clause it answers.
 
-  The catalog also gets its own list of applicability groups. A requirement only names the situations where it applies, and those names have to be defined here.
+  The catalog also gets its own list of applicability groups which can be referenced by granular assessment requirements to determine when each is mandated.
 
   {% include "control-catalog-fill-in-the-blank.yaml" %}
 
