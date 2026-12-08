@@ -1,0 +1,15 @@
+# Not good vs. bad: each side has a real property, so tone alone can't sort it. Pell's "why do it twice?" gets a fair answer.
+type: sort
+prompt: What's the difference between writing a control catalog and writing requirements directly into the scanner?
+bins:
+  In a Catalog First:
+    - Every requirement serves a stated objective
+    - The policy can say which requirements each check covers
+    - The policy can change when and where each check runs
+    - Scanners for different ecosystems point to identical requirements
+  Straight into the Scanner:
+    - The first scan can run today
+    - The rule is whatever the code does
+    - Each scanner sets its own pass mark
+correct: Pell is right that it’s faster to start in the scanner, but every new scanner would have to agree with the others by hand. Starting with controls, they all check the same requirements.
+hint: The items that went back were in the wrong pile.

@@ -1,0 +1,12 @@
+type: multiple-select
+question: Which of the following items have the elves already completed?
+options:
+  - text: Wrote or Selected _Guidance_
+    answer: true
+  - text: Wrote or Selected _Controls_
+    hint: The elves are making up requirements as they evaluate.
+  - text: Wrote organizational _Policy_
+    answer: true
+  - text: Created _Evaluation_ processes based on organizational _Policy_
+    answer: true
+correct: The elves skipped writing controls, the requirements their policy can point to.

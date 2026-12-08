@@ -7,35 +7,63 @@ tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  Tuesday morning, Pell and Oda are both at the Distribution desk before you, each with a printout of yesterday’s logs and neither ready to give an inch.
+  Tuesday morning you go through your routine once more. Breakfast, hot cocoa, a Milky Way, study.
 
-  You take the bear’s two logs and set them side by side. Both name the policy’s `vulnerability-scan` as their control. That’s the trouble. The policy says *to* scan, and it has a gate, but it never says what a scan must record, or where the scan ends and the gate begins. The CRA can’t settle it either: it’s guidance, written for anyone, in words a lawyer reads. In between sits Layer 2, where someone writes down exactly what to check, and the elves skipped it.
+  Yesterday the elves stalled while working on evaluations. Like many evaluators before them, Pell and Oda read the regulation differently, and got different results.
 
-  One of the quiet elves whispers to Amka, who passes it on. “Can’t we borrow someone else’s?”
+  Gemara doesn't yet say how to settle two evaluations that disagree.
 
-  You could. The OSPS Baseline is a control catalog, but it checks open source projects, not toys that leave a workshop on a sleigh. The elves know what they check better than anyone else does. It will be faster to write it down.
+  So you go back to the Gemara Logical Model, to see where an evaluation's answers are supposed to come from.
 
-  You start with what a control is.
+  One thing stands out: every evaluation rests on the layers beneath it, whether anyone wrote them down or not.
+
+  The organization's instructions for how an evaluation runs are its "policy."
+
+  The requirements that decide what passes and fails are its "controls."
+
+  The knowledge those requirements come from is "guidance."
+
+  The real problem is simpler than settling disagreements: Pell and Oda each made up their own definition of acceptable.
+
+  Before you can finish your thought, Amka comes to walk you down to the SD building.
+
+  Inside, you learn that nobody has logged a scan since yesterday. It's your job to help unblock them now.
+
+  {% include "whats-done-multiple-select.yaml" %}
+
+  "So we just need to agree on what the evaluations look like?" Pell asks.
+
+  "How is that any different than what we're doing right now?" Oda asks.
+
+  "She's right," Pell says. At the next table over, Amka turns her head in surprise as he continues. "Whatever we agree on, we'll end up writing again into the scanner, whether we build it or buy it. Why do it twice?"
+
+  {% include "why-write-control-catalog-sort.yaml" %}
+
+  “Because then we can decide the requirements up front,” Amka says, “and if we have scanners for multiple ecosystems, they all get the same rules.”
+
+  The others nod, deferring to Amka.
+
+  You start by reminding the group of what a control is.
 
   {% include "objective-word-scramble.yaml" %}
 
-  Amka reads her notes from the last week aloud, and the elves argue over each line. Some lines describe a safe toy no matter who builds it. Others only make sense at the North Pole this December.
+  Then Amka reads her notes from the last week aloud, and the elves debate each line.
+
+  “Sounds like a control is just the policy without the dates?” Pell asks.
+
+  {% include "policy-without-dates-true-false.yaml" %}
 
   {% include "control-or-policy-sort.yaml" %}
 
-  “So a control is just the policy without the dates?”
-
-  Not quite. A control also has to say how anyone would know it’s met, which the policy never did. Each control carries assessment requirements: conditions an evaluator can check and get the same answer as anyone else.
-
   {% include "testable-requirement-multiple-choice.yaml" %}
 
-  By mid-morning the printouts have reached the edge of the desk. You fill in the catalog with the elves leaning over your shoulder: one control for the scan and the gate, one for the inventory that Friday’s risk catalog said could never be rebuilt later. Each control points back at the CRA clause it answers.
+  By mid-morning you fill in the catalog with the elves leaning over your shoulder: one control for the scan and the gate, one for the inventory that Friday’s risk catalog said could never be rebuilt later. Each control points back at the CRA clause it answers.
 
   The catalog also gets its own list of applicability groups. A requirement only names the situations where it applies, and those names have to be defined here.
 
   {% include "control-catalog-fill-in-the-blank.yaml" %}
 
-  Then you wire the catalog into the policy, next to the risks, and add an assessment plan for the lookup, NP-VULN-01.01. It’s done by hand for now, so the plan says so, and changes the day it’s automated. The gate’s requirement, NP-VULN-01.02, is checked at the Distribution desk, by the enforcement method that’s already there.
+  Then you wire the catalog into the policy, next to the risks, and add an assessment plan for the vulnerability lookup, NP-VULN-01.01. It’s done by hand for now, so the plan says so, and changes the day it’s automated. The gate’s requirement, NP-VULN-01.02, is checked at the Distribution desk, as it already is.
 
   {% include "policy-imports-controls-fill-in-the-blank.yaml" %}
 

@@ -1,0 +1,6 @@
+# Carries the teaching that used to follow Pell's question in the story: a control adds assessment requirements.
+type: true-false
+statement: A control is just the policy without the dates.
+answer: false
+correct: Right, there's more to it. A control also says how anyone would know it's met, which the policy never did. Each control carries assessment requirements, conditions any evaluator can check and get the same answer as everyone else.
+hint: Pell and Oda both followed the policy and still disagreed. What would a control need to say that the policy never did?
