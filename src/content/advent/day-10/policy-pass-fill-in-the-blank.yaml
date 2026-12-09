@@ -1,0 +1,67 @@
+# An excerpt: the policy's final pass. It swaps the maturity model for Day 9's Guidance Catalog, imports Day 9's
+# Control Catalog, fixes the scan method to Manual to match Day 8's assessment plan, narrows the gate to CISA's
+# Known Exploited Vulnerabilities (KEV) list and accepts the other known vulnerabilities in writing. Merged into
+# the full policy from Days 3-8, it passes `cue vet -d '#Policy'` against Gemara main (checked 2026-12-09, at
+# a3b20c7). The Day 9 catalog ids (north-pole-guidance, sd-process-controls) must match Day 9's files.
+type: fill-in-the-blank
+layout: code
+text: |
+  title: Policy for Toys with Software Built or Assembled at the North Pole
+  metadata:
+    id: sd-toy-software-policy
+    # ... type, gemara-version, description and author are unchanged ...
+    date: 2026-12-10T00:00:00Z
+    mapping-references:
+      # ... eu-cra, north-pole-risks and north-pole-controls are unchanged; cncf-agmm is gone ...
+      - id: north-pole-guidance
+        title: North Pole Guidance for December
+        version: 1.0.0
+      - id: sd-process-controls
+        title: SD Process Control Catalog
+        version: 1.0.0
+  # ... contacts, stakeholders and scope are unchanged ...
+  imports:
+    guidance:
+      - reference-id: eu-cra
+      - reference-id: {north-pole-guidance}
+    catalogs:
+      - reference-id: north-pole-risks
+      - reference-id: north-pole-controls
+      - reference-id: {sd-process-controls}
+  implementation-plan:
+    # ... the notification process and evaluation timeline are unchanged ...
+    enforcement-timeline:
+      start: 2026-12-05T00:00:00Z
+      end: 2026-12-25T00:00:00Z
+      notes: Hold back any toy with a vulnerability on the KEV list until it’s fixed. Ends with the last delivery on Christmas Eve, since nothing enters Distribution after that.
+  risks:
+    # ... the three mitigated risks are unchanged ...
+    {accepted}:
+      - id: unlisted-vulnerabilities
+        target-id: {santa-confidence}
+        risk:
+          reference-id: north-pole-risks
+          entry-id: santa-cancels
+        justification: A known vulnerability that isn’t on the KEV list doesn’t hold a toy back. It’s still recorded with the toy, so it can be patched later. No public list says which vulnerabilities can be exploited, so the gate blocks the ones known to be exploited, and the rest are accepted here, in writing.
+  adherence:
+    evaluation-methods:
+      - id: vulnerability-scan
+        type: Intent
+        mode: {Manual}
+        required: true
+        description: Look up every component of the toy’s software in a public vulnerability database before the toy enters Distribution.
+    # ... the assessment plan is unchanged ...
+    enforcement-methods:
+      - id: patch-before-distribution
+        type: Gate
+        mode: Manual
+        required: true
+        description: Before the toy goes out, patch every vulnerability in it that is on CISA’s {Known Exploited Vulnerabilities} list, unless an upstream VEX statement shows the toy isn’t affected.
+    # ... non-compliance is unchanged ...
+decoys:
+  cncf-agmm: The maturity model was the elves’ guidance until yesterday. The Guidance Catalog they scoped for the next 16 days replaces it.
+  Automated: The assessment plan from Day 8 says the lookup is done by hand. The method and the plan have to tell the same story.
+  mitigated: The gate doesn’t stop these vulnerabilities, so the policy can’t claim it mitigates them. It accepts them, and says why.
+  Known Exploitable Vulnerabilities: No such list exists. CISA’s list is of vulnerabilities known to be exploited, which is narrower than what the CRA asks for.
+correct: The Guidance Catalog, the Control Catalogs and the Policy now lock in together. The scan says how it’s really done, the gate checks a list that exists, and the vulnerabilities it lets through are accepted in writing, where Santa can read why.
+hint: Some words are in the wrong blanks. Imports use ids from the mapping references, the scan method has to match the assessment plan, and a risk the gate doesn’t stop is accepted, not mitigated.

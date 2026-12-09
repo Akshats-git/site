@@ -1,0 +1,30 @@
+title: "December 10: Build or Buy"
+description: ""
+date: 2026-12-10
+draft: false
+authors: [revanite]
+tags: [gemara]
+image: /images/advent-of-gemara-og-v2.png
+
+story: |
+  [PROSE: Thursday morning, the reader's routine. A line on where Day 9 left things: the elves now have a Guidance Catalog, a Capability Catalog, a Threat Catalog and a process Control Catalog.]
+
+  [PROSE: Amka walks the reader to the SD building. The elves gather to finalize the policy, so the Guidance Catalog, the Control Catalogs and the Policy lock in together. Amka might point out that the policy still names the maturity model as its guidance.]
+
+  [PROSE: Someone (Pell?) reads the adherence section aloud and catches the mismatch: the vulnerability scan's evaluation method still says Automated, but Day 8's assessment plan says the lookup is done by hand.]
+
+  [PROSE: The gate. Oda points out that no public list says which vulnerabilities can be exploited in a toy, but CISA's Known Exploited Vulnerabilities list says which ones have been exploited. The elves agree the gate blocks what is on KEV, and every other known vulnerability gets a written risk acceptance. A callback works here: on Day 6 her KEV list was quietly narrower than the law; now it is the gate on purpose, with the gap written down.]
+
+  {% include "policy-pass-fill-in-the-blank.yaml" %}
+
+  [PROSE: The elves name the gap honestly. The CRA's "known exploitable" is broader than "known exploited", and nobody publishes a list of exploitable vulnerabilities. Someone might list what they can do: EPSS scores, reachability analysis, public exploit code, upstream VEX. Each narrows the gap, and none closes it.]
+
+  {% include "known-exploited-true-false.yaml" %}
+
+  [PROSE: With the policy locked, the elves turn to tools: what runs the scans, what stops a toy, and where the records live. They decide which to build and which to buy.]
+
+  {% include "build-or-buy-sort.yaml" %}
+
+  [PROSE: The framing, one light mention: the scanners and the CI gate are off the shelf. The record store is the real choice. For a private, searchable store built around Gemara, the elves can build it themselves or buy it from Revanite. Present it as an honest option, not a pitch; the elves don't have to decide today.]
+
+  [PROSE: The day winds down. The talking bear is still waiting on a patch or a VEX statement; leave it unresolved.]
