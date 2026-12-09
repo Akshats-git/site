@@ -226,6 +226,28 @@
     border-style: solid;
     font-weight: 600;
   }
+  /* The code layout's word picker: a popover placed by script under (or over) the tapped blank. */
+  .advent-picker {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    max-width: min(24rem, calc(100vw - 1rem));
+    padding: 0.5rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.15);
+  }
+  .advent-blank[aria-expanded='true'] {
+    border-style: solid;
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+  .advent-picker:popover-open {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
   .advent-bin {
     min-height: 7rem;
     padding: 0.75rem;

@@ -23,18 +23,28 @@ const glue = (parts: Part[]) =>
   });
 ---
 
-<p class="text-sm text-[var(--color-muted)]">Drag a word into a blank or between blanks, or tap a word and then tap a blank. Tap a filled blank to put its word back.</p>
+{
+  code ? (
+    <p class="text-sm text-[var(--color-muted)]">Tap a blank to choose its word from the words not yet used. Tap a filled blank to change or remove its word.</p>
+  ) : (
+    <p class="text-sm text-[var(--color-muted)]">Drag a word into a blank or between blanks, or tap a word and then tap a blank. Tap a filled blank to put its word back.</p>
+  )
+}
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Word bank</p>
 <div data-bank class="mt-2 flex min-h-10 flex-wrap gap-2" data-decoys={JSON.stringify(decoys)}>
-  {words.map((word, i) => <button type="button" draggable="true" data-tile={i} aria-pressed="false" class="advent-tile">{word}</button>)}
+  {words.map((word, i) => <button type="button" draggable={code ? undefined : 'true'} data-tile={i} aria-pressed="false" class="advent-tile">{word}</button>)}
 </div>
 {
   code ? (
-    <div class="prose mt-5 max-w-none">
-      {code.map((part) =>
-        typeof part === 'object' ? <BlankButton answer={part.answer} group={part.group} n={part.n} /> : <Fragment set:html={part} />,
-      )}
-    </div>
+    <>
+      <div class="prose mt-5 max-w-none">
+        {code.map((part) =>
+          typeof part === 'object' ? <BlankButton answer={part.answer} group={part.group} n={part.n} /> : <Fragment set:html={part} />,
+        )}
+      </div>
+      {/* The word bank opened beside a tapped blank: dragging while the code block scrolls is clumsy (REV-1460). */}
+      <div data-picker popover role="dialog" class="advent-picker"></div>
+    </>
   ) : table ? (
     <table class="mt-5 w-full border-collapse text-left text-base">
       <tbody>
@@ -94,12 +104,13 @@ const glue = (parts: Part[]) =>
   // Putting a word in a filled blank sends the old word back to the bank.
   const fillIn = (form: HTMLFormElement, blank: HTMLButtonElement, from: HTMLButtonElement) => {
     emptyIn(form, blank);
+    const picker = !!form.querySelector('[data-picker]');
     from.hidden = true;
     from.setAttribute('aria-pressed', 'false');
     blank.dataset.from = from.dataset.tile;
-    blank.draggable = true;
+    blank.draggable = !picker;
     blank.textContent = from.textContent;
-    blank.setAttribute('aria-label', `Blank ${blanksOf(form).indexOf(blank) + 1}: ${from.textContent}. Tap to remove.`);
+    blank.setAttribute('aria-label', `Blank ${blanksOf(form).indexOf(blank) + 1}: ${from.textContent}. Tap to ${picker ? 'change' : 'remove'}.`);
   };
 
   for (const form of document.querySelectorAll<HTMLFormElement>('form[data-type="fill-in-the-blank"]')) {
@@ -137,11 +148,58 @@ const glue = (parts: Part[]) =>
       event.preventDefault();
       if (dragBlank) empty(dragBlank);
     });
+    // Code layout: a tapped blank opens the picker, holding the unused words (and Remove, if filled).
+    const picker = form.querySelector<HTMLElement>('[data-picker]');
+    let target: HTMLButtonElement | null = null;
+    const place = () => {
+      const r = target!.getBoundingClientRect();
+      const below = r.bottom + 4 + picker!.offsetHeight <= innerHeight;
+      picker!.style.top = `${below ? r.bottom + 4 : Math.max(8, r.top - 4 - picker!.offsetHeight)}px`;
+      picker!.style.left = `${Math.max(8, Math.min(r.left, innerWidth - picker!.offsetWidth - 8))}px`;
+    };
+    const option = (label: string, pick: string) => {
+      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: label, className: 'advent-tile' });
+      button.dataset.pick = pick;
+      return button;
+    };
+    const openPicker = (blank: HTMLButtonElement) => {
+      target = blank;
+      const unused = [...form.querySelectorAll<HTMLButtonElement>('[data-tile]')].filter((t) => !t.hidden);
+      picker!.replaceChildren(
+        ...unused.map((t) => option(t.textContent!, t.dataset.tile!)),
+        ...(blank.dataset.from ? [option('Remove', '')] : []),
+      );
+      picker!.setAttribute('aria-label', `Words for blank ${blanks.indexOf(blank) + 1}`);
+      blank.setAttribute('aria-expanded', 'true');
+      picker!.showPopover();
+      place();
+      picker!.querySelector('button')?.focus();
+    };
+    if (picker) {
+      picker.addEventListener('click', (event) => {
+        const pick = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-pick]')?.dataset.pick;
+        if (pick === undefined) return;
+        if (pick) fill(target!, tile(pick));
+        else empty(target!);
+        picker.hidePopover();
+        target!.focus();
+      });
+      // Escape or a pick hands focus back to the blank; a tap elsewhere keeps it where it went.
+      picker.addEventListener('beforetoggle', (event) => {
+        if ((event as ToggleEvent).newState !== 'closed') return;
+        target!.setAttribute('aria-expanded', 'false');
+        if (picker.contains(document.activeElement)) target!.focus();
+      });
+      addEventListener('scroll', () => picker.matches(':popover-open') && place(), { capture: true, passive: true });
+      addEventListener('resize', () => picker.matches(':popover-open') && place());
+      blanks.forEach((blank) => (blank.setAttribute('aria-haspopup', 'dialog'), blank.setAttribute('aria-expanded', 'false')));
+    }
     for (const blank of blanks) {
       blank.addEventListener('click', () => {
         const from = picked();
         unpick();
         if (from) fill(blank, from);
+        else if (picker) openPicker(blank);
         else empty(blank);
       });
       blank.addEventListener('dragover', (event) => {
