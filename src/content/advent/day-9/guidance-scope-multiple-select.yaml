@@ -31,5 +31,5 @@ options:
   - text: Keep records machine-readable
     hint: Once the scan is automated, tools will read these records, not elves.
   - text: Write records to an open specification
-    hint: Auditors and tools can read records in an open format without asking the elves what each field means.
+    hint: Some tools enable auditors and tools to read records automagically without asking the elves what each field means.
 correct: Everything that came out is about judging upstream projects, who maintains them and how they work. It’s worth doing, but it’s slow research, one project at a time. Everything that stays, the elves can do themselves, for every toy, starting today.

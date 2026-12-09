@@ -8,33 +8,66 @@ image: /images/advent-of-gemara-og-v2.png
 
 story: |
 
-  On your second Wednesday at the North Pole, you're starting to get stir crazy. 
-
-  [PROSE: Lily, the shortest elf, who walked you home on Day 2, comes to fetch you for the SD building. You haven't seen her since.]
+  On your second Wednesday at the North Pole, you're starting to get stir crazy. Lily, the shortest elf, approaches you by the fire in the lodge.
 
   {% include "walk-choice.yaml" %}
 
   {% if walk-choice %}
-  [PROSE: the walk, two or three paragraphs, mostly dialogue. Lily is less senior and doesn't know why the no-exploring rule exists, so she agrees. You stay on the surface and enter no buildings.]
+  In spite of the bone-chilling cold and biting wind, you'd like a change of scenery after 9 days in the same building. You ask Lily whether you could be permitted to take a walk outside.
 
-  [PROSE: the sleigh bells from Days 2 and 3 turn out to be a repair bay: an elf hammers a sleigh and its bells jingle. About two sentences.]
+  "Oh, um..." Lily squints her left eye and looks up at the ceiling without lifting her chin, in an exaggerated sign of thought.
+  
+  Then she seems to come to a decision, "The rule is that you can't explore. So I'll walk with you and you won't be breaking any rules. Easy peasy!"
 
-  [PROSE: Lily's stargazing spot. You get a rare spoken line, asking what the second shift is. Lily explains who they are, that they rest in the Otherworld when they're not here, and that the shifts swap after Christmas. She might say something like "They're us, sort of, the other half of the year."]
+  She grins and turns on her heel to walk toward the exit.
 
-  [PROSE, optional: from the edge of the ice you see holes like the one the sleigh vanished into on Day 4. Seen, not explained.]
+  You pull the fur-lined hood of your coat over your ears and follow the elf outside.
 
-  [PROSE: no fallout. Nobody learns Lily took you out.]
-  {% else %}
-  [PROSE: one line. Lily escorts you to the SD building.]
+  As you walk along the snow-covered ice, you hear the rhythmic sleigh bells jingling again. It's just like the sound you heard on your first morning here.
+
+  The sound grows louder as you walk between two tall cabin-like structures. You round a corner, and finally see the source of the sound: an elf is hammering on the side of a badly damaged sleigh. Gouges in the ice give the appearance that it was dragged here after a crash.
+
+  "The Reindeer do a lot of practicing all year round, but never as much as the first two weeks of December. Sometimes there are crashes from the younger reindeer as they learn their limits. We fix them outside if towing them inside would damage a tunnel."
+
+  Lily leads you further toward the edge of the town. A small fenced-in area looks like it could be home to small creatures, if any were able to survive the cold.
+
+  Lily opens a small crate, then pulls out a large tarp. She splays it out on the ground, then lays down. Her large fluffy jacket swallows most of her face as she looks up at the stars.
+
+  As you lay down to join her, she says "Sometimes I bring a blanket out here to watch the stars while the second shift takes over on the weekned. I won't get a chance to see the stars for a full year after Christmas, when my team goes to Second Shift."
+
+  Without moving, her tone gets softer. Somehow weaker and more timid than her tiny voice already was.
+
+  "Please help us figure this out. I know Santa's scared for his life, and we can't criticize him for that. But my shift missed Christmas once before, and the entire following year was painful. It's like being in bed with a stomach ache and a migrane every day for twelve months. And in December you still have to get up and work six hours each a day on the weekends."
+
+  {% include "shift-choice.yaml" %}
+
+  {% if shift-choice %}
+  You ask Lily why so much is on the line just from this one regulation.
+
+  "It's not just this one regulation," she sighs. "And I don't know all of the details about Santa. But for elves, we need to be interacting with humans regularly. We don't drain their energy like they think, though. We just have to be have some sort of interaction to reinforce our flow of energy from the Otherworld into our physical bodies. That's why so many elves used to be tricksters. Without that interaction, our physical elements start deteriorating. So we joined Santa because he figured out that the deep magicks count planning gifts to humans as a form of interaction."
   {% endif %}
 
-  [PROSE: back at the SD building, Amka welcomes you.]
+  Lily quickly gets to her feet, and gestures for you to move off the tarp. The stargazing is over, and she leads you back to the SD building.
 
-  [PROSE: the elves realize yesterday's Control Catalog was hard to write because there was no well-rounded guidance behind it, only the CRA. They want a Guidance Catalog scoped to the 16 days left before Christmas. It replaces the CNCF Automated Governance Maturity Model as their guidance reference, which is too heavy for now. Someone reads out the proposed list.]
+  {% else %}
+  Lily escorts you to the SD building.
+  {% endif %}
+
+  Inside, the team is huddled around a printer that seems to be wheeled in from elsewhere.
+
+  Amka explains that the elves had a realization after you left yesterday.
+  
+  "I suppose you deserve some credit for trying to steer us this way earlier. The Control Catalog was hard to write because there was no well-rounded guidance behind it, only the CRA."
+  
+  The team now wants a Guidance Catalog scoped to the 16 days left before Christmas. It replaces the CNCF Automated Governance Maturity Model as their guidance reference, which is too heavy for now.
+
+  Before it's printed, they show you the list. You spot five items that aren't required until after Christmas.
 
   {% include "guidance-scope-multiple-select.yaml" %}
 
-  [PROSE: the elves lock in what's left. A short line introducing the saved catalog below.]
+  The elves lock in what's left, then send it to the printer.
+
+  Bubbling with excitement, they gently set the decorative letterhead on a table where everyone can see it.
 
   <aside class="elf-note">
 
@@ -63,7 +96,7 @@ story: |
   </aside>
 
   <details>
-  <summary>The saved Guidance Catalog (YAML)</summary>
+  <summary>The saved Guidance Catalog in Gemara YAML format:</summary>
 
   ```yaml vet=#GuidanceCatalog
   title: North Pole Guidance for December
@@ -128,15 +161,17 @@ story: |
 
   </details>
 
-  [PROSE: before writing controls, the elves list what the SD team actually does. These are services they provide, not software features. Scanning is left out, because the scanner the policy names brings its own built-in Control Catalog.]
+  "Now that we've done that," Amka leads the team in their next steps, "We need to figure out which specific actions are outside the scope of our evaluation tools. The things that our team does for the workshops."
+
+  Under your advice, the team capture these elements into a Capability catalog.
 
   {% include "capability-catalog-fill-in-the-blank.yaml" %}
 
-  [PROSE: someone asks how each of these services could go wrong. Threats here are failure modes, not attacks: each service has one way it breaks and one side effect of having it.]
+  Pell whispers in her ear. "Yes, the tutorials say to do a threat catalog after that. The biggest thing I can think of is that we don't want to waste time and energy anywhere."
 
   {% include "capability-threats-match-pairs.yaml" %}
 
-  [PROSE: one threat belongs to all three services: process time takes elves away from toys, so compliance drains their Otherworld energy. The elves write the Threat Catalog.]
+  You help the team craft the threat catalog next.
 
   {% include "threat-catalog-fill-in-the-blank.yaml" %}
 
@@ -148,8 +183,6 @@ story: |
 
   {% include "control-catalog-fill-in-the-blank.yaml" %}
 
-  {% if walk-choice %}
-  [PROSE: the ending for readers who took the walk.]
-  {% else %}
-  [PROSE: the ending for readers who didn't.]
-  {% endif %}
+  "Let's finish the Control catalog tomorrow," Amka says. "We have a deadline to hit today for Workshop 17."
+
+  With that, Lily quietly escorts you back to the lodge.
