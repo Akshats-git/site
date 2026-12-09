@@ -18,7 +18,6 @@ const hidden = (await getHiddenDays()).filter((g) => g.data.series === intro.id)
 // Day 1 falls on the intro's `start:` date.
 const dateOf = (n: number) => new Date(intro.data.start!.valueOf() + (n - 1) * 86_400_000);
 const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
-const longDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
 const open = released.length;
 // A finished day's door shows the Gemara mascot (see Story.astro for when a day counts as finished).
 const mascot = await getImage({ src: gemara, height: 240, format: 'webp' });
@@ -36,7 +35,7 @@ const mascot = await getImage({ src: gemara, height: 240, format: 'webp' });
       const soon = hidden.find((g) => g.data.day === i + 1);
       return page ? (
         <li data-open data-id={page.id}>
-          <a href={href(page)} aria-current={page.id === current ? 'page' : undefined} aria-label={`${longDate(date)}: ${page.data.title}`} title={page.data.title}>
+          <a href={href(page)} aria-current={page.id === current ? 'page' : undefined} aria-label={page.data.title} title={page.data.title}>
             <span>{month(date)}</span> {date.getUTCDate()}
           </a>
         </li>
