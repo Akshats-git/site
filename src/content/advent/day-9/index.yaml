@@ -9,14 +9,116 @@ image: /images/advent-of-gemara-og-v2.png
 story: |
 
   On your second Wednesday at the North Pole, you're starting to get stir crazy. 
+
+  [PROSE: Lily, the shortest elf, who walked you home on Day 2, comes to fetch you for the SD building. You haven't seen her since.]
+
   {% include "walk-choice.yaml" %}
 
   {% if walk-choice %}
-  <!-- The walk: shown only to readers who picked Yes. -->
+  [PROSE: the walk, two or three paragraphs, mostly dialogue. Lily is less senior and doesn't know why the no-exploring rule exists, so she agrees. You stay on the surface and enter no buildings.]
+
+  [PROSE: the sleigh bells from Days 2 and 3 turn out to be a repair bay: an elf hammers a sleigh and its bells jingle. About two sentences.]
+
+  [PROSE: Lily's stargazing spot. You get a rare spoken line, asking what the second shift is. Lily explains who they are, that they rest in the Otherworld when they're not here, and that the shifts swap after Christmas. She might say something like "They're us, sort of, the other half of the year."]
+
+  [PROSE, optional: from the edge of the ice you see holes like the one the sleigh vanished into on Day 4. Seen, not explained.]
+
+  [PROSE: no fallout. Nobody learns Lily took you out.]
+  {% else %}
+  [PROSE: one line. Lily escorts you to the SD building.]
   {% endif %}
 
+  [PROSE: back at the SD building, Amka welcomes you.]
+
+  [PROSE: the elves realize yesterday's Control Catalog was hard to write because there was no well-rounded guidance behind it, only the CRA. They want a Guidance Catalog scoped to the 16 days left before Christmas. It replaces the CNCF Automated Governance Maturity Model as their guidance reference, which is too heavy for now. Someone reads out the proposed list.]
+
+  {% include "guidance-scope-multiple-select.yaml" %}
+
+  [PROSE: the elves lock in what's left. A short line introducing the saved catalog below.]
+
+  ```yaml vet=#GuidanceCatalog
+  title: North Pole Guidance for December
+  metadata:
+    id: north-pole-guidance
+    type: GuidanceCatalog
+    gemara-version: 1.0.0
+    description: What the SD team holds itself to for the sixteen days before Christmas.
+    author:
+      id: sd-team
+      name: SD Team
+      type: Human
+  type: Best Practice
+  groups:
+    - id: scanning
+      title: Scanning
+      description: What every component is checked for.
+    - id: process
+      title: Process
+      description: How the checks are run and decided.
+    - id: records
+      title: Records
+      description: What is kept, and how.
+  guidelines:
+    - id: NPG-01
+      title: Malware scan
+      objective: Every component is scanned for malware before it goes into a toy.
+      group: scanning
+    - id: NPG-02
+      title: Public vulnerability database
+      objective: Every component is checked against a public vulnerability database.
+      group: scanning
+    - id: NPG-03
+      title: Written and shared policy
+      objective: The rules for vetting components are written down and shared with everyone who follows them.
+      group: process
+    - id: NPG-04
+      title: Repeatable checks
+      objective: Every check runs the same way every time, whoever runs it.
+      group: process
+    - id: NPG-05
+      title: Decisions with their basis
+      objective: Every decision to adopt or reject a component is recorded with its basis.
+      group: process
+    - id: NPG-06
+      title: Every outcome recorded
+      objective: The outcome of every check is recorded.
+      group: records
+    - id: NPG-07
+      title: Searchable records
+      objective: Records are kept in a store that can be searched.
+      group: records
+    - id: NPG-08
+      title: Machine-readable records
+      objective: Records can be read by tools as well as elves.
+      group: records
+    - id: NPG-09
+      title: Open record format
+      objective: Records follow an open specification.
+      group: records
+  ```
+
+  [PROSE: before writing controls, the elves list what the SD team actually does. These are services they provide, not software features. Scanning is left out, because the scanner the policy names brings its own built-in Control Catalog.]
+
+  {% include "capability-catalog-fill-in-the-blank.yaml" %}
+
+  [PROSE: someone asks how each of these services could go wrong. Threats here are failure modes, not attacks: each service has one way it breaks and one side effect of having it.]
+
+  {% include "capability-threats-match-pairs.yaml" %}
+
+  [PROSE: one threat belongs to all three services: process time takes elves away from toys, so compliance drains their Otherworld energy. The elves write the Threat Catalog.]
+
+  {% include "threat-catalog-fill-in-the-blank.yaml" %}
+
+  [PROSE: now each threat needs a control. Oda, who worried on Day 7 about spending December writing VEX statements, might push for "no custom VEX statements": upstream VEX is used automatically when found, otherwise the finding counts as a failure.]
+
+  {% include "threat-controls-match-pairs.yaml" %}
+
+  [PROSE: the elves write the process controls, only for what the scanner's built-in controls don't cover.]
+
+  {% include "control-catalog-fill-in-the-blank.yaml" %}
+
   {% if walk-choice %}
-  <!-- ProseB: the ending for readers who took the walk. -->
+  [PROSE: the ending for readers who took the walk.]
   {% else %}
-  <!-- ProseA: the ending for readers who didn't. -->
+  [PROSE: the ending for readers who didn't.]
   {% endif %}

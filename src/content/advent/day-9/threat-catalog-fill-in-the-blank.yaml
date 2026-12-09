@@ -1,0 +1,70 @@
+# An excerpt: the full catalog adds NP-THR-03 (finding response), NP-THR-05 and NP-THR-06 (record keeping) in
+# the same shape. In full, it passes `cue vet -d '#ThreatCatalog'` against Gemara main (checked 2026-12-09, at
+# a3b20c7) and against the published v1.6.0. Threats are failure modes, not attacks: no actors.
+type: fill-in-the-blank
+layout: code
+text: |
+  title: Supply Chain Security Process Threats
+  metadata:
+    id: sd-threats
+    type: {ThreatCatalog}
+    gemara-version: 1.0.0
+    description: How the SD team's services could break, and the harm they could do even when they work.
+    author:
+      id: sd-team
+      name: SD Team
+      type: Human
+    mapping-references:
+      - id: sd-capabilities
+        title: Supply Chain Security Processes
+        version: 1.0.0
+  groups:
+    - id: breakdowns
+      title: Breakdowns
+      description: The service stops doing its job.
+    - id: side-effects
+      title: Side Effects
+      description: The service does its job, and causes harm by doing it.
+  threats:
+    - id: NP-THR-01
+      title: Unvetted component
+      description: A component gets into a toy without being vetted.
+      group: {breakdowns}
+      capabilities:
+        - reference-id: sd-capabilities
+          entries:
+            - reference-id: dependency-intake
+    - id: NP-THR-02
+      title: Intake bottleneck
+      description: Intake becomes a bottleneck, so elves route around it.
+      group: {side-effects}
+      capabilities:
+        - reference-id: sd-capabilities
+          entries:
+            - reference-id: dependency-intake
+    # ... NP-THR-03, Untriaged findings, a breakdown of finding-response ...
+    - id: NP-THR-04
+      title: Rubber-stamp VEX
+      description: Custom VEX statements become rubber stamps that wave findings through.
+      group: side-effects
+      {capabilities}:
+        - reference-id: {sd-capabilities}
+          entries:
+            - reference-id: finding-response
+    # ... NP-THR-05, Lost evidence, and NP-THR-06, Exposed secrets, both of record-keeping ...
+    - id: NP-THR-07
+      title: Drained energy
+      description: Process time takes elves away from toys, so compliance drains their Otherworld energy.
+      group: side-effects
+      capabilities:
+        - reference-id: sd-capabilities
+          entries:
+            - reference-id: {dependency-intake|all}
+            - reference-id: {finding-response|all}
+            - reference-id: {record-keeping|all}
+decoys:
+  actors: Actors are for threats someone carries out. These are failure modes, and nobody has to be attacking for them to happen.
+  vulnerability-scanning: Scanning isn’t in the Capability Catalog, because the scanner brings its own controls. Every entry has to be one of its capability ids.
+  attacks: A group here sorts how a service causes harm. A component slipping through intake is a breakdown, and nobody attacked anything.
+correct: Every threat names the capability it comes from, and the groups say whether the service broke or did harm by working. Drained energy names all three, because every hour on process is an hour away from toys.
+hint: Some words are in the wrong blanks. Does the service stop doing its job, or cause harm by doing it? And every entry has to point at a capability that exists.
