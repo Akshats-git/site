@@ -60,10 +60,10 @@ check 2026-12-06T04:59Z on 19 advent-of-gemara-day-1 advent-of-gemara-day-2 adve
 check 2026-12-06T05:00Z on 18 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 -- advent-of-gemara-day-7
 check 2026-12-07T04:59Z on 18 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 -- advent-of-gemara-day-7
 check 2026-12-07T05:00Z on 17 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 advent-of-gemara-day-7
-# Days 8-24 are not written yet, so they stay locked; update these counts as days are added.
-check 2026-12-24T05:00Z on 17 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 advent-of-gemara-day-7
-check 2026-12-25T05:00Z on 17 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 advent-of-gemara-day-7
-check 2027-01-02T04:59Z on 17 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 advent-of-gemara-day-7
-check 2027-01-02T05:00Z off 17 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 advent-of-gemara-day-7
+# Days 11-24 are not written yet, so they stay locked; update these counts as days are added.
+check 2026-12-24T05:00Z on 14 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 advent-of-gemara-day-7 advent-of-gemara-day-8 advent-of-gemara-day-9 advent-of-gemara-day-10
+check 2026-12-25T05:00Z on 14 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 advent-of-gemara-day-7 advent-of-gemara-day-8 advent-of-gemara-day-9 advent-of-gemara-day-10
+check 2027-01-02T04:59Z on 14 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 advent-of-gemara-day-7 advent-of-gemara-day-8 advent-of-gemara-day-9 advent-of-gemara-day-10
+check 2027-01-02T05:00Z off 14 advent-of-gemara-day-1 advent-of-gemara-day-2 advent-of-gemara-day-3 advent-of-gemara-day-4 advent-of-gemara-day-5 advent-of-gemara-day-6 advent-of-gemara-day-7 advent-of-gemara-day-8 advent-of-gemara-day-9 advent-of-gemara-day-10
 
 exit $fail

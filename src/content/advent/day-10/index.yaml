@@ -11,6 +11,8 @@ story: |
 
   [PROSE: Amka walks the reader to the SD building. The elves gather to finalize the policy, so the Guidance Catalog, the Control Catalogs and the Policy lock in together. Amka might point out that the policy still names the maturity model as its guidance.]
 
+  {% include "control-catalog-fill-in-the-blank.yaml" %}
+
   [PROSE: Someone (Pell?) reads the adherence section aloud and catches the mismatch: the vulnerability scan's evaluation method still says Automated, but Day 8's assessment plan says the lookup is done by hand.]
 
   [PROSE: The gate. Oda points out that no public list says which vulnerabilities can be exploited in a toy, but CISA's Known Exploited Vulnerabilities list says which ones have been exploited. The elves agree the gate blocks what is on KEV, and every other known vulnerability gets a written risk acceptance. A callback works here: on Day 6 her KEV list was quietly narrower than the law; now it is the gate on purpose, with the gap written down.]
