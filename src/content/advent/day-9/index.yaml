@@ -17,7 +17,7 @@ story: |
 
   "Oh, um..." Lily squints her left eye and looks up at the ceiling without lifting her chin, in an exaggerated sign of thought.
   
-  Then she seems to come to a decision, "The rule is that you can't explore. So I'll walk with you and you won't be breaking any rules. Easy peasy!"
+  Then she seems to come to a decision. "The rule is that you can't explore. So I'll walk with you and you won't be breaking any rules. Easy peasy!"
 
   She grins and turns on her heel to walk toward the exit.
 
@@ -31,29 +31,29 @@ story: |
 
   Lily leads you further toward the edge of the town. A small fenced-in area looks like it could be home to small creatures, if any were able to survive the cold.
 
-  Lily opens a small crate, then pulls out a large tarp. She splays it out on the ground, then lays down. Her large fluffy jacket swallows most of her face as she looks up at the stars.
+  Lily opens a small crate, then pulls out a large tarp. She splays it out on the ground, then lies down. Her large fluffy jacket swallows most of her face as she looks up at the stars.
 
-  As you lay down to join her, she says "Sometimes I bring a blanket out here to watch the stars while the second shift takes over on the weekned. I won't get a chance to see the stars for a full year after Christmas, when my team goes to Second Shift."
+  As you lie down to join her, she says, "Sometimes I bring a tarp out here to watch the stars while the second shift takes over on the weekend. I won't get a chance to see the stars for a full year after Christmas, when my team goes to second shift."
 
   Without moving, her tone gets softer. Somehow weaker and more timid than her tiny voice already was.
 
-  "Please help us figure this out. I know Santa's scared for his life, and we can't criticize him for that. But my shift missed Christmas once before, and the entire following year was painful. It's like being in bed with a stomach ache and a migrane every day for twelve months. And in December you still have to get up and work six hours each a day on the weekends."
+  "Please help us figure this out. I know Santa's scared for his life, and we can't criticize him for that. But my shift missed Christmas once before, and the entire following year was painful. It's like being in bed with a stomach ache and a migraine every day for twelve months. And in December you still have to get up and work six hours a day on the weekends."
 
   {% include "shift-choice.yaml" %}
 
   {% if shift-choice %}
   You ask Lily why so much is on the line just from this one regulation.
 
-  "It's not just this one regulation," she sighs. "And I don't know all of the details about Santa. But for elves, we need to be interacting with humans regularly. We don't drain their energy like they think, though. We just have to be have some sort of interaction to reinforce our flow of energy from the Otherworld into our physical bodies. That's why so many elves used to be tricksters. Without that interaction, our physical elements start deteriorating. So we joined Santa because he figured out that the deep magicks count planning gifts to humans as a form of interaction."
+  "It's not just this one regulation," she sighs. "And I don't know all of the details about Santa. But for elves, we need to be interacting with humans regularly. We don't drain their energy like they think, though. We just have to have some sort of interaction to reinforce our flow of energy from the Otherworld into our physical bodies. That's why so many elves used to be tricksters. Without that interaction, our physical elements start deteriorating. So we joined Santa because he figured out that the deep magicks count planning gifts to humans as a form of interaction."
   {% endif %}
 
-  Lily quickly gets to her feet, and gestures for you to move off the tarp. The stargazing is over, and she leads you back to the SD building.
+  Lily quickly gets to her feet and gestures for you to move off the tarp. The stargazing is over, and she leads you back to the SD building.
 
   {% else %}
   Lily escorts you to the SD building.
   {% endif %}
 
-  Inside, the team is huddled around a printer that seems to be wheeled in from elsewhere.
+  Inside, the team is huddled around a printer that seems to have been wheeled in from elsewhere.
 
   Amka explains that the elves had a realization after you left yesterday.
   
@@ -161,28 +161,34 @@ story: |
 
   </details>
 
-  "Now that we've done that," Amka leads the team in their next steps, "We need to figure out which specific actions are outside the scope of our evaluation tools. The things that our team does for the workshops."
+  "Now that we've done that," Amka says, leading the team on, "we need to figure out which specific actions are outside the scope of our evaluation tools. The things that our team does for the workshops."
 
-  Under your advice, the team capture these elements into a Capability catalog.
+  On your advice, the team captures these elements into a Capability Catalog.
 
   {% include "capability-catalog-fill-in-the-blank.yaml" %}
 
-  Pell whispers in her ear. "Yes, the tutorials say to do a threat catalog after that. The biggest thing I can think of is that we don't want to waste time and energy anywhere."
+  Pell whispers in her ear. "Yes, the tutorials say to do a Threat Catalog after that. The biggest thing I can think of is that we don't want to waste time and energy anywhere."
 
   {% include "capability-threats-match-pairs.yaml" %}
 
-  You help the team craft the threat catalog next.
+  You help the team craft the Threat Catalog next.
 
   {% include "threat-catalog-fill-in-the-blank.yaml" %}
 
-  [PROSE: now each threat needs a control. Oda, who worried on Day 7 about spending December writing VEX statements, might push for "no custom VEX statements": upstream VEX is used automatically when found, otherwise the finding counts as a failure.]
+  Seven threats now sit on the table, and each one needs a control to answer it.
+
+  Oda has been quiet all morning. She reads down the list, stops at the rubber-stamp VEX threat, and taps it twice.
+
+  "This one's mine," she says. "No custom VEX statements. If the upstream project published one, we apply it automatically. If not, the finding fails. Nobody here gets to wave anything through."
+
+  Pell raises an eyebrow. "That's stricter than anything I asked for yesterday."
+
+  "It's also less work," Oda says. "I'm not spending December writing a thousand VEX statements."
+
+  Pell opens his mouth, closes it again, then nods.
 
   {% include "threat-controls-match-pairs.yaml" %}
 
-  [PROSE: the elves write the process controls, only for what the scanner's built-in controls don't cover.]
-
-  {% include "control-catalog-fill-in-the-blank.yaml" %}
-
-  "Let's finish the Control catalog tomorrow," Amka says. "We have a deadline to hit today for Workshop 17."
+  "Let's finish the Control Catalog tomorrow," Amka says. "We have a deadline to hit today for Workshop 17."
 
   With that, Lily quietly escorts you back to the lodge.
