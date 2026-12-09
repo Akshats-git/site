@@ -593,6 +593,13 @@
 .advent-doors li[data-open] a:hover {
   background: color-mix(in oklab, var(--advent-gold) 12%, transparent);
 }
+/* A day the reader has finished: the Gemara mascot shows through the open door. */
+.advent-doors li[data-open][data-done] {
+  background:
+    linear-gradient(color-mix(in oklab, var(--advent-gold) 14%, var(--color-bg) 45%)),
+    var(--done-image) center bottom / contain no-repeat,
+    var(--color-bg);
+}
 /* On a day page, that day's own door. */
 .advent-doors li:has(a[aria-current]) {
   outline: 2px solid var(--advent-red);

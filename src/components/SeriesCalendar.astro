@@ -2,7 +2,9 @@
 // The series calendar: one door per day. A released day's door opens onto its guide; a locked door
 // shows only its date, so nothing about that day is in the built page until it releases. Shown on the
 // series page and at the end of each day page, where `current` marks that day's door.
+import { getImage } from 'astro:assets';
 import { getAllGuides, getHiddenDays, href, type Guide } from '../lib/content';
+import gemara from '../assets/images/partners/gemara.png';
 
 interface Props {
   intro: Guide;
@@ -18,11 +20,14 @@ const dateOf = (n: number) => new Date(intro.data.start!.valueOf() + (n - 1) * 8
 const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
 const longDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' });
 const open = released.length;
+// A finished day's door shows the Gemara mascot (see Story.astro for when a day counts as finished).
+const mascot = await getImage({ src: gemara, height: 240, format: 'webp' });
 ---
 
 <ol
   class="advent-doors"
   aria-label={`The ${intro.data.days} days, ${open ? `${open} open` : 'all locked'}`}
+  style={`--done-image: url(${mascot.src})`}
 >
   {
     Array.from({ length: intro.data.days! }, (_, i) => {
@@ -30,13 +35,13 @@ const open = released.length;
       const page = released.find((g) => g.data.day === i + 1);
       const soon = hidden.find((g) => g.data.day === i + 1);
       return page ? (
-        <li data-open>
+        <li data-open data-id={page.id}>
           <a href={href(page)} aria-current={page.id === current ? 'page' : undefined} aria-label={`${longDate(date)}: ${page.data.title}`} title={page.data.title}>
             <span>{month(date)}</span> {date.getUTCDate()}
           </a>
         </li>
       ) : (
-        <li data-locked data-preview={soon && href(soon)}>
+        <li data-locked data-preview={soon && href(soon)} data-id={soon?.id}>
           <span>{month(date)}</span> {date.getUTCDate()}
         </li>
       );
@@ -46,6 +51,16 @@ const open = released.length;
 
 <script>
   import { previewOn } from '../lib/preview';
+
+  // Doors of days the reader has finished (Story.astro keeps the marker).
+  for (const door of document.querySelectorAll<HTMLElement>('.advent-doors li[data-id]')) {
+    try {
+      if (!localStorage.getItem(`advent-of-gemara:${door.dataset.id}:done`)) continue;
+      door.dataset.done = '';
+      const a = door.querySelector('a[aria-label]');
+      a?.setAttribute('aria-label', `${a.getAttribute('aria-label')} (finished)`);
+    } catch {}
+  }
 
   // In preview mode, a written but unreleased day's door links to its hidden page.
   if (previewOn()) {

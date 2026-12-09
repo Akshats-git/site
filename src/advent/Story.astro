@@ -103,6 +103,12 @@ const rendererFor = (type: string) => {
         step.hidden = !open || !taken;
         if (taken && step instanceof HTMLFormElement && !solved.has(step.dataset.challenge!)) open = false;
       }
+      // Nothing left unsolved on the reader's path: the calendar shows this day's door as done.
+      try {
+        if (open) localStorage.setItem(`${key}:done`, '1');
+        else localStorage.removeItem(`${key}:done`);
+      } catch {}
+      document.querySelectorAll<HTMLElement>(`.advent-doors li[data-id="${story.dataset.adventStory}"]`).forEach((d) => d.toggleAttribute('data-done', open));
     };
     const show = (form: HTMLFormElement, which: string) =>
       form.querySelectorAll<HTMLElement>('[data-correct], [data-hint]').forEach((el) => (el.hidden = !el.matches(which)));
@@ -149,6 +155,7 @@ const rendererFor = (type: string) => {
     story.querySelector('[data-reset]')?.addEventListener('click', () => {
       try {
         localStorage.removeItem(key);
+        localStorage.removeItem(`${key}:done`);
       } catch {}
       location.reload();
     });
