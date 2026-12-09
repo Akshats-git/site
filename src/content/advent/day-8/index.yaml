@@ -63,7 +63,9 @@ story: |
 
   {% include "control-catalog-fill-in-the-blank.yaml" %}
 
-  Then you wire the catalog into the policy, next to the risks, and add an assessment plan for the vulnerability lookup, NP-VULN-01.01. It’s done by hand for now, so the plan says so, and changes the day it’s automated. The gate’s requirement, NP-VULN-01.02, is checked at the Distribution desk, as it already is.
+  Then you wire the catalog into the policy, next to the risks, and add an assessment plan for the vulnerability lookup, NP-VULN-01.01.
+  
+  It’s done by hand for now, so the plan says so, and changes the day it’s automated. The gate’s requirement, NP-VULN-01.02, is checked at the Distribution desk, as it already is.
 
   {% include "policy-imports-controls-fill-in-the-blank.yaml" %}
 
