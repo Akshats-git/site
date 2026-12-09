@@ -61,4 +61,16 @@ story: |
 
   {% include "desk-sort.yaml" %}
 
+  The elves offer to show you the archive where finished logs are kept.
+
+  {% include "archive-choice.yaml" %}
+
+  {% if archive-choice %}
+  Rows of shelves stretch into the dark, each log filed under the policy it was checked against.
+  {% endif %}
+
+  {% if archive-choice %}
+  That's the trail, and now you know where it ends. Tomorrow we follow it back to the guidance it all started from.
+  {% else %}
   That's the trail. Tomorrow we follow it back to the guidance it all started from.
+  {% endif %}

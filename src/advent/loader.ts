@@ -1,7 +1,9 @@
 // Advent of Gemara days: each directory src/content/advent/<name>/ becomes the guide
 // advent-of-gemara-<name> (day-N directories are day N of the series). index.yaml holds the guide's
 // frontmatter fields and a `story:` Markdown block; a line `{% include "file.yaml" %}` in the story
-// places the challenge in that file. Any mistake fails the build, naming the file.
+// places the challenge in that file. Lines `{% if <id> %}`, `{% else %}` and `{% endif %}` around prose show it
+// only when the reader answered Yes (or, after else, No) to the choice <id>, included above. Any mistake
+// fails the build, naming the file.
 import { readdir, readFile } from 'node:fs/promises';
 import type { Loader, LoaderContext } from 'astro/loaders';
 import { parse } from 'yaml';
@@ -9,6 +11,7 @@ import { challengeTypes, type Markdown } from './challenges';
 
 const ROOT = 'src/content/advent';
 const INCLUDE = /^\{% include "([^"/]+\.yaml)" %\}$/;
+const BRANCH = /^\{% (?:if ([\w-]+)|(else)|endif) %\}$/;
 const DAY_MS = 86_400_000;
 // Wrong answers before a challenge's Skip button appears; a challenge file may set `skip-after:`
 // (0: the button is there from the start).
@@ -57,24 +60,44 @@ async function loadDay(ctx: LoaderContext, name: string) {
   const block = async (text: string) => (await ctx.renderMarkdown(text)).html;
   const md: Markdown = { block, inline: async (text) => (await block(text)).replace(/^<p>([\s\S]*)<\/p>\s*$/, '$1') };
 
-  // The story, cut at each include: [{ html, challenge }, ..., { html }].
+  // The story, cut at each include and branch line: [{ html, when?, challenge? }, ..., { html }].
   const segments = [];
   const included = new Set<string>();
+  const choices = new Set<string>();
   let text: string[] = [];
+  let when: { choice: string; yes: boolean } | undefined;
+  const flush = async (challenge?: Awaited<ReturnType<typeof loadChallenge>>) => {
+    segments.push({ html: await block(text.join('\n')), ...(when && { when }), ...(challenge && { challenge }) });
+    text = [];
+  };
   for (const line of story.split('\n')) {
     if (!line.startsWith('{%')) {
       text.push(line);
       continue;
     }
+    const branch = BRANCH.exec(line.trim());
+    if (branch) {
+      const [, choice, isElse] = branch;
+      if (choice && when) throw new AdventError(index, `\`${line.trim()}\`: {% if %} can't go inside another {% if %}`);
+      if (choice && !choices.has(choice)) throw new AdventError(index, `\`${line.trim()}\` needs a choice challenge ${choice}.yaml included above it`);
+      if (!choice && !when) throw new AdventError(index, `\`${line.trim()}\` has no {% if %} before it`);
+      if (isElse && !when!.yes) throw new AdventError(index, `{% if ${when!.choice} %} has two {% else %}`);
+      await flush();
+      when = choice ? { choice, yes: true } : isElse ? { ...when!, yes: false } : undefined;
+      continue;
+    }
     const file = INCLUDE.exec(line.trim())?.[1];
     if (!file) throw new AdventError(index, `\`${line.trim()}\` is not an include. Write {% include "file.yaml" %} on its own line.`);
+    if (when) throw new AdventError(index, `includes ${file} inside {% if %}; branches hold prose only`);
     if (included.has(file)) throw new AdventError(index, `includes ${file} twice`);
     if (!(await readdir(dir)).includes(file)) throw new AdventError(index, `includes ${file}, which is not in ${dir}`);
     included.add(file);
-    segments.push({ html: await block(text.join('\n')), challenge: await loadChallenge(dir, file, md) });
-    text = [];
+    const challenge = await loadChallenge(dir, file, md);
+    if (challenge.type === 'choice') choices.add(challenge.id);
+    await flush(challenge);
   }
-  segments.push({ html: await block(text.join('\n')) });
+  if (when) throw new AdventError(index, `{% if ${when.choice} %} has no {% endif %}`);
+  await flush();
 
   const unused = (await readdir(dir)).filter((f) => f !== 'index.yaml' && !included.has(f));
   if (unused.length) throw new AdventError(dir, `${unused.join(', ')} not included by index.yaml (challenge files must end in .yaml and be included once)`);

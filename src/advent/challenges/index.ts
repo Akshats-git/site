@@ -3,6 +3,7 @@
 //   Challenge.astro  the inputs, plus a <script> that registers the type's answer check (see ../client.ts)
 // Adding a type: add its folder, then one line below. Story.astro finds the renderer by folder name.
 import type { z } from 'astro/zod';
+import * as choice from './choice/schema';
 import * as fillInTheBlank from './fill-in-the-blank/schema';
 import * as matchPairs from './match-pairs/schema';
 import * as multipleChoice from './multiple-choice/schema';
@@ -39,4 +40,5 @@ export const challengeTypes: Record<string, ChallengeType> = {
   'fill-in-the-blank': fillInTheBlank,
   'match-pairs': matchPairs,
   sort,
+  choice,
 };

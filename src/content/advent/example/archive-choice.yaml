@@ -1,0 +1,4 @@
+# A story branch: either answer is fine. `{% if archive-choice %}` … `{% else %}` … `{% endif %}`
+# in index.yaml shows prose for Yes or No. No hints, no Skip.
+type: choice
+prompt: Follow the elves to the archive?

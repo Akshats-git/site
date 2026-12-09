@@ -53,8 +53,10 @@ const guides = defineCollection({
     days: z.number().int().positive().optional(),
     series: z.string().optional(),
     day: z.number().int().positive().optional(),
-    // An Advent of Gemara day's story, cut at each challenge; set by the loader, not written by hand.
-    story: z.array(z.object({ html: z.string(), challenge: z.any().optional() })).optional(),
+    // An Advent of Gemara day's story, cut at each challenge and branch; set by the loader, not written by hand.
+    story: z
+      .array(z.object({ html: z.string(), when: z.object({ choice: z.string(), yes: z.boolean() }).optional(), challenge: z.any().optional() }))
+      .optional(),
   }),
 });
 

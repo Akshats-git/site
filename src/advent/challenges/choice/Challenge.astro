@@ -1,0 +1,23 @@
+---
+const { id, prompt, yes, no } = Astro.props;
+---
+
+<div class="prose" set:html={prompt} />
+<fieldset class="mt-4 flex gap-3">
+  <legend class="sr-only">Your choice</legend>
+  {
+    [['yes', yes], ['no', no]].map(([value, html]) => (
+      <label class="advent-choice">
+        <input type="radio" name={id} value={value} required />
+        <span set:html={html} />
+      </label>
+    ))
+  }
+</fieldset>
+
+<script>
+  import { registerCheck } from '../../client';
+
+  // Any pick is right; Story.astro records which one. No solve: a choice has no Skip button.
+  registerCheck('choice', () => true, () => {});
+</script>

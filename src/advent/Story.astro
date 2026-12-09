@@ -1,13 +1,14 @@
 ---
 // An Advent of Gemara day: story sections and challenges in order. With JavaScript, everything after
 // the first unsolved challenge stays hidden; solved challenge ids are kept in localStorage per day.
-// Without JavaScript, the whole story shows.
+// A choice's answer is kept as `<id>=yes` or `<id>=no`, and picks which branch of a `when` section shows.
+// Without JavaScript, the whole story shows, taking the Yes branch of every choice.
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import { Icon } from 'astro-icon/components';
 
 interface Props {
   id: string;
-  story: { html: string; challenge?: { id: string; type: string; skipAfter: number; correct: string; hints: Record<string, string> } }[];
+  story: { html: string; when?: { choice: string; yes: boolean }; challenge?: { id: string; type: string; skipAfter: number; correct: string; hints: Record<string, string> } }[];
 }
 
 const { id, story } = Astro.props;
@@ -21,11 +22,20 @@ const rendererFor = (type: string) => {
 
 <div data-advent-story={id}>
   {
-    story.map(({ html, challenge }) => {
+    story.map(({ html, when, challenge }) => {
       const Renderer = challenge && rendererFor(challenge.type);
+      const choice = challenge?.type === 'choice';
       return (
         <>
-          {html.trim() && <div data-step class="prose prose-lg" set:html={html} />}
+          {html.trim() && (
+            <div
+              data-step
+              data-when={when && `${when.choice}=${when.yes ? 'yes' : 'no'}`}
+              hidden={when && !when.yes}
+              class="prose prose-lg"
+              set:html={html}
+            />
+          )}
           {challenge && Renderer && (
             <form
               data-step
@@ -35,13 +45,19 @@ const rendererFor = (type: string) => {
               autocomplete="off"
               class="my-10 max-w-3xl rounded-xl border border-[var(--color-line)] bg-[var(--color-bg)] p-6"
             >
-              <p class="eyebrow mb-4 flex items-center gap-2"><Icon name="lucide:gift" class="h-4 w-4" aria-hidden="true" />Challenge</p>
+              {choice ? (
+                <p class="eyebrow mb-4 flex items-center gap-2"><Icon name="lucide:signpost" class="h-4 w-4" aria-hidden="true" />Your choice</p>
+              ) : (
+                <p class="eyebrow mb-4 flex items-center gap-2"><Icon name="lucide:gift" class="h-4 w-4" aria-hidden="true" />Challenge</p>
+              )}
               <Renderer {...challenge} />
               <div class="mt-6 flex flex-wrap items-center gap-3">
-                <button type="submit" class="btn btn-primary disabled:opacity-50">Check</button>
-                <button type="button" data-skip hidden={challenge.skipAfter > 0} class="btn btn-secondary">
-                  Skip and show the answer
-                </button>
+                <button type="submit" class="btn btn-primary disabled:opacity-50">{choice ? 'Choose' : 'Check'}</button>
+                {!choice && (
+                  <button type="button" data-skip hidden={challenge.skipAfter > 0} class="btn btn-secondary">
+                    Skip and show the answer
+                  </button>
+                )}
               </div>
               <div aria-live="polite" class="prose mt-4">
                 <div data-correct hidden set:html={challenge.correct} />
@@ -78,7 +94,7 @@ const rendererFor = (type: string) => {
     const reveal = () => {
       let open = true;
       for (const step of steps) {
-        step.hidden = !open;
+        step.hidden = !open || (step.dataset.when !== undefined && !solved.has(step.dataset.when));
         if (step instanceof HTMLFormElement && !solved.has(step.dataset.challenge!)) open = false;
       }
     };
@@ -95,10 +111,14 @@ const rendererFor = (type: string) => {
         // A returning reader sees their answer: the challenge is filled in with the right one.
         form.dataset.restored = '';
         solves.get(form.dataset.type!)?.(form);
+        if (form.dataset.type === 'choice') {
+          for (const input of form.querySelectorAll<HTMLInputElement>('input')) input.checked = solved.has(`${form.dataset.challenge}=${input.value}`);
+        }
         markSolved(form);
       }
       const solve = () => {
         solved.add(form.dataset.challenge!);
+        if (form.dataset.type === 'choice') solved.add(`${form.dataset.challenge}=${form.querySelector<HTMLInputElement>('input:checked')!.value}`);
         save();
         markSolved(form);
         reveal();
