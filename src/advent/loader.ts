@@ -1,8 +1,9 @@
 // Advent of Gemara days: each directory src/content/advent/<name>/ becomes the guide
 // advent-of-gemara-<name> (day-N directories are day N of the series). index.yaml holds the guide's
 // frontmatter fields and a `story:` Markdown block; a line `{% include "file.yaml" %}` in the story
-// places the challenge in that file. Lines `{% if <id> %}`, `{% else %}` and `{% endif %}` around prose show it
-// only when the reader answered Yes (or, after else, No) to the choice <id>, included above. Any mistake
+// places the challenge in that file. Lines `{% if <id> %}`, `{% else %}` and `{% endif %}` around story show it
+// only when the reader answered Yes (or, after else, No) to the choice <id>, included above. Branches nest and may
+// include challenges, which then only count for readers who took that branch. Any mistake
 // fails the build, naming the file.
 import { readdir, readFile } from 'node:fs/promises';
 import type { Loader, LoaderContext } from 'astro/loaders';
@@ -60,14 +61,16 @@ async function loadDay(ctx: LoaderContext, name: string) {
   const block = async (text: string) => (await ctx.renderMarkdown(text)).html;
   const md: Markdown = { block, inline: async (text) => (await block(text)).replace(/^<p>([\s\S]*)<\/p>\s*$/, '$1') };
 
-  // The story, cut at each include and branch line: [{ html, when?, challenge? }, ..., { html }].
+  // The story, cut at each include and branch line: [{ html, when?, challenge? }, ..., { html }], where `when`
+  // lists every answer (`<choice>=yes|no`) the reader must have given for that segment to show.
   const segments = [];
   const included = new Set<string>();
-  const choices = new Set<string>();
+  const choices = new Map<string, string[]>(); // each choice id: the branch it was included in
   let text: string[] = [];
-  let when: { choice: string; yes: boolean } | undefined;
+  const stack: { choice: string; yes: boolean }[] = [];
+  const branch = () => stack.map((b) => `${b.choice}=${b.yes ? 'yes' : 'no'}`);
   const flush = async (challenge?: Awaited<ReturnType<typeof loadChallenge>>) => {
-    segments.push({ html: await block(text.join('\n')), ...(when && { when }), ...(challenge && { challenge }) });
+    segments.push({ html: await block(text.join('\n')), ...(stack.length && { when: branch() }), ...(challenge && { challenge }) });
     text = [];
   };
   for (const line of story.split('\n')) {
@@ -75,28 +78,34 @@ async function loadDay(ctx: LoaderContext, name: string) {
       text.push(line);
       continue;
     }
-    const branch = BRANCH.exec(line.trim());
-    if (branch) {
-      const [, choice, isElse] = branch;
-      if (choice && when) throw new AdventError(index, `\`${line.trim()}\`: {% if %} can't go inside another {% if %}`);
-      if (choice && !choices.has(choice)) throw new AdventError(index, `\`${line.trim()}\` needs a choice challenge ${choice}.yaml included above it`);
-      if (!choice && !when) throw new AdventError(index, `\`${line.trim()}\` has no {% if %} before it`);
-      if (isElse && !when!.yes) throw new AdventError(index, `{% if ${when!.choice} %} has two {% else %}`);
+    const tag = BRANCH.exec(line.trim());
+    if (tag) {
+      const [, choice, isElse] = tag;
+      const top = stack.at(-1);
+      if (choice) {
+        const from = choices.get(choice);
+        if (!from) throw new AdventError(index, `\`${line.trim()}\` needs a choice challenge ${choice}.yaml included above it`);
+        // A reader who hasn't seen the choice could never answer it, so it must be included in this branch or around it.
+        if (!from.every((b) => branch().includes(b))) throw new AdventError(index, `\`${line.trim()}\` is outside the branch that includes ${choice}.yaml`);
+      }
+      if (!choice && !top) throw new AdventError(index, `\`${line.trim()}\` has no {% if %} before it`);
+      if (isElse && !top!.yes) throw new AdventError(index, `{% if ${top!.choice} %} has two {% else %}`);
       await flush();
-      when = choice ? { choice, yes: true } : isElse ? { ...when!, yes: false } : undefined;
+      if (choice) stack.push({ choice, yes: true });
+      else if (isElse) top!.yes = false;
+      else stack.pop();
       continue;
     }
     const file = INCLUDE.exec(line.trim())?.[1];
     if (!file) throw new AdventError(index, `\`${line.trim()}\` is not an include. Write {% include "file.yaml" %} on its own line.`);
-    if (when) throw new AdventError(index, `includes ${file} inside {% if %}; branches hold prose only`);
     if (included.has(file)) throw new AdventError(index, `includes ${file} twice`);
     if (!(await readdir(dir)).includes(file)) throw new AdventError(index, `includes ${file}, which is not in ${dir}`);
     included.add(file);
     const challenge = await loadChallenge(dir, file, md);
-    if (challenge.type === 'choice') choices.add(challenge.id);
+    if (challenge.type === 'choice') choices.set(challenge.id, branch());
     await flush(challenge);
   }
-  if (when) throw new AdventError(index, `{% if ${when.choice} %} has no {% endif %}`);
+  if (stack.length) throw new AdventError(index, `{% if ${stack.at(-1)!.choice} %} has no {% endif %}`);
   await flush();
 
   const unused = (await readdir(dir)).filter((f) => f !== 'index.yaml' && !included.has(f));

@@ -1,14 +1,14 @@
 ---
 // An Advent of Gemara day: story sections and challenges in order. With JavaScript, everything after
 // the first unsolved challenge stays hidden; solved challenge ids are kept in localStorage per day.
-// A choice's answer is kept as `<id>=yes` or `<id>=no`, and picks which branch of a `when` section shows.
-// Without JavaScript, the whole story shows, taking the Yes branch of every choice.
+// A choice's answer is kept as `<id>=yes` or `<id>=no`; a section or challenge with `when` shows only once
+// every answer it lists was given. Without JavaScript, the whole story shows, taking the Yes branch of every choice.
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import { Icon } from 'astro-icon/components';
 
 interface Props {
   id: string;
-  story: { html: string; when?: { choice: string; yes: boolean }; challenge?: { id: string; type: string; skipAfter: number; correct: string; hints: Record<string, string> } }[];
+  story: { html: string; when?: string[]; challenge?: { id: string; type: string; skipAfter: number; correct: string; hints: Record<string, string> } }[];
 }
 
 const { id, story } = Astro.props;
@@ -25,13 +25,15 @@ const rendererFor = (type: string) => {
     story.map(({ html, when, challenge }) => {
       const Renderer = challenge && rendererFor(challenge.type);
       const choice = challenge?.type === 'choice';
+      const dataWhen = when?.join(' ');
+      const offYes = when?.some((w) => w.endsWith('=no'));
       return (
         <>
           {html.trim() && (
             <div
               data-step
-              data-when={when && `${when.choice}=${when.yes ? 'yes' : 'no'}`}
-              hidden={when && !when.yes}
+              data-when={dataWhen}
+              hidden={offYes}
               class="prose prose-lg"
               set:html={html}
             />
@@ -42,6 +44,8 @@ const rendererFor = (type: string) => {
               data-challenge={challenge.id}
               data-type={challenge.type}
               data-skip-after={challenge.skipAfter}
+              data-when={dataWhen}
+              hidden={offYes}
               autocomplete="off"
               class="my-10 max-w-3xl rounded-xl border border-[var(--color-line)] bg-[var(--color-bg)] p-6"
             >
@@ -94,8 +98,10 @@ const rendererFor = (type: string) => {
     const reveal = () => {
       let open = true;
       for (const step of steps) {
-        step.hidden = !open || (step.dataset.when !== undefined && !solved.has(step.dataset.when));
-        if (step instanceof HTMLFormElement && !solved.has(step.dataset.challenge!)) open = false;
+        // A step in a branch the reader didn't take stays hidden and doesn't hold back the rest.
+        const taken = (step.dataset.when ?? '').split(' ').every((w) => !w || solved.has(w));
+        step.hidden = !open || !taken;
+        if (taken && step instanceof HTMLFormElement && !solved.has(step.dataset.challenge!)) open = false;
       }
     };
     const show = (form: HTMLFormElement, which: string) =>
