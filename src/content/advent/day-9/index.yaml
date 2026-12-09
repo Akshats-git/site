@@ -36,6 +36,35 @@ story: |
 
   [PROSE: the elves lock in what's left. A short line introducing the saved catalog below.]
 
+  <aside class="elf-note">
+
+  **North Pole Guidance for December**
+
+  *Best Practice.* What the SD team holds itself to for the sixteen days before Christmas.
+
+  **Scanning:** what every component is checked for.
+
+  - **NPG-01 Malware scan.** Every component is scanned for malware before it goes into a toy.
+  - **NPG-02 Public vulnerability database.** Every component is checked against a public vulnerability database.
+
+  **Process:** how the checks are run and decided.
+
+  - **NPG-03 Written and shared policy.** The rules for vetting components are written down and shared with everyone who follows them.
+  - **NPG-04 Repeatable checks.** Every check runs the same way every time, whoever runs it.
+  - **NPG-05 Decisions with their basis.** Every decision to adopt or reject a component is recorded with its basis.
+
+  **Records:** what is kept, and how.
+
+  - **NPG-06 Every outcome recorded.** The outcome of every check is recorded.
+  - **NPG-07 Searchable records.** Records are kept in a store that can be searched.
+  - **NPG-08 Machine-readable records.** Records can be read by tools as well as elves.
+  - **NPG-09 Open record format.** Records follow an open specification.
+
+  </aside>
+
+  <details>
+  <summary>The saved Guidance Catalog (YAML)</summary>
+
   ```yaml vet=#GuidanceCatalog
   title: North Pole Guidance for December
   metadata:
@@ -96,6 +125,8 @@ story: |
       objective: Records follow an open specification.
       group: records
   ```
+
+  </details>
 
   [PROSE: before writing controls, the elves list what the SD team actually does. These are services they provide, not software features. Scanning is left out, because the scanner the policy names brings its own built-in Control Catalog.]
 
