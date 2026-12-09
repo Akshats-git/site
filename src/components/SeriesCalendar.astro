@@ -19,7 +19,9 @@ const hidden = (await getHiddenDays()).filter((g) => g.data.series === intro.id)
 const dateOf = (n: number) => new Date(intro.data.start!.valueOf() + (n - 1) * 86_400_000);
 const month = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' });
 const open = released.length;
-// A finished day's door shows the Gemara mascot (see Story.astro for when a day counts as finished).
+// What finishing a day takes, for its door: each challenge's id and the choice answers its branch needs.
+const needs = (g?: Guide) => g?.data.story && JSON.stringify(g.data.story.flatMap((s) => (s.challenge ? [[s.challenge.id, s.when ?? []]] : [])));
+// A finished day's door shows the Gemara mascot.
 const mascot = await getImage({ src: gemara, height: 240, format: 'webp' });
 ---
 
@@ -34,13 +36,13 @@ const mascot = await getImage({ src: gemara, height: 240, format: 'webp' });
       const page = released.find((g) => g.data.day === i + 1);
       const soon = hidden.find((g) => g.data.day === i + 1);
       return page ? (
-        <li data-open data-id={page.id}>
+        <li data-open data-id={page.id} data-needs={needs(page)}>
           <a href={href(page)} aria-current={page.id === current ? 'page' : undefined} aria-label={page.data.title} title={page.data.title}>
             <span>{month(date)}</span> {date.getUTCDate()}
           </a>
         </li>
       ) : (
-        <li data-locked data-preview={soon && href(soon)} data-id={soon?.id}>
+        <li data-locked data-preview={soon && href(soon)} data-id={soon?.id} data-needs={needs(soon)}>
           <span>{month(date)}</span> {date.getUTCDate()}
         </li>
       );
@@ -51,10 +53,13 @@ const mascot = await getImage({ src: gemara, height: 240, format: 'webp' });
 <script>
   import { previewOn } from '../lib/preview';
 
-  // Doors of days the reader has finished (Story.astro keeps the marker).
-  for (const door of document.querySelectorAll<HTMLElement>('.advent-doors li[data-id]')) {
+  // Doors of days the reader has finished: every challenge on the branches they took is solved
+  // (the same rule as reveal() in Story.astro), read from the day's saved progress.
+  for (const door of document.querySelectorAll<HTMLElement>('.advent-doors li[data-needs]')) {
     try {
-      if (!localStorage.getItem(`advent-of-gemara:${door.dataset.id}:done`)) continue;
+      const solved = new Set<string>(JSON.parse(localStorage.getItem(`advent-of-gemara:${door.dataset.id}`) ?? '[]'));
+      const needs: [string, string[]][] = JSON.parse(door.dataset.needs!);
+      if (!needs.length || !needs.every(([id, when]) => solved.has(id) || !when.every((w) => solved.has(w)))) continue;
       door.dataset.done = '';
       const a = door.querySelector('a[aria-label]');
       a?.setAttribute('aria-label', `${a.getAttribute('aria-label')} (finished)`);
