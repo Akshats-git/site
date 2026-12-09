@@ -9,3 +9,14 @@ image: /images/advent-of-gemara-og-v2.png
 story: |
 
   On your second Wednesday at the North Pole, you're starting to get stir crazy. 
+  {% include "walk-choice.yaml" %}
+
+  {% if walk-choice %}
+  <!-- The walk: shown only to readers who picked Yes. -->
+  {% endif %}
+
+  {% if walk-choice %}
+  <!-- ProseB: the ending for readers who took the walk. -->
+  {% else %}
+  <!-- ProseA: the ending for readers who didn't. -->
+  {% endif %}
