@@ -1,0 +1,17 @@
+# Gemara keeps evaluation (Layer 5), enforcement (Layer 6) and the records they leave apart, so each job can
+# be built or bought on its own. The story frames the Revanite option for the record store; it is never an answer.
+type: sort
+prompt: The policy now needs tools to run it. Which job does each one do?
+bins:
+  Evaluation:
+    - Privateer
+    - OSV-Scanner
+    - A malware scanner
+  Enforcement:
+    - A CI gate
+    - Branch protection
+  Storage:
+    - The record store
+    - An OCI registry with custom middleware
+correct: Evaluation tools check the toy and write down what they find. Enforcement tools act on those findings, and storage keeps every log so anyone can search it later. Because Gemara keeps the three apart, the elves can buy one and build another without rewriting the rest.
+hint: The ones that went back were in the wrong pile. Does the tool look at the toy, stop the toy, or keep the records?
