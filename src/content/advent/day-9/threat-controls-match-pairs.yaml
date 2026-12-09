@@ -1,0 +1,14 @@
+# One control per threat. NP-RESP-02, no custom VEX statements, answers the rubber-stamp threat: upstream VEX is
+# applied automatically when found, and otherwise the finding counts as a failure.
+type: match-pairs
+prompt: Each threat needs a control that answers it. Match each threat to its control.
+pairs:
+  - [Unvetted component, Every new component has a recorded adopt or reject decision before it’s used]
+  - [Intake bottleneck, Every intake decision is recorded within one day of the request]
+  - [Untriaged findings, Every finding has a recorded response within the time the policy sets]
+  - [Rubber-stamp VEX, The SD team writes no custom VEX statements]
+  - [Lost evidence, "Every record is searchable, machine-readable and in an open specification"]
+  - [Exposed secrets, "A record holds only the component, its version, the finding, the decision and its basis"]
+  - [Drained energy, Time spent on intake and finding response is reviewed every week against a limit]
+correct: Each control answers one threat. The VEX control is the strictest. An upstream project’s VEX statement is applied automatically when there is one, and without one the finding counts as a failure, so nobody can wave a finding through, and nobody spends December writing VEX statements.
+hint: Not a pair. Which threat would that control stop?

@@ -1,0 +1,13 @@
+# Each capability has one way it breaks and one side effect of working. The seventh threat, process time
+# draining the elves, belongs to all three, so it can't be a pair here; the Threat Catalog exercise carries it.
+type: match-pairs
+prompt: Every service can fail at its job, and can cause harm just by doing it. Match each capability to its two threats.
+pairs:
+  - [Dependency intake, A component gets in without being vetted]
+  - [Dependency intake, "Intake becomes a bottleneck, so elves route around it"]
+  - [Finding response, Findings sit untriaged past the deadline]
+  - [Finding response, Custom VEX statements become rubber stamps]
+  - [Record keeping, Evidence is lost or unreadable when someone asks for it]
+  - [Record keeping, Records expose North Pole secrets to auditors]
+correct: In a Threat Catalog, a threat is any opportunity for harm, not only an attacker. Each of these is a way the SD team’s own services could go wrong, and nobody has to be attacking for it to happen.
+hint: Not a pair. Which service would have to exist for that to go wrong?

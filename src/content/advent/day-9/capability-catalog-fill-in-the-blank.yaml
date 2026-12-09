@@ -1,0 +1,38 @@
+# Filled in, the YAML passes `cue vet -d '#CapabilityCatalog'` against Gemara main (checked 2026-12-09, at a3b20c7)
+# and against the published v1.6.0. The capabilities are services the SD team provides, not software features.
+type: fill-in-the-blank
+layout: code
+text: |
+  title: Supply Chain Security Processes
+  metadata:
+    id: sd-capabilities
+    type: {CapabilityCatalog}
+    gemara-version: 1.0.0
+    description: The services the SD team provides to keep toy software safe. Scanning isn't listed, because the scanner brings its own controls.
+    author:
+      id: sd-team
+      name: SD Team
+      type: Human
+  groups:
+    - id: sd-services
+      title: SD Team Services
+      description: Work the SD team does for the rest of the workshop.
+  {capabilities}:
+    - id: dependency-intake
+      title: {Dependency Intake}
+      description: Vets each new component and admits it into toys, recording the decision. When two components are otherwise equal, the one whose project publishes VEX statements is preferred.
+      group: {sd-services}
+    - id: finding-response
+      title: {Finding Response}
+      description: Decides what to do about each finding a scan reports.
+      group: sd-services
+    - id: record-keeping
+      title: {Record Keeping}
+      description: Stores scan results and every decision and outcome, searchable and in an open specification.
+      group: sd-services
+decoys:
+  Vulnerability Scanning: The scanner comes with its own built-in Control Catalog, so the elves don’t need to describe it again. This catalog is for what the SD team does by itself.
+  Toy Firmware Updates: That’s a feature of the toys. These capabilities are services the SD team provides to the rest of the workshop.
+  services: They are services, but Gemara calls every entry in this catalog a capability.
+correct: The SD team’s first Capability Catalog. A capability is anything a system can do, and here the system is the SD team itself, so its capabilities are the services it runs for everyone else.
+hint: Some words are in the wrong blanks. Match each title to its description, and every group has to be an id defined higher up.

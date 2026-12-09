@@ -1,0 +1,35 @@
+# Scoping guidance: everything that comes out is about judging upstream projects, slow research per project.
+# What stays, the elves can do themselves for every toy, from today. Right and wrong options are interleaved
+# because multiple-select renders in file order.
+type: multiple-select
+question: There are 16 days left before Christmas. Which of these proposed guidelines can come out of the elves’ Guidance Catalog until then?
+options:
+  - text: Scan every component for malware
+    hint: Malware in a toy is the one failure nobody could explain to Santa, and the scanner already does it.
+  - text: Check each maintainer’s account age and track record
+    answer: true
+  - text: Check every component against a public vulnerability database
+    hint: That’s NP-VULN-01.01, and it’s what the CRA asks for. It stays.
+  - text: Check that each upstream project is actively maintained
+    answer: true
+  - text: Write the policy down and share it
+    hint: Pell and Oda each followed their own idea of the rules. A written, shared policy is what stopped that.
+  - text: Confirm upstream projects scan their changes and releases for malware
+    answer: true
+  - text: Run every check the same way every time
+    hint: Two elves running the same check two ways is exactly what went wrong on Monday.
+  - text: Record every adopt or reject decision, with its basis
+    hint: Without the basis, nobody can tell a careful decision from a guess.
+  - text: Confirm upstream projects scan for vulnerable code patterns
+    answer: true
+  - text: Record every outcome
+    hint: Santa wants proof. An outcome nobody wrote down never happened, as far as an auditor can tell.
+  - text: Keep records in a searchable store
+    hint: When someone asks about one toy, the elves need the answer in minutes, not days.
+  - text: Review each upstream project’s security practices
+    answer: true
+  - text: Keep records machine-readable
+    hint: Once the scan is automated, tools will read these records, not elves.
+  - text: Write records to an open specification
+    hint: Auditors and tools can read records in an open format without asking the elves what each field means.
+correct: Everything that came out is about judging upstream projects, who maintains them and how they work. It’s worth doing, but it’s slow research, one project at a time. Everything that stays, the elves can do themselves, for every toy, starting today.
