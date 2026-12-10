@@ -13,5 +13,5 @@ bins:
   Storage:
     - The record store
     - An OCI registry with custom middleware
-correct: Evaluation tools check the toy and write down what they find. Enforcement tools act on those findings, and storage keeps every log so anyone can search it later. Because Gemara keeps the three apart, the elves can buy one and build another without rewriting the rest.
+correct: Evaluation tools check the toy and write Evaluation Logs (Layer 5). Enforcement tools act on those results and write Enforcement Logs (Layer 6). Storage keeps both, so an audit (Layer 7) can find them later. Gemara defines the log formats, not the tools or the store, so the elves can buy one and build another without rewriting the rest.
 hint: The ones that went back were in the wrong pile. Does the tool look at the toy, stop the toy, or keep the records?

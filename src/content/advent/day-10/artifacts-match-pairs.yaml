@@ -1,0 +1,9 @@
+type: match-pairs
+prompt: Match each catalog the team wrote to what it holds.
+pairs:
+  - [Guidance,"High level goals from now until Christmas"]
+  - [Capabilities,"Things the SD team will do for the workshops"]
+  - [Threats,"Things that could go wrong as the SD team does its job"]
+  - [Controls,"Steps that must be taken to keep things from going wrong"]
+correct: Each catalog builds on the one before it. The guidance sets the goals, the capabilities say what the SD team does, the threats say how that could go wrong, and the controls stop it.
+hint: Not a pair. Which catalog would hold that?

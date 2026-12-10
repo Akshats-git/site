@@ -1,87 +1,79 @@
-# An excerpt: the full catalog adds NP-INTAKE-02, NP-RESP-01, NP-REC-01 and NP-REC-02, one per remaining threat,
-# in the same shape. In full, it passes `cue vet -d '#ControlCatalog'` against Gemara main (checked 2026-12-09, at
-# a3b20c7) and against the published v1.6.0. Process controls only: the scanner's built-in controls cover the scan.
+# The SD team's process Control Catalog as the elves print it, one control per Day 9 threat. Process controls
+# only: the scanner's built-in controls cover the scan. The same catalog follows in the story as Gemara YAML
+# (vetted by scripts/vet-advent.sh); keep the two in step.
 type: fill-in-the-blank
-layout: code
+layout: note
 text: |
-  title: SD Process Control Catalog
-  metadata:
-    id: sd-process-controls
-    type: ControlCatalog
-    gemara-version: 1.0.0
-    description: How the SD team's own services are checked. The scanner's built-in controls cover the scan itself.
-    author:
-      id: sd-team
-      name: SD Team
-      type: Human
-    mapping-references:
-      - id: north-pole-guidance
-        title: North Pole Guidance for December
-        version: 1.0.0
-      - id: sd-threats
-        title: Supply Chain Security Process Threats
-        version: 1.0.0
-    applicability-groups:
-      - id: digital-toys
-        title: Toys with Digital Elements
-        description: Any toy that carries software built or assembled at the North Pole.
-  # ... groups intake, response, records and workload ...
-  controls:
-    - id: NP-INTAKE-01
-      title: Every component is vetted before it's used
-      objective: No component goes into a toy without a recorded intake decision.
-      group: intake
-      assessment-requirements:
-        - id: NP-INTAKE-01.01
-          text: Every new component MUST have a recorded adopt or reject decision, with its basis, before it is used in a toy.
-          applicability:
-            - digital-toys
-      guidelines:
-        - reference-id: {north-pole-guidance}
-          entries:
-            - reference-id: NPG-05
-      {threats}:
-        - reference-id: sd-threats
-          entries:
-            - reference-id: NP-THR-01
-    - id: NP-RESP-02
-      title: No custom VEX statements
-      objective: A finding is set aside only on the upstream project's word.
-      group: response
-      assessment-requirements:
-        - id: NP-RESP-02.01
-          text: When the upstream project publishes a VEX statement for a finding, it MUST be applied automatically.
-          applicability:
-            - digital-toys
-        - id: NP-RESP-02.02
-          text: The SD team MUST NOT write its own VEX statements. A finding with no upstream VEX statement MUST be recorded as {Failed}.
-          applicability:
-            - digital-toys
-      guidelines:
-        - reference-id: north-pole-guidance
-          entries:
-            - reference-id: NPG-04
-      threats:
-        - reference-id: {sd-threats}
-          entries:
-            - reference-id: {NP-THR-04}
-    - id: NP-TIME-01
-      title: Process time is watched
-      objective: Compliance work never takes more of the elves' time than the policy allows.
-      group: workload
-      assessment-requirements:
-        - id: NP-TIME-01.01
-          text: Time spent on intake and finding response MUST be reviewed every week against the limit the policy sets.
-          applicability:
-            - digital-toys
-      threats:
-        - reference-id: sd-threats
-          entries:
-            - reference-id: {NP-THR-07}
+  **SD Process Control Catalog**
+
+  How the SD team’s own services are checked. The scanner’s built-in controls cover the scan itself.
+
+  Follows Guidance: North Pole Guidance for December\
+  Threats: {Supply Chain Security Process Threats}\
+  Applies to: Toys with Digital Elements
+
+  ---
+
+  **INTAKE**\
+  How new components get in.
+
+  **NP-INTAKE-01 Every component is vetted before it’s used**\
+  Addresses Threat(s): Unvetted component · Follows Guidance: NPG-05
+
+  - NP-INTAKE-01.01 Every new component MUST have a recorded adopt or reject decision, with its basis, before it is used in a toy.
+
+  **NP-INTAKE-02 Intake keeps up**\
+  Addresses Threat(s): Intake bottleneck · Follows Guidance: NPG-04
+
+  - NP-INTAKE-02.01 Every intake decision MUST be recorded within one day of the request.
+
+  ---
+
+  **RESPONSE**\
+  What happens to each finding.
+
+  **NP-RESP-01 Every finding gets a response**\
+  Addresses Threat(s): Untriaged findings · Follows Guidance: NPG-06
+
+  - NP-RESP-01.01 Every finding MUST have a recorded response within the time the policy sets.
+
+  **NP-RESP-02 No custom VEX statements**\
+  Addresses Threat(s): {Rubber-stamp VEX} · Follows Guidance: NPG-04
+
+  - NP-RESP-02.01 When the upstream project publishes a VEX statement for a finding, it MUST be applied automatically.
+  - NP-RESP-02.02 The SD team {MUST NOT} write its own VEX statements.
+  - NP-RESP-02.03 A finding with no upstream VEX statement MUST be recorded as {Failed}.
+
+  ---
+
+  **RECORDS**\
+  What is kept, and what is left out.
+
+  **NP-REC-01 Records can be found and read**\
+  Addresses Threat(s): Lost evidence · Follows Guidance: NPG-07, NPG-08, NPG-09
+
+  - NP-REC-01.01 Every record MUST be kept in a searchable store.
+  - NP-REC-01.02 Every record MUST be machine-readable.
+  - NP-REC-01.03 Every record MUST follow an open specification.
+
+  **NP-REC-02 Records hold only what’s needed**\
+  Addresses Threat(s): Exposed secrets
+
+  - NP-REC-02.01 A record MUST hold only the component, its version, the finding, the decision and its basis.
+
+  ---
+
+  **WORKLOAD**\
+  What it all costs the elves.
+
+  **NP-TIME-01 Process time is watched**\
+  Addresses Threat(s): {Drained energy}
+
+  - NP-TIME-01.01 Time spent on intake and finding response MUST be reviewed every week against the limit the policy sets.
 decoys:
+  Supply Chain Security Processes: That’s the Capability Catalog. A control answers threats, and it’s the Threat Catalog that points at capabilities.
+  Intake bottleneck: NP-INTAKE-02 answers that one. This control stops rubber-stamp VEX statements.
+  SHOULD NOT: SHOULD NOT leaves room to write one anyway. Oda wants no exceptions, so it’s MUST NOT.
   Needs Review: That leaves the finding open, for someone to wave through later. Without an upstream VEX statement, the finding fails.
-  capabilities: A control answers threats. It’s the Threat Catalog that points at capabilities.
-  sd-capabilities: Threats live in the Threat Catalog, sd-threats. The Capability Catalog is one step further back.
-  NP-THR-02: That’s the intake bottleneck, which NP-INTAKE-02 answers. This control stops rubber-stamp VEX statements.
-correct: The chain is whole. Guidance says what matters, capabilities say what the SD team does, threats say how that could go wrong, and each control answers a threat while pointing back at the guidance it serves.
-hint: Some words are in the wrong blanks. Each control points at the threat it answers, in the catalog that holds threats, and at the guidance catalog by its mapping reference id.
+correct: The chain is whole. Guidance says what matters, capabilities say what the SD team does, threats say how that could go wrong, and each control answers a threat. Most also point back at the guidance they serve. Two answer threats the December guidance never covered, and Gemara allows that.
+hint: Some words are in the wrong blanks. Each control answers a threat from the Threat Catalog, and a requirement with no exceptions uses the strongest keyword.

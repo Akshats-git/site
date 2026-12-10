@@ -1,0 +1,20 @@
+# Assessment requirement idioms: one MUST each, checkable by an evaluator, and the outcome rather than the tool.
+# The first "two in one" term is Day 8's NP-VULN-01.01 as released; the story splits it after this exercise.
+type: sort
+prompt: Which of these requirements are ready for the catalog, and what's wrong with the rest?
+bins:
+  Ready:
+    - Every new component MUST have a recorded adopt or reject decision, with its basis, before it is used in a toy.
+    - The SD team MUST NOT write its own VEX statements.
+    - Every record MUST be machine-readable.
+  Two in one:
+    - Every component MUST be looked up in a public vulnerability database, and every vulnerability found MUST be recorded.
+    - Every finding MUST be triaged within two days and MUST be fixed within ten.
+  Can't be checked:
+    - Records MUST be kept in good order.
+    - Intake MUST be fast.
+  Names a tool:
+    - Every toy MUST be scanned with OSV-Scanner.
+    - Every record MUST be kept in the SD team's spreadsheet.
+correct: Each ready requirement says one thing an evaluator can mark Passed or Failed, and says what must be true, not which tool makes it true. The tools belong in the policy, where they can change without rewriting the catalog.
+hint: The ones that went back were in the wrong pile. Could an evaluator mark it Passed or Failed? Does it ask for one thing, or two? Does it say what must be true, or what to use?
