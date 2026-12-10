@@ -27,7 +27,7 @@ Here’s the thing, though. That’s the moment you just lost.
 - You aren’t building a relationship, you’re just posting.
 - The only evidence of your skills is that you can orchestrate an AI.
 
-I’m not saying you shouldn’t use AI. I’m saying that Maintainers can use AI just as well as you.
+I’m not saying you shouldn’t use AI. I’m saying that maintainers can use AI just as well as you.
 
 You are just a meat proxy if your primary contribution is to feed a GitHub issue into your LLM and open a PR with the result.
 
@@ -37,7 +37,7 @@ It’s notoriously hard to triage incoming PRs, especially when there is a high 
 
 ## Here’s what you can do instead
 
-Get to know the project. Intimately. If possible, become a user. Learn to love the project. If you fail at that, your contributions will probably fall hollow anyhow. Don’t bother.
+Get to know the project. Intimately. If possible, become a user. Learn to love the project. If you fail at that, your contributions will probably ring hollow anyhow. Don’t bother.
 
 Make heartfelt contributions to the documentation. In your PR description, make it clear that you approached the docs as a user and experienced some complexity that you’d now like to improve.
 
