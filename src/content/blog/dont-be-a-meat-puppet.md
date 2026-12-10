@@ -45,4 +45,4 @@ Do not ask maintainers for priority or direction. We can barely prioritize ourse
 
 Instead, look for things that maintainers have left half-finished. A draft PR, an open issue with no traction. Try to figure out what stalled. See if you can build a theory around how to move it forward. Feel free to bring in your AI for ideas, but don’t you dare paste the output. And if nothing occurs to you… skip it.
 
-Just engage like a human. Maintainers may take a while to notice, but once they do… you’ll quickly find yourself gaining the benefits we talked about at the beginning.
+Just engage like a human. Maintainers may take a while to notice, but once they do… you’ll quickly find yourself gaining the benefits we talked about at the beginning — and more.
