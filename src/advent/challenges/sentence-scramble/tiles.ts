@@ -21,16 +21,29 @@ export const wireTiles = (type: string) => {
     const line = form.querySelector<HTMLElement>('[data-line]')!;
     const bank = form.querySelector<HTMLElement>('[data-bank]')!;
     const unplace = (placed: HTMLButtonElement) => {
-      form.querySelector<HTMLButtonElement>(`[data-tile="${placed.dataset.from}"]`)!.disabled = false;
+      const tile = bank.querySelector<HTMLButtonElement>(`[data-tile="${placed.dataset.from}"]`)!;
+      tile.disabled = false;
       placed.remove();
+      return tile;
     };
     bank.addEventListener('click', (event) => {
       const tile = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-tile]');
-      if (tile && !tile.disabled) place(line, tile);
+      if (!tile || tile.disabled) return;
+      place(line, tile);
+
+      // Keyboard and assistive technology clicks have no click count.
+      if (event.detail === 0) {
+        const available = [...bank.querySelectorAll<HTMLButtonElement>('[data-tile]:enabled')];
+        const next = available.find((candidate) => tile.compareDocumentPosition(candidate) & Node.DOCUMENT_POSITION_FOLLOWING);
+        const target = next ?? available[0] ?? form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        target?.focus();
+      }
     });
     line.addEventListener('click', (event) => {
       const placed = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-from]');
-      if (placed && !placed.disabled) unplace(placed);
+      if (!placed || placed.disabled) return;
+      const tile = unplace(placed);
+      if (event.detail === 0) tile.focus();
     });
 
     // Drag: a bank tile or a placed tile; dropped on the line it goes before or after the tile under the
