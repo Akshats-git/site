@@ -7,7 +7,7 @@ date: 2026-11-02
 authors: [eddie]          # ids from src/content/authors.yaml
 tags: [cra]               # each must match a file in src/content/topics/; add `news` for announcements
 # image: /images/example.png   # social preview image, under public/
-draft: true               # drafts show in `npm run dev` but are not built
+draft: true               # drafts show in `npm run dev:preview` but are not built
 # aliases: [/old-path]    # old URLs that should redirect here
 ---
 

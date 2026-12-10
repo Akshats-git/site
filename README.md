@@ -2,12 +2,13 @@
 
 Day 1 is released (requires a push to update site)
 
-Source for [revanite.io](https://revanite.io): a static [Astro](https://astro.build) site. Blog posts and guides are Markdown files, gathered into topic pages.
+Source for [revanite.io](https://revanite.io): a static [Astro](https://astro.build) site. Blog posts and most guides are Markdown files, gathered into topic pages.
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321, drafts included
-npm run build    # outputs dist/ and validates all content
+npm run dev          # http://localhost:4321
+npm run dev:preview  # includes drafts and unreleased Advent days
+npm run build        # outputs dist/ and validates all content
 ```
 
 ## Adding a blog post
@@ -18,10 +19,10 @@ npm run build    # outputs dist/ and validates all content
    - `authors`: ids from `src/content/authors.yaml`.
    - `tags`: each must match a file in `src/content/topics/`. Tag announcements `news`.
    - `image` (optional): social preview image under `public/`.
-   - `draft: true` while it is in review. Drafts show in `npm run dev` but are not published.
+   - `draft: true` while it is in review. Drafts show in `npm run dev:preview` but are not published.
    - `aliases` (optional): old URLs that should redirect here.
 3. Write the body in Markdown. Raw HTML works too, for example `<aside class="callout">` or `<div class="figure-grid">` (see `blog/cra-readiness-gap-2026.md`).
-4. Check it with `npm run dev`, then open a pull request. CI builds it, and the build fails on a bad field, naming the file. Set `draft: false` before merging. Merging to `main` publishes.
+4. Check it with `npm run dev:preview`, then open a pull request. CI builds it, and the build fails on a bad field, naming the file. Set `draft: false` before merging. Merging to `main` publishes.
 
 ## Adding a guide
 
@@ -31,6 +32,10 @@ Same steps, from `src/content/guides/_template.md`, into `src/content/guides/<sl
 - `explainer`: prose; related how-to guides on the same topics are listed at the end.
 
 Optional `faq` entries render at the end and are published as FAQ structured data.
+
+## Editing Advent of Gemara
+
+The Day 1 story is in [`src/content/advent/day-1/index.yaml`](src/content/advent/day-1/index.yaml), with puzzles in separate YAML files in the same directory. Run `npm run dev:preview` and open `/guides/advent-of-gemara-day-1`.
 
 ## Adding a topic
 
