@@ -21,7 +21,7 @@ So it’s only natural that someone trying to break into open source would do th
 
 You don’t know whether this is going to pay off, and you’ve got other irons in the fire. Classwork, a day job, friends and family, other projects. So you pull in the most flexible tool imaginable, the LLM.
 
-Here’s the thing, though. That’s the moment you just lost.
+Here’s the thing, though. That’s the moment you just lost. You pulled in the AI too early.
 
 - Your LLM is exposed to the new context, not you.
 - You aren’t building a relationship, you’re just posting.
