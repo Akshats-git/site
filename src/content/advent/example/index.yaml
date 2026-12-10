@@ -15,7 +15,7 @@ description: "Find out who wrote the audit log on the workshop floor."
 # Releases at 05:00 UTC on this date. A day-N directory must carry the date the calendar shows for day N.
 date: 2026-11-27
 draft: true
-authors: [revanite]
+authors: [eddie]
 tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
