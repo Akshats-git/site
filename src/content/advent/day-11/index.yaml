@@ -1,0 +1,25 @@
+# Moved from Day 10 unchanged; the rest of Day 11 (tooling) is still to write.
+title: "December 11: Build or Buy"
+description: "The SD team weighs which tools to build and which to buy."
+date: 2026-12-11
+draft: true
+authors: [eddie]
+tags: [gemara]
+image: /images/advent-of-gemara-og-v2.png
+
+story: |
+  With the policy locked, Amka turns the whiteboard around. "Now, what runs it? Something has to scan the toys, something has to stop them, and something has to keep the records."
+
+  {% include "build-or-buy-sort.yaml" %}
+
+  The scanners and the gate are easy. Plenty of good ones exist, for when the lookup stops being done by hand. The record store is the real choice. It has to stay private, be searchable, and read Gemara without a translator.
+
+  "We could build it," Pell says. "A bucket, a search index, the Gemara schemas."
+
+  "Or buy one," Oda says. "Revanite sells a store built around Gemara."
+
+  "If we buy it, can we get every record back out, in the open format?" Pell asks.
+
+  "That's the first thing we'd ask," Oda says.
+
+  Amka writes both on the whiteboard and draws a box around them. "Not today. We have a workshop to ship."

@@ -1,5 +1,5 @@
-title: "December 10: Build or Buy"
-description: "The elves finish their Control Catalog, lock in the policy with a gate they can actually check, and weigh which tools to build and which to buy."
+title: "December 10: Policy Review"
+description: "The elves finish their Control Catalog and review the policy until its gate is one they can actually check."
 date: 2026-12-10
 draft: false
 authors: [eddie]
@@ -401,21 +401,7 @@ story: |
 
   {% include "known-exploited-true-false.yaml" %}
 
-  With the policy locked, Amka turns the whiteboard around. "Now, what runs it? Something has to scan the toys, something has to stop them, and something has to keep the records."
-
-  {% include "build-or-buy-sort.yaml" %}
-
-  The scanners and the gate are easy. Plenty of good ones exist, for when the lookup stops being done by hand. The record store is the real choice. It has to stay private, be searchable, and read Gemara without a translator.
-
-  "We could build it," Pell says. "A bucket, a search index, the Gemara schemas."
-
-  "Or buy one," Oda says. "Revanite sells a store built around Gemara."
-
-  "If we buy it, can we get every record back out, in the open format?" Pell asks.
-
-  "That's the first thing we'd ask," Oda says.
-
-  Amka writes both on the whiteboard and draws a box around them. "Not today. We have a workshop to ship."
+  Amka caps her pen. "Policy's locked. Tomorrow we work out what runs it."
 
   On your way out you pass the talking bear, still on its shelf by the door. Under the new policy its vulnerability isn't on KEV, so the gate would let it go. Its evaluation would still say Failed against NP-VULN-01.02, and the release would point at the risk Sandabütz accepted.
 
