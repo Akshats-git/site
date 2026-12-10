@@ -1,6 +1,6 @@
 # An excerpt: the full catalog adds NP-THR-03 (finding response), NP-THR-05 and NP-THR-06 (record keeping) in
-# the same shape. In full, it passes `cue vet -d '#ThreatCatalog'` against Gemara main (checked 2026-12-09, at
-# a3b20c7) and against the published v1.6.0. Threats are failure modes, not attacks: no actors.
+# the same shape. In full, it passes `cue vet -d '#ThreatCatalog'` against Gemara main (checked 2026-12-10, at
+# 266eeb5) and against the published v1.6.0. Threats are failure modes, not attacks: no actors.
 type: fill-in-the-blank
 layout: code
 text: |
@@ -34,6 +34,7 @@ text: |
         - reference-id: sd-capabilities
           entries:
             - reference-id: dependency-intake
+              remarks: Intake could let a component through without vetting it.
     - id: NP-THR-02
       title: Intake bottleneck
       description: Intake becomes a bottleneck, so elves route around it.
@@ -42,6 +43,7 @@ text: |
         - reference-id: sd-capabilities
           entries:
             - reference-id: dependency-intake
+              remarks: Intake could get so slow that elves skip it.
     # ... NP-THR-03, Untriaged findings, a breakdown of finding-response ...
     - id: NP-THR-04
       title: Rubber-stamp VEX
@@ -51,6 +53,7 @@ text: |
         - reference-id: {sd-capabilities}
           entries:
             - reference-id: finding-response
+              remarks: Responding to findings could devolve to rubber stamping.
     # ... NP-THR-05, Lost evidence, and NP-THR-06, Exposed secrets, both of record-keeping ...
     - id: NP-THR-07
       title: Drained energy
@@ -59,9 +62,12 @@ text: |
       capabilities:
         - reference-id: sd-capabilities
           entries:
-            - reference-id: {dependency-intake|all}
-            - reference-id: {finding-response|all}
-            - reference-id: {record-keeping|all}
+            - reference-id: {dependency-intake}
+              remarks: Vetting every new component takes time away from toys.
+            - reference-id: {finding-response}
+              remarks: Responding to every finding takes time away from toys.
+            - reference-id: {record-keeping}
+              remarks: Keeping every record takes time away from toys.
 decoys:
   actors: Actors are for threats someone carries out. These are failure modes, and nobody has to be attacking for them to happen.
   vulnerability-scanning: Scanning isn’t in the Capability Catalog, because the scanner brings its own controls. Every entry has to be one of its capability ids.
