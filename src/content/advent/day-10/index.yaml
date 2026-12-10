@@ -1,32 +1,410 @@
-title: "December 10: Build or Buy"
-description: ""
+title: "December 10: Policy Review"
+description: "The elves finish their Control Catalog and review the policy until its gate is one they can actually check."
 date: 2026-12-10
 draft: false
-authors: [revanite]
+authors: [eddie]
 tags: [gemara]
 image: /images/advent-of-gemara-og-v2.png
 
 story: |
-  [PROSE: Thursday morning, the reader's routine. A line on where Day 9 left things: the elves now have a Guidance Catalog, a Capability Catalog, a Threat Catalog and a process Control Catalog.]
+  Before an elf arrives again to escort you on Thursday morning, you review the different Gemara specifications and how they relate.
 
-  [PROSE: Amka walks the reader to the SD building. The elves gather to finalize the policy, so the Guidance Catalog, the Control Catalogs and the Policy lock in together. Amka might point out that the policy still names the maturity model as its guidance.]
+  Then you organize each artifact type onto the seven Gemara layers, with "Definitions" as the foundation below sensitive activities, and "Measurements" sitting above.
+
+  {% include "recap-layers-fill-in-the-blank.yaml" %}
+
+  You reflect on the assets that the team created to support its policy revisions.
+
+  {% include "artifacts-match-pairs.yaml" %}
+
+  Amka comes to get you today, and she's in a bit of a hurry. You scoot down to the SD building and find the team hotly debating the final version of the policy.
+
+  Since yesterday they have a Guidance Catalog, a Capability Catalog and a Threat Catalog, and a Control Catalog for their own processes is half written. Amka wants all of it locked in with the policy before lunch.
+
+  "And the policy still names the maturity model as our guidance," she says. "We put that down yesterday. Controls first, then the policy."
+
+  After a few minutes, they put on the finishing touches and print out a pretty version of the control catalog. A few spots are still blank, where the elves haven't stopped arguing.
 
   {% include "control-catalog-fill-in-the-blank.yaml" %}
 
-  [PROSE: Someone (Pell?) reads the adherence section aloud and catches the mismatch: the vulnerability scan's evaluation method still says Automated, but Day 8's assessment plan says the lookup is done by hand.]
+  <details>
+  <summary>The saved Control Catalog in Gemara YAML format:</summary>
 
-  [PROSE: The gate. Oda points out that no public list says which vulnerabilities can be exploited in a toy, but CISA's Known Exploited Vulnerabilities list says which ones have been exploited. The elves agree the gate blocks what is on KEV, and every other known vulnerability gets a written risk acceptance. A callback works here: on Day 6 her KEV list was quietly narrower than the law; now it is the gate on purpose, with the gap written down.]
+  ```yaml vet=#ControlCatalog
+  title: SD Process Control Catalog
+  metadata:
+    id: sd-process-controls
+    type: ControlCatalog
+    gemara-version: 1.0.0
+    description: How the SD team's own services are checked. The scanner's built-in controls cover the scan itself.
+    author:
+      id: sd-team
+      name: SD Team
+      type: Human
+    mapping-references:
+      - id: north-pole-guidance
+        title: North Pole Guidance for December
+        version: 1.0.0
+      - id: sd-threats
+        title: Supply Chain Security Process Threats
+        version: 1.0.0
+    applicability-groups:
+      - id: digital-toys
+        title: Toys with Digital Elements
+        description: Any toy that carries software built or assembled at the North Pole.
+  groups:
+    - id: intake
+      title: Intake
+      description: How new components get in.
+    - id: response
+      title: Response
+      description: What happens to each finding.
+    - id: records
+      title: Records
+      description: What is kept, and what is left out.
+    - id: workload
+      title: Workload
+      description: What it all costs the elves.
+  controls:
+    - id: NP-INTAKE-01
+      title: Every component is vetted before it's used
+      objective: No component goes into a toy without a recorded intake decision.
+      group: intake
+      assessment-requirements:
+        - id: NP-INTAKE-01.01
+          text: Every new component MUST have a recorded adopt or reject decision, with its basis, before it is used in a toy.
+          applicability:
+            - digital-toys
+      guidelines:
+        - reference-id: north-pole-guidance
+          entries:
+            - reference-id: NPG-05
+      threats:
+        - reference-id: sd-threats
+          entries:
+            - reference-id: NP-THR-01
+    - id: NP-INTAKE-02
+      title: Intake keeps up
+      objective: No elf has a reason to route around intake.
+      group: intake
+      assessment-requirements:
+        - id: NP-INTAKE-02.01
+          text: Every intake decision MUST be recorded within one day of the request.
+          applicability:
+            - digital-toys
+      guidelines:
+        - reference-id: north-pole-guidance
+          entries:
+            - reference-id: NPG-04
+      threats:
+        - reference-id: sd-threats
+          entries:
+            - reference-id: NP-THR-02
+    - id: NP-RESP-01
+      title: Every finding gets a response
+      objective: No finding sits untriaged past the time the policy sets.
+      group: response
+      assessment-requirements:
+        - id: NP-RESP-01.01
+          text: Every finding MUST have a recorded response within the time the policy sets.
+          applicability:
+            - digital-toys
+      guidelines:
+        - reference-id: north-pole-guidance
+          entries:
+            - reference-id: NPG-06
+      threats:
+        - reference-id: sd-threats
+          entries:
+            - reference-id: NP-THR-03
+    - id: NP-RESP-02
+      title: No custom VEX statements
+      objective: A finding is set aside only on the upstream project's word.
+      group: response
+      assessment-requirements:
+        - id: NP-RESP-02.01
+          text: When the upstream project publishes a VEX statement for a finding, it MUST be applied automatically.
+          applicability:
+            - digital-toys
+        - id: NP-RESP-02.02
+          text: The SD team MUST NOT write its own VEX statements.
+          applicability:
+            - digital-toys
+        - id: NP-RESP-02.03
+          text: A finding with no upstream VEX statement MUST be recorded as Failed.
+          applicability:
+            - digital-toys
+      guidelines:
+        - reference-id: north-pole-guidance
+          entries:
+            - reference-id: NPG-04
+      threats:
+        - reference-id: sd-threats
+          entries:
+            - reference-id: NP-THR-04
+    - id: NP-REC-01
+      title: Records can be found and read
+      objective: Evidence is there, and readable, whenever someone asks for it.
+      group: records
+      assessment-requirements:
+        - id: NP-REC-01.01
+          text: Every record MUST be kept in a searchable store.
+          applicability:
+            - digital-toys
+        - id: NP-REC-01.02
+          text: Every record MUST be machine-readable.
+          applicability:
+            - digital-toys
+        - id: NP-REC-01.03
+          text: Every record MUST follow an open specification.
+          applicability:
+            - digital-toys
+      guidelines:
+        - reference-id: north-pole-guidance
+          entries:
+            - reference-id: NPG-07
+            - reference-id: NPG-08
+            - reference-id: NPG-09
+      threats:
+        - reference-id: sd-threats
+          entries:
+            - reference-id: NP-THR-05
+    - id: NP-REC-02
+      title: Records hold only what's needed
+      objective: No record gives away North Pole secrets.
+      group: records
+      assessment-requirements:
+        - id: NP-REC-02.01
+          text: A record MUST hold only the component, its version, the finding, the decision and its basis.
+          applicability:
+            - digital-toys
+      threats:
+        - reference-id: sd-threats
+          entries:
+            - reference-id: NP-THR-06
+    - id: NP-TIME-01
+      title: Process time is watched
+      objective: Compliance work never takes more of the elves' time than the policy allows.
+      group: workload
+      assessment-requirements:
+        - id: NP-TIME-01.01
+          text: Time spent on intake and finding response MUST be reviewed every week against the limit the policy sets.
+          applicability:
+            - digital-toys
+      threats:
+        - reference-id: sd-threats
+          entries:
+            - reference-id: NP-THR-07
+  ```
+
+  </details>
+
+  Oda runs a finger down the printout and stops at her own control. Three requirements, each one short, each with a single MUST.
+
+  "Every one of these passes or fails on its own," she says. "If a requirement asks for two things, the log can only say it failed, not which half."
+
+  Pell pulls Tuesday's Control Catalog from the pile and reads NP-VULN-01.01 aloud. He gets to the second MUST and stops.
+
+  {% include "requirement-idioms-sort.yaml" %}
+
+  The elves split NP-VULN-01.01 in two. The lookup keeps its ID, and recording what it finds becomes NP-VULN-01.03. The gate stays NP-VULN-01.02, so every log that already names it still points the right way.
+
+  Then the policy. Amka reads the adherence section aloud, and stops at the vulnerability scan. "Evaluation mode: Automated."
+
+  "Tuesday's assessment plan says I do the lookup by hand," Oda says. "One of them is wrong, and it's not the plan."
+
+  Next is the gate. It still promises to stop every known exploitable vulnerability, and Oda shakes her head.
+
+  "Nobody publishes a list of what can be exploited in a toy, and yesterday we agreed we won't write our own VEX statements. CISA publishes a list of what has been exploited, somewhere. We can check that one."
+
+  On Monday her scan quietly used the KEV list in place of the law, and Pell called her on it. He hasn't changed his mind. "Then we're shipping toys that might be exploitable. That's the one thing the CRA asks us not to do."
+
+  "So we don't touch the control," Oda says. "NP-VULN-01.02 stays the way the CRA wants it. The policy gates on KEV, and everything else goes down as a risk we accepted, with our reasons. Anyone who reads the policy can see where we fall short, and why."
+
+  Amka adds the risk to Friday's Risk Catalog, under Regulatory Compliance. It's rated High, and the catalog's appetite for regulatory risk is Low, so accepting it isn't the SD team's call. "Sandabütz signs this one," she says.
 
   {% include "policy-pass-fill-in-the-blank.yaml" %}
 
-  [PROSE: The elves name the gap honestly. The CRA's "known exploitable" is broader than "known exploited", and nobody publishes a list of exploitable vulnerabilities. Someone might list what they can do: EPSS scores, reachability analysis, public exploit code, upstream VEX. Each narrows the gap, and none closes it.]
+  <details>
+  <summary>The saved Policy and Risk Catalog in Gemara YAML format:</summary>
+
+  ```yaml
+  title: Policy for Toys with Software Built or Assembled at the North Pole
+  metadata:
+    id: sd-toy-software-policy
+    type: Policy
+    gemara-version: 1.0.0
+    description: Scan, patch, record and track the software in every toy.
+    date: 2026-12-10T00:00:00Z
+    author:
+      id: sd-team
+      name: SD Team
+      type: Human
+    mapping-references:
+      - id: eu-cra
+        title: Cyber Resilience Act
+        version: Regulation (EU) 2024/2847
+      - id: north-pole-risks
+        title: North Pole Risk Catalog
+        version: 1.1.0
+      - id: north-pole-guidance
+        title: North Pole Guidance for December
+        version: 1.0.0
+      - id: north-pole-controls
+        title: North Pole Control Catalog
+        version: 1.0.0
+      - id: sd-process-controls
+        title: SD Process Control Catalog
+        version: 1.0.0
+  contacts:
+    responsible:
+      - software-development
+    accountable:
+      - operations-officer
+  stakeholders:
+    parties:
+      - id: sd-team
+        name: North Pole SD Team
+        type: Human
+      - id: sandabutz
+        name: Sandabütz
+        type: Human
+    roles:
+      - id: software-development
+        title: Software Development
+      - id: operations-officer
+        title: Christmas Operations Officer
+    assignments:
+      - role-id: software-development
+        party-ids:
+          - sd-team
+      - role-id: operations-officer
+        party-ids:
+          - sandabutz
+  scope:
+    in:
+      technologies:
+        - toys with digital elements
+  imports:
+    guidance:
+      - reference-id: eu-cra
+      - reference-id: north-pole-guidance
+    catalogs:
+      - reference-id: north-pole-risks
+      - reference-id: north-pole-controls
+      - reference-id: sd-process-controls
+  implementation-plan:
+    notification-process: Sandabütz and the SD team read the policy together over Saturday breakfast, and a copy hangs above the Distribution desk until Christmas Eve.
+    evaluation-timeline:
+      start: 2026-12-05T00:00:00Z
+      end: 2026-12-25T00:00:00Z
+      notes: Scan every toy’s software before it enters Distribution. Ends when the sleigh leaves on Christmas Eve, when a continuous monitoring policy takes over for the toys already delivered.
+    enforcement-timeline:
+      start: 2026-12-05T00:00:00Z
+      end: 2026-12-25T00:00:00Z
+      notes: Hold back any toy with a vulnerability on the KEV list until it’s fixed. Ends with the last delivery on Christmas Eve, since nothing enters Distribution after that.
+  risks:
+    mitigated:
+      - id: santa-confidence
+        risk:
+          reference-id: north-pole-risks
+          entry-id: santa-cancels
+      - id: toy-inventory
+        risk:
+          reference-id: north-pole-risks
+          entry-id: incomplete-inventory
+      - id: compliance-speed
+        risk:
+          reference-id: north-pole-risks
+          entry-id: slow-compliance
+    accepted:
+      - id: unlisted-vulnerabilities
+        risk:
+          reference-id: north-pole-risks
+          entry-id: exploitable-shipped
+        justification: The gate blocks only vulnerabilities on CISA’s KEV list. No public list says which vulnerabilities can be exploited in a toy, and the SD team writes no VEX statements of its own, so a toy can ship with a known vulnerability that NP-VULN-01.02 would hold back. Each one is recorded with the toy, so it can be patched later. Accepted in writing by Sandabütz, because the risk is above the Low appetite for regulatory compliance.
+  adherence:
+    evaluation-methods:
+      - id: vulnerability-scan
+        type: Intent
+        mode: Manual
+        required: true
+        description: Look up every component of the toy’s software in a public vulnerability database before the toy enters Distribution.
+    assessment-plans:
+      - id: scan-before-distribution
+        requirement-id: NP-VULN-01.01
+        frequency: Every toy, before it enters Distribution
+        evaluation-methods:
+          - id: manual-lookup
+            type: Intent
+            mode: Manual
+            required: true
+            description: By hand, until the elves automate it.
+    enforcement-methods:
+      - id: patch-before-distribution
+        type: Gate
+        mode: Manual
+        required: true
+        description: Before the toy goes out, patch every vulnerability in it that is on CISA’s Known Exploited Vulnerabilities list, unless an upstream VEX statement shows the toy isn’t affected.
+    non-compliance: A toy that fails this gate stays off the sleigh until it’s patched.
+  ```
+
+  ```yaml vet=#RiskCatalog
+  title: North Pole Risk Catalog
+  metadata:
+    id: north-pole-risks
+    type: RiskCatalog
+    gemara-version: 1.0.0
+    version: 1.1.0
+    description: The risks that could stop the Christmas delivery, written down first.
+    author:
+      id: sd-team
+      name: SD Team
+      type: Human
+  groups:
+    - id: christmas-delivery
+      title: Christmas Delivery
+      description: Anything that could make the presents late, or stop them going out at all.
+      appetite: Minimal
+    - id: regulatory-compliance
+      title: Regulatory Compliance
+      description: Fines and disputes with governments over the toys we build.
+      appetite: Low
+  risks:
+    - id: slow-compliance
+      title: Delivery is delayed due to slow compliance processes
+      description: The team spends time on the wrong activities, so the toys aren’t ready when the sleigh leaves.
+      group: christmas-delivery
+      severity: Critical
+    - id: santa-cancels
+      title: Delivery is cancelled due to low confidence from Santa
+      description: If Santa doesn't believe our process is sufficient, he may cancel Christmas because he can’t see that the toys are compliant.
+      group: christmas-delivery
+      severity: Critical
+    - id: incomplete-inventory
+      title: Inventory of delivered toys is incomplete and can’t be rebuilt later
+      description: Once a toy leaves, nobody can go back and record which software it carries. Without that record, we can’t tell which delivered toys a new vulnerability affects, or report on them as the CRA requires.
+      group: regulatory-compliance
+      severity: High
+    - id: exploitable-shipped
+      title: A toy ships with a known vulnerability that can be exploited in it
+      description: The gate only blocks what’s on the KEV list, so a toy can leave with a known vulnerability that’s exploitable in it but not yet exploited anywhere. The CRA asks for none.
+      group: regulatory-compliance
+      severity: High
+  ```
+
+  </details>
+
+  Pell reads the justification twice. "KEV tells us what's been exploited. Whether something can be exploited in our toys is a harder question, and the answer changes every day."
+
+  He counts on his fingers what could narrow it later: exploit prediction scores (EPSS), reachability analysis to see whether the toy ever runs the broken code, and a search for public exploit code. Upstream VEX statements they already take. Each one makes the gap smaller. None of them closes it, so the gap stays written down, with Sandabütz's name on it.
 
   {% include "known-exploited-true-false.yaml" %}
 
-  [PROSE: With the policy locked, the elves turn to tools: what runs the scans, what stops a toy, and where the records live. They decide which to build and which to buy.]
+  Amka caps her pen. "Policy's locked. Tomorrow we work out what runs it."
 
-  {% include "build-or-buy-sort.yaml" %}
+  On your way out you pass the talking bear, still on its shelf by the door. Under the new policy its vulnerability isn't on KEV, so the gate would let it go. Its evaluation would still say Failed against NP-VULN-01.02, and the release would point at the risk Sandabütz accepted.
 
-  [PROSE: The framing, one light mention: the scanners and the CI gate are off the shelf. The record store is the real choice. For a private, searchable store built around Gemara, the elves can build it themselves or buy it from Revanite. Present it as an honest option, not a pitch; the elves don't have to decide today.]
+  Oda hasn't moved it. She's back in the font library's source.
 
-  [PROSE: The day winds down. The talking bear is still waiting on a patch or a VEX statement; leave it unresolved.]
+  "I'm close," she says, without looking up. Nobody tells her to stop.

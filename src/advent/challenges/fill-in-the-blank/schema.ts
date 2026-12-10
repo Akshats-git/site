@@ -7,19 +7,21 @@ import type { Markdown } from '..';
 const BLANK = /\{([^{}]+)\}/;
 const answerOf = (blank: string) => blank.split('|')[0];
 // `layout` says how `text` is shown. paragraph (the default): each line of `text` is its own line on the page.
+// note: the text is Markdown, drawn as an elf's handwritten note (the story's <aside class="elf-note">); filled like code, by tapping.
 // table: every line has a bar outside braces ("Layer 2 | Capability Catalog, {Control Catalog}"), and the bars split cells.
 const CELL = /\|(?![^{]*\})/;
 // code: the text is a highlighted YAML block (same renderer as the story's fenced blocks).
 // shortcut: code blocks are always YAML; add a language field if a day ever needs another.
 // Each blank is swapped for a marker the highlighter keeps whole, then the marker for the blank button.
 // shortcut: braces always mean a blank, so YAML flow mappings ({a: b}) can't appear in the text.
-const MARKER = /__blank_\d+__/;
+// A note's marker has no underscores, which Markdown would read as emphasis.
+const MARKER = /__blank_\d+__|@@blank\d+@@/;
 
 export const schema = z
   .strictObject({
     type: z.literal('fill-in-the-blank'),
     text: z.string().regex(BLANK, 'needs at least one {blank}, written as the answer in braces'),
-    layout: z.enum(['paragraph', 'table', 'code']).default('paragraph'),
+    layout: z.enum(['paragraph', 'note', 'table', 'code']).default('paragraph'),
     // Extra words in the bank, each with the hint shown when it's put in a blank.
     decoys: z.record(z.string(), z.string()).default({}),
     correct: z.string(),
@@ -46,20 +48,25 @@ export const prepare = async (c: z.infer<typeof schema>, md: Markdown) => {
   const toParts = (s: string) =>
     s.split(BLANK).map((part, i) => (i % 2 ? { answer: answerOf(part), group: part.split('|')[1] ?? '', n: ++n } : part));
   let code: unknown[] | undefined;
-  if (c.layout === 'code') {
+  let note: unknown[] | undefined;
+  if (c.layout === 'code' || c.layout === 'note') {
     const blanks = toParts(c.text).filter((part) => typeof part === 'object');
     let i = 0;
-    const html = await md.block('```yaml\n' + c.text.trim().replace(new RegExp(BLANK, 'g'), () => `__blank_${i++}__`) + '\n```');
+    const marked = c.text.trim().replace(new RegExp(BLANK, 'g'), () => (c.layout === 'code' ? `__blank_${i++}__` : `@@blank${i++}@@`));
+    const html = await md.block(c.layout === 'code' ? '```yaml\n' + marked + '\n```' : marked);
     const pieces = html.split(MARKER);
-    if (pieces.length !== blanks.length + 1) throw new Error('fill-in-the-blank: the highlighter split a blank; keep each {blank} inside one YAML key or value');
+    if (pieces.length !== blanks.length + 1) throw new Error('fill-in-the-blank: the renderer split a blank; keep each {blank} inside one YAML key or value, or one run of Markdown text');
     // HTML, then a blank, alternating; the HTML pieces are unbalanced and only make sense joined.
-    code = pieces.flatMap((piece, k) => (k < blanks.length ? [piece, blanks[k]] : [piece]));
+    const joined = pieces.flatMap((piece, k) => (k < blanks.length ? [piece, blanks[k]] : [piece]));
+    if (c.layout === 'code') code = joined;
+    else note = joined;
   }
   return {
     table,
+    note,
     code,
     // Rows of cells of parts. Without a table, each row has one cell.
-    rows: code ? [] : lines.map((l) => (table ? l.split(CELL).map((cell) => cell.trim()) : [l]).map(toParts)),
+    rows: code || note ? [] : lines.map((l) => (table ? l.split(CELL).map((cell) => cell.trim()) : [l]).map(toParts)),
     // One tile per blank (a word used twice gets two tiles), plus the decoys.
     words: [...answers, ...decoys].sort((a, b) => a.localeCompare(b)),
     decoys: Object.fromEntries(decoys.map((word, i) => [word, `decoy-${i}`])),

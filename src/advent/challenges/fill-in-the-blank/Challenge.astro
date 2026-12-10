@@ -3,13 +3,17 @@ import BlankButton from './Blank.astro';
 
 type Blank = { answer: string; group: string; n: number };
 type Part = string | Blank;
-const { table, code, rows, words, decoys } = Astro.props as {
+const { table, note, code, rows, words, decoys } = Astro.props as {
   table: boolean;
+  note?: (string | Blank)[];
   code?: (string | Blank)[];
   rows: Part[][][];
   words: string[];
   decoys: Record<string, string>;
 };
+
+// Code and note layouts fill by tapping a blank, which opens a picker of the unused words; nothing drags.
+const picker = !!(code || note);
 
 // Punctuation right after a blank is kept on its line, so a comma can't wrap onto a line of its own.
 const PUNCT = /^[,.;:!?)”’]+/;
@@ -24,7 +28,7 @@ const glue = (parts: Part[]) =>
 ---
 
 {
-  code ? (
+  picker ? (
     <p class="text-sm text-[var(--color-muted)]">Tap a blank to choose its word from the words not yet used. Tap a filled blank to change or remove its word.</p>
   ) : (
     <p class="text-sm text-[var(--color-muted)]">Drag a word into a blank or between blanks, or tap a word and then tap a blank. Tap a filled blank to put its word back.</p>
@@ -32,7 +36,7 @@ const glue = (parts: Part[]) =>
 }
 <p class="mt-4 text-xs font-semibold uppercase tracking-widest text-[var(--color-subtle)]">Word bank</p>
 <div data-bank class="mt-2 flex min-h-10 flex-wrap gap-2" data-decoys={JSON.stringify(decoys)}>
-  {words.map((word, i) => <button type="button" draggable={code ? undefined : 'true'} data-tile={i} aria-pressed="false" class="advent-tile">{word}</button>)}
+  {words.map((word, i) => <button type="button" draggable={picker ? undefined : 'true'} data-tile={i} aria-pressed="false" class="advent-tile">{word}</button>)}
 </div>
 {
   code ? (
@@ -44,6 +48,18 @@ const glue = (parts: Part[]) =>
       </div>
       {/* The word bank opened beside a tapped blank: dragging while the code block scrolls is clumsy (REV-1460). */}
       <div data-picker popover role="dialog" class="advent-picker"></div>
+    </>
+  ) : note ? (
+    // The story's elf-note aside, which is styled only inside .prose. The picker sits outside its rotation.
+    <>
+    <div class="prose mt-5 max-w-none">
+      <aside class="elf-note">
+        {note.map((part) =>
+          typeof part === 'object' ? <BlankButton answer={part.answer} group={part.group} n={part.n} /> : <Fragment set:html={part} />,
+        )}
+      </aside>
+    </div>
+    <div data-picker popover role="dialog" class="advent-picker"></div>
     </>
   ) : table ? (
     <table class="mt-5 w-full border-collapse text-left text-base">
@@ -148,7 +164,7 @@ const glue = (parts: Part[]) =>
       event.preventDefault();
       if (dragBlank) empty(dragBlank);
     });
-    // Code layout: a tapped blank opens the picker, holding the unused words (and Remove, if filled).
+    // Code and note layouts: a tapped blank opens the picker, holding the unused words (and Remove, if filled).
     const picker = form.querySelector<HTMLElement>('[data-picker]');
     let target: HTMLButtonElement | null = null;
     const place = () => {

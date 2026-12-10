@@ -1,0 +1,15 @@
+type: fill-in-the-blank
+layout: table
+text: |
+  Layer 7 | {Audit Log}
+  Layer 6 | {Enforcement Log}
+  Layer 5 | {Evaluation Log}
+  Layer 4 | Sensitive Activities
+  Layer 3 | {Risk Catalog|l3}, {Policy|l3}
+  Layer 2 | {Capability Catalog|l2}, {Threat Catalog|l2}, {Control Catalog|l2}
+  Layer 1 | Vector Catalog, Principle Catalog, {Guidance Catalog}
+decoys:
+  Compliance Report: Gemara has no artifact type with this name.
+  Threat Model: Close, but Gemara has no Threat Model artifact. Its Layer 2 threat artifact is the Threat Catalog, the one the team built on Wednesday.
+correct: Here's the whole model, from guidance up to the audit log.
+hint: Layer 2 says what to check, Layer 3 decides what applies, and Layers 5 to 7 are logs of what happened.
